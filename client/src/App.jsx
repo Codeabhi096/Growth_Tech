@@ -1,0 +1,316 @@
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const getToken = () => localStorage.getItem('sernite_token');
+const getSession = () => { try { return JSON.parse(localStorage.getItem('sernite_user')); } catch { return null; } };
+async function api(path, options = {}) {
+  const token = getToken();
+  const headers = { ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers };
+  const response = await fetch(`${API}${path}`, { ...options, headers });
+  if (response.status === 204) return null;
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || 'Request failed');
+  return data;
+}
+
+const services = [
+  ['Web Development', 'web-development', 'Fast, accessible websites and modern web applications.', '01'],
+  ['Software Development', 'software-development', 'Custom systems built around your operating needs.', '02'],
+  ['Mobile Apps', 'mobile-app-development', 'Engaging products for Android, iOS and cross-platform.', '03'],
+  ['Cloud Computing', 'cloud-computing', 'Secure infrastructure, migration and managed scalability.', '04'],
+  ['AI & Machine Learning', 'ai-machine-learning', 'Automation and intelligence grounded in useful data.', '05'],
+  ['UI/UX Design', 'ui-ux-design', 'Research-led interfaces that make complex work simple.', '06'],
+  ['E-commerce', 'e-commerce-development', 'Conversion-focused stores integrated for growth.', '07'],
+  ['CRM & ERP', 'crm-erp-development', 'Connected operations and tailored business workflows.', '08']
+];
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const [user, setUser] = useState(getSession());
+  useEffect(() => {
+    const sync = () => setUser(getSession());
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+  const logout = () => { localStorage.removeItem('sernite_token'); localStorage.removeItem('sernite_user'); setUser(null); };
+  return <header className="header">
+    <Link className="brand" to="/" aria-label="Sernite home"><span>S</span>SERNITE</Link>
+    <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Toggle navigation">☰</button>
+    <nav className={open ? 'nav open' : 'nav'}>
+      <NavLink to="/about" onClick={() => setOpen(false)}>About</NavLink>
+      <NavLink to="/services" onClick={() => setOpen(false)}>Services</NavLink>
+      <NavLink to="/portfolio" onClick={() => setOpen(false)}>Work</NavLink>
+      <NavLink to="/industries" onClick={() => setOpen(false)}>Industries</NavLink>
+      <NavLink to="/blog" onClick={() => setOpen(false)}>Insights</NavLink>
+      {user ? <Link className="nav-user" to={user.role === 'admin' ? '/admin' : '/dashboard'} onClick={() => setOpen(false)}>Dashboard</Link> : <Link className="nav-login" to="/login" onClick={() => setOpen(false)}>Sign in</Link>}
+      {user && <button className="nav-logout" onClick={logout}>Sign out</button>}
+      <Link className="btn btn-small" to="/quote" onClick={() => setOpen(false)}>Get a quote <b>↗</b></Link>
+    </nav>
+  </header>;
+}
+
+function Footer() {
+  return <footer className="footer">
+    <div><Link className="brand brand-light" to="/"><span>S</span>SERNITE</Link><p>Engineering resilient digital systems for ambitious organizations.</p></div>
+    <div><h4>Explore</h4><Link to="/about">About us</Link><Link to="/services">Services</Link><Link to="/portfolio">Portfolio</Link><Link to="/careers">Careers</Link></div>
+    <div><h4>Connect</h4><Link to="/contact">Contact</Link><Link to="/quote">Request a quote</Link><a href="mailto:hello@sernite.com">hello@sernite.com</a><a href="tel:+18005550190">+1 800 555 0190</a></div>
+    <div className="footer-bottom"><span>© 2026 Sernite Technology Services</span><span>Privacy · Terms</span></div>
+  </footer>;
+}
+
+function PageShell({ eyebrow, title, intro, children, dark = false }) {
+  return <main>
+    <section className={dark ? 'page-hero dark' : 'page-hero'}>
+      {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+      <h1>{title}</h1>{intro && <p>{intro}</p>}
+    </section>
+    {children}
+  </main>;
+}
+
+function SectionTitle({ eyebrow, title, text }) {
+  return <div className="section-head"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></div>{text && <p>{text}</p>}</div>;
+}
+
+function Home() {
+  const [projects, setProjects] = useState([]);
+  const [blogs, setBlogs] = useState([]);
+  useEffect(() => { api('/projects').then(setProjects).catch(() => {}); api('/blogs').then(setBlogs).catch(() => {}); }, []);
+  return <main>
+    <section className="hero">
+      <div className="hero-grid">
+        <div><div className="eyebrow light">Technology partner · Global delivery</div><h1>We build technology<br/>that <em>moves business.</em></h1></div>
+        <div className="hero-copy"><p>Strategy, design and engineering for organizations ready to modernize, scale and lead.</p><div className="actions"><Link className="btn" to="/quote">Start a project <b>↗</b></Link><Link className="text-link" to="/portfolio">Explore our work →</Link></div></div>
+      </div>
+      <div className="hero-orbit"><div className="orb orb-a"></div><div className="orb orb-b"></div><div className="orb-core">S/01</div></div>
+    </section>
+    <section className="section">
+      <SectionTitle eyebrow="What we do" title="Expertise for every stage of growth." text="From first idea to scaled platform, our integrated teams solve the technical and commercial problems that matter."/>
+      <div className="service-grid">{services.map(([name, slug, desc, num]) => <Link className="service-card" to={`/${slug}`} key={slug}><span>{num}</span><h3>{name}</h3><p>{desc}</p><b>→</b></Link>)}</div>
+    </section>
+    <section className="section split">
+      <div><span className="eyebrow">Why Sernite</span><h2>A senior team from strategy to scale.</h2></div>
+      <div className="stat-grid"><div><strong>98%</strong><span>Client retention</span></div><div><strong>12+</strong><span>Core industries</span></div><div><strong>4.9/5</strong><span>Average satisfaction</span></div></div>
+    </section>
+    <section className="section">
+      <SectionTitle eyebrow="Selected work" title="Built for measurable impact." text={<Link className="text-link" to="/portfolio">View all projects →</Link>}/>
+      <div className="project-grid">{projects.slice(0,3).map((p, i) => <Link className={`project-card project-${i+1}`} to={`/projects/${p.slug}`} key={p._id || p.slug}><span>{p.category}</span><div><h3>{p.title}</h3><p>{p.summary}</p></div></Link>)}</div>
+    </section>
+    <section className="section dark-section">
+      <SectionTitle eyebrow="Our perspective" title="Latest thinking."/>
+      <div className="blog-grid">{blogs.slice(0,3).map((post) => <Link className="blog-card" to={`/blog/${post.slug}`} key={post._id || post.slug}><span className="blog-icon">◫</span><small>{post.category} · 5 min read</small><h3>{post.title}</h3><p>{post.summary}</p><b>Read article →</b></Link>)}</div>
+    </section>
+  </main>;
+}
+
+function About() {
+  return <PageShell eyebrow="Who we are" title="Technology with purpose." intro="Sernite combines technical depth, strategic clarity and practical delivery for organizations that need to move forward.">
+    <section className="section prose-grid"><div><span className="eyebrow">Our mission</span><h2>Make complex technology useful.</h2></div><div><p>We help leaders turn ambitious ideas into secure, usable digital products. Every engagement starts with a clear business outcome and ends with a solution our clients can own and grow.</p><p>Our approach brings product, design and engineering into one accountable team.</p></div></section>
+    <section className="section values"><div><span>01</span><h3>Clarity</h3><p>Direct communication and decisions grounded in evidence.</p></div><div><span>02</span><h3>Craft</h3><p>Durable work that balances polish, performance and maintainability.</p></div><div><span>03</span><h3>Ownership</h3><p>Teams that stay accountable from discovery through operation.</p></div></section>
+  </PageShell>;
+}
+
+function Services() {
+  return <PageShell eyebrow="Our services" title="One partner. Complete capability." intro="Specialist expertise, brought together to solve real business problems.">
+    <section className="section"><div className="service-grid">{services.map(([name, slug, desc, num]) => <Link className="service-card" to={`/${slug}`} key={slug}><span>{num}</span><h3>{name}</h3><p>{desc}</p><b>→</b></Link>)}</div></section>
+  </PageShell>;
+}
+
+const serviceDetails = {
+  'web-development': ['Web Development', 'Fast, accessible websites and applications designed for growth.', ['Responsive websites','Progressive web applications','CMS and headless platforms','API integrations'], ['React','Next.js','Node.js','Cloud hosting']],
+  'software-development': ['Software Development', 'Purpose-built systems that automate work and improve decisions.', ['Business applications','Enterprise portals','Workflow automation','System integration'], ['JavaScript','Java','Python','MongoDB']],
+  'mobile-app-development': ['Mobile App Development', 'Useful, reliable mobile experiences for customers and teams.', ['Native and cross-platform apps','UX prototyping','Secure integrations','App store delivery'], ['React Native','Swift','Kotlin','Firebase']],
+  'android-app-development': ['Android App Development', 'High-quality applications designed for the Android ecosystem.', ['Material experience','Device compatibility','Offline capabilities','Play Store release'], ['Kotlin','Jetpack Compose','Firebase','Android Studio']],
+  'ios-app-development': ['iOS App Development', 'Native products with refined interactions and strong platform integrity.', ['Native Swift applications','Apple framework integration','App Store compliance','Analytics'], ['Swift','SwiftUI','Xcode','CloudKit']],
+  'cloud-computing': ['Cloud Computing', 'Modern infrastructure that improves resilience and enables scale.', ['Cloud migration','Architecture modernization','DevOps and CI/CD','Monitoring and support'], ['AWS','Azure','Docker','Kubernetes']],
+  'ai-machine-learning': ['AI & Machine Learning', 'Applied intelligence that creates measurable operational value.', ['Intelligent automation','Predictive models','Knowledge assistants','Data applications'], ['Python','LLMs','TensorFlow','Vector databases']],
+  'ui-ux-design': ['UI/UX Design', 'Research-led experiences that are clear, consistent and accessible.', ['User research','Workflows and wireframes','Interactive prototypes','Design systems'], ['Figma','Design Tokens','Accessibility','User Testing']],
+  'e-commerce-development': ['E-commerce Development', 'Connected stores that make discovery, checkout and fulfillment effortless.', ['Commerce storefronts','Payments and checkout','Inventory integration','Analytics'], ['Shopify','Stripe','React','Node.js']],
+  'crm-erp-development': ['Custom CRM & ERP', 'Tailored operational systems aligned to how your business works.', ['CRM and sales workflows','Inventory and operations','Reporting dashboards','Third-party integrations'], ['React','Node.js','MongoDB','REST APIs']]
+};
+
+function ServiceDetail() {
+  const location = useLocation();
+  const type = location.pathname.replace(/^\//, '');
+  const info = serviceDetails[type] || ['Technology Service', 'A focused capability for modern organizations.', ['Discovery','Delivery','Optimization'], ['Modern stack','Secure architecture','Cloud operations']];
+  return <PageShell eyebrow="Technology service" title={info[0]} intro={info[1]} dark>
+    <section className="section service-detail">
+      <div><SectionTitle eyebrow="What we deliver" title="Built around your business outcome."/><div className="check-grid">{info[2].map(x => <div key={x}><b>✓</b><span>{x}</span></div>)}</div></div>
+      <aside><span className="eyebrow">Core technologies</span>{info[3].map(x => <div className="tech-row" key={x}><span>{x}</span><b>+</b></div>)}</aside>
+    </section>
+    <section className="section process"><SectionTitle eyebrow="Our process" title="A clear path to delivery."/><div className="process-grid">{['Discover','Define','Build','Launch'].map((x,i)=><div key={x}><span>0{i+1}</span><h3>{x}</h3><p>{['Understand the problem','Align scope and success','Iterate with your team','Validate and optimize'][i]}</p></div>)}</div></section>
+    <section className="cta-band"><div><span className="eyebrow light">Ready to move?</span><h2>Let’s build what comes next.</h2></div><Link className="btn btn-light" to="/quote">Request a quote <b>↗</b></Link></section>
+  </PageShell>;
+}
+
+function Industries() {
+  const industries = [['01','Financial Services','Secure platforms for banking, payments and wealth.'],['02','Healthcare','Reliable digital systems for better care.'],['03','Retail & Commerce','Connected experiences across every channel.'],['04','Manufacturing','Operations, automation and connected supply chains.'],['05','Education','Accessible platforms for learning and administration.'],['06','Professional Services','Client, workflow and knowledge systems.']];
+  return <PageShell eyebrow="Industries" title="Expertise shaped by sector." intro="We combine cross-industry engineering standards with a practical understanding of regulated, operational and customer-facing environments.">
+    <section className="section industry-grid">{industries.map(([n,t,d]) => <Link className="industry-card" to="/quote" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p><b>Discuss your needs →</b></Link>)}</section>
+  </PageShell>;
+}
+
+function Contact() {
+  return <PageShell eyebrow="Contact" title="Start a conversation." intro="Tell us what you are working toward. A member of our team will respond within one business day.">
+    <section className="section form-layout"><aside className="contact-aside"><h3>How to reach us</h3><p><b>Email</b><a href="mailto:hello@sernite.com">hello@sernite.com</a></p><p><b>Phone</b><a href="tel:+18005550190">+1 800 555 0190</a></p><p><b>Office</b>Remote-first · Serving clients globally</p></aside><ContactForm endpoint="/contact" quote={false}/></section>
+  </PageShell>;
+}
+
+function ContactForm({ endpoint, quote }) {
+  const [status,setStatus] = useState({type:'',message:''});
+  const submit = async (e) => {
+    e.preventDefault();
+    const formElement = e.currentTarget;
+    const form = new FormData(formElement);
+    const body = Object.fromEntries(form.entries());
+    setStatus({type:'loading',message:'Submitting…'});
+    try {
+      const data = await api(endpoint,{method:'POST',body:JSON.stringify(body)});
+      setStatus({type:'success',message:data.message});
+      formElement.reset();
+    } catch(error) { setStatus({type:'error',message:error.message}); }
+  };
+  return <form className="form-card" onSubmit={submit}>
+    <div className="field-row"><label>Full name *<input name="name" required /></label><label>Email address *<input name="email" type="email" required /></label></div>
+    <div className="field-row"><label>Phone<input name="phone" type="tel"/></label><label>{quote?'Service interest':'Subject'} *<input name="subject" required defaultValue={quote?'Project consultation':''}/></label></div>
+    {quote && <div className="field-row"><label>Estimated budget<select name="budget"><option>$10k–$25k</option><option>$25k–$50k</option><option>$50k–$100k</option><option>$100k+</option></select></label><label>Desired timeline<select name="timeline"><option>1–3 months</option><option>3–6 months</option><option>6–12 months</option><option>Not sure yet</option></select></label></div>}
+    {quote && <label>Primary service<select name="service"><option>Web development</option><option>Software development</option><option>Mobile app</option><option>Cloud</option><option>AI / ML</option><option>UI/UX</option><option>E-commerce</option><option>CRM / ERP</option></select></label>}
+    <label>{quote?'Project description':'Message'} *<textarea name="message" required rows="6" placeholder={quote?'Describe goals, users and key requirements.':'How can we help?'}/></label>
+    <button className="btn" disabled={status.type==='loading'}>{status.type==='loading'?'Submitting…':quote?'Send quote request':'Send inquiry'} <b>↗</b></button>
+    {status.message && <p className={`form-status ${status.type}`}>{status.message}</p>}
+  </form>;
+}
+
+function Quote() { return <PageShell eyebrow="Request a quote" title="Tell us about your project." intro="A clear brief helps us recommend the right team and a credible starting point."><section className="section form-layout"><aside className="contact-aside"><h3>What happens next</h3><ol><li><span>1</span>We review your requirements.</li><li><span>2</span>A specialist schedules a discovery call.</li><li><span>3</span>You receive a tailored proposal.</li></ol></aside><ContactForm endpoint="/quotes" quote/></section></PageShell>; }
+
+function Portfolio() {
+  const [projects,setProjects]=useState([]);
+  useEffect(()=>{api('/projects').then(setProjects).catch(()=>{});},[]);
+  return <PageShell eyebrow="Portfolio" title="Work that performs." intro="Selected platforms, products and systems created with ambitious organizations.">
+    <section className="section"><div className="portfolio-grid">{projects.map((p,i)=><Link className="portfolio-card" to={`/projects/${p.slug}`} key={p._id||p.slug}><div className={`portfolio-image img-${i%3}`}><span>{p.category}</span></div><h3>{p.title}</h3><p>{p.summary}</p><div className="tags">{(p.technologies||[]).map(t=><span key={t}>{t}</span>)}</div></Link>)}</div></section>
+  </PageShell>;
+}
+
+function ProjectDetail() {
+  const { slug }=useParams(); const [project,setProject]=useState(null);
+  useEffect(()=>{api(`/projects/${slug}`).then(setProject).catch(()=>setProject(null));},[slug]);
+  if(!project) return <PageShell title="Project unavailable" intro="The requested project could not be found." />;
+  return <PageShell eyebrow={project.category} title={project.title} intro={project.summary}><section className="section prose-grid"><div><span className="eyebrow">Challenge</span><h2>{project.challenge||'Modernize with confidence.'}</h2></div><div><h3>Solution</h3><p>{project.solution||'Sernite aligned product strategy, experience design and engineering around a measurable business outcome.'}</p><h3>Outcome</h3><p>{project.outcome||'A secure, scalable platform ready for continued growth.'}</p></div></section><section className="cta-band"><h2>Have a similar challenge?</h2><Link className="btn btn-light" to="/quote">Start a project</Link></section></PageShell>;
+}
+
+function CaseStudies() { return <PageShell eyebrow="Case studies" title="From challenge to outcome." intro="How our teams solve complex problems and deliver lasting value."><section className="section"><div className="case-grid"><article><span>Operations · CRM / ERP</span><h2>Pulse Operations Suite</h2><p><b>Challenge:</b> Fragmented workflows slowed service teams.</p><p><b>Solution:</b> A unified operations platform with role-based reporting.</p><p><b>Outcome:</b> Faster fulfillment and a complete view of performance.</p><Link className="text-link" to="/projects/pulse-operations">Read project →</Link></article><article><span>Commerce · E-commerce</span><h2>Atlas Commerce Platform</h2><p><b>Challenge:</b> Siloed channels created an inconsistent customer experience.</p><p><b>Solution:</b> A scalable storefront and shared commerce foundation.</p><p><b>Outcome:</b> Improved conversion and operational efficiency.</p><Link className="text-link" to="/projects/atlas-commerce">Read project →</Link></article></div></section></PageShell>; }
+
+function Team() {
+  const team=[['AK','Aarav Kapoor','Managing Director'],['MS','Mira Singh','Director of Delivery'],['DO','David Okoro','Principal Engineer'],['EL','Elena Lin','Head of Design']];
+  return <PageShell eyebrow="Our team" title="Senior people, shared ownership." intro="Strategists, designers and engineers working as one team."><section className="section team-grid">{team.map(([initial,name,role])=><article key={name}><div className="avatar">{initial}</div><h3>{name}</h3><p>{role}</p></article>)}</section></PageShell>;
+}
+
+function Careers() {
+  const [careers,setCareers]=useState([]); const [selected,setSelected]=useState(null); const [status,setStatus]=useState('');
+  useEffect(()=>{api('/careers').then(setCareers).catch(()=>{});},[]);
+  const apply=async(e)=>{
+    e.preventDefault(); const formElement=e.currentTarget; const form=new FormData(formElement); setStatus('Submitting…');
+    try { const data=await api(`/careers/${selected._id}/apply`,{method:'POST',body:form}); setStatus(data.message); formElement.reset(); } catch(error){setStatus(error.message);}
+  };
+  return <PageShell eyebrow="Careers" title="Do meaningful work." intro="Join a team that values clear thinking, strong craft and practical impact."><section className="section career-layout"><div>{careers.map(c=><button className={`career-row ${selected?._id===c._id?'active':''}`} onClick={()=>setSelected(c)} key={c._id}><div><h3>{c.title}</h3><p>{c.department} · {c.location} · {c.type}</p></div><b>→</b></button>)}</div><aside className="application-card"><h3>{selected?selected.title:'Apply for an opportunity'}</h3>{selected?<form onSubmit={apply} className="form-card"><label>Name *<input name="name" required/></label><label>Email *<input name="email" type="email" required/></label><label>Phone<input name="phone"/></label><label>Cover letter<textarea name="coverLetter" rows="4"/></label><label>Resume<input name="resume" type="file" accept=".pdf,.doc,.docx"/></label><button className="btn">Submit application</button>{status&&<p className="form-status success">{status}</p>}</form>:<p>Select a role to view details and apply.</p>}</aside></section></PageShell>;
+}
+
+function BlogListing() {
+  const [posts,setPosts]=useState([]); const [query,setQuery]=useState('');
+  useEffect(()=>{api('/blogs').then(setPosts).catch(()=>{});},[]);
+  const filtered=posts.filter(p=>p.title.toLowerCase().includes(query.toLowerCase())||p.category?.toLowerCase().includes(query.toLowerCase()));
+  return <PageShell eyebrow="Insights" title="Ideas for building better." intro="Practical perspectives on technology, product and digital transformation."><section className="section"><input className="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search articles"/><div className="blog-grid">{filtered.map(post=><Link className="blog-card" to={`/blog/${post.slug}`} key={post._id||post.slug}><span className="blog-icon">◫</span><small>{post.category} · 5 min read</small><h3>{post.title}</h3><p>{post.summary}</p><b>Read article →</b></Link>)}</div></section></PageShell>;
+}
+
+function BlogDetail() {
+  const {slug}=useParams(); const [post,setPost]=useState(null);
+  useEffect(()=>{api(`/blogs/${slug}`).then(setPost).catch(()=>setPost(null));},[slug]);
+  if(!post)return <PageShell title="Article unavailable" intro="The requested article could not be found." />;
+  return <PageShell eyebrow={post.category} title={post.title} intro={post.summary}><article className="article"><p className="article-meta">By {post.author||'Sernite Editorial'} · {new Date(post.createdAt||Date.now()).toLocaleDateString('en-US',dateOptions)}</p><p>{post.content}</p><h2>Turning perspective into action</h2><p>Successful technology decisions begin with clear ownership, measurable outcomes and teams empowered to learn quickly. Sernite helps leaders establish that foundation and carry it through delivery.</p><Link className="text-link" to="/blog">← Back to insights</Link></article></PageShell>;
+}
+const dateOptions={year:'numeric',month:'long',day:'numeric'};
+
+function Testimonials() {
+  const [items,setItems]=useState([]);
+  useEffect(()=>{api('/testimonials').then(setItems).catch(()=>{});},[]);
+  return <PageShell eyebrow="Client perspectives" title="Trust built through delivery." intro="What our partners say about working with Sernite."><section className="section testimonial-grid">{items.map((t,i)=><article key={t._id||i}><div className="quote-mark">“</div><p>{t.quote}</p><h3>{t.name}</h3><span>{t.role}, {t.company}</span></article>)}</section></PageShell>;
+}
+
+function FAQ() {
+  const faqs=[['What types of organizations do you work with?','We work with startups, growing businesses and established enterprises across multiple industries.'],['How does a typical engagement begin?','We start with discovery: goals, users, technical context, constraints and success measures.'],['Can you work with our internal team?','Yes. We can lead delivery, add specialist capability or integrate as an embedded multidisciplinary team.'],['How are projects scoped and priced?','Scope and commercials follow discovery. Options include fixed delivery phases and longer-term product partnerships.'],['Do you provide support after launch?','Yes. We offer monitoring, optimization, enhancements and ongoing managed support.'],['How do you approach security and privacy?','Security is built into requirements, architecture, implementation and release processes.']];
+  return <PageShell eyebrow="FAQ" title="Answers before we begin." intro="Common questions about working with Sernite."><section className="section faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</section></PageShell>;
+}
+
+function AuthPage({ mode }) {
+  const navigate=useNavigate(); const [status,setStatus]=useState('');
+  const submit=async(e)=>{
+    e.preventDefault(); const body=Object.fromEntries(new FormData(e.currentTarget).entries()); setStatus('Please wait…');
+    try {
+      const data=await api(`/auth/${mode==='register'?'register':'login'}`,{method:'POST',body:JSON.stringify(body)});
+      localStorage.setItem('sernite_token',data.token); localStorage.setItem('sernite_user',JSON.stringify(data.user)); window.dispatchEvent(new Event('storage'));
+      navigate(data.user.role==='admin'?'/admin':'/dashboard');
+    } catch(error){setStatus(error.message);}
+  };
+  return <main className="auth-page"><section className="auth-visual"><Link className="brand brand-light" to="/"><span>S</span>SERNITE</Link><h1>{mode==='register'?'Create your account.':'Welcome back.'}</h1><p>Access inquiries, applications and your Sernite workspace.</p></section><section className="auth-form"><div><span className="eyebrow">{mode==='register'?'Join Sernite':'Secure sign in'}</span><h2>{mode==='register'?'Create account':'Sign in'}</h2><form className="form-card" onSubmit={submit}>{mode==='register'&&<><label>Full name<input name="name" required/></label><label>Company<input name="company"/></label><label>Phone<input name="phone"/></label></>}<label>Email address<input name="email" type="email" required/></label><label>Password<input name="password" type="password" minLength="8" required/></label><button className="btn">{mode==='register'?'Create account':'Sign in'} <b>↗</b></button>{status&&<p className="form-status error">{status}</p>}</form><p className="auth-switch">{mode==='register'?<>Already have an account? <Link to="/login">Sign in</Link></>:<>New to Sernite? <Link to="/register">Create account</Link></>}</p></div></section></main>;
+}
+
+function Protected({role='user',children}) {
+  const user=getSession();
+  if(!getToken()||!user)return <Navigate to="/login" replace />;
+  if(role==='admin'&&user.role!=='admin')return <Navigate to="/dashboard" replace />;
+  return children;
+}
+
+function Dashboard() {
+  const [data,setData]=useState(null); const [error,setError]=useState('');
+  useEffect(()=>{api('/dashboard/me').then(setData).catch(e=>setError(e.message));},[]);
+  const user=getSession();
+  return <main className="dashboard-page"><aside className="dashboard-nav"><Link className="brand" to="/"><span>S</span>SERNITE</Link><Link className="active" to="/dashboard">Overview</Link><Link to="/portfolio">Browse work</Link><Link to="/quote">New quote</Link></aside><section className="dashboard-main"><div className="dash-head"><div><span className="eyebrow">User dashboard</span><h1>Good to see you, {user?.name?.split(' ')[0]}.</h1></div></div>{error&&<p className="form-status error">{error}</p>}<div className="dash-cards"><article><span>Inquiries</span><strong>{data?.inquiries?.length||0}</strong></article><article><span>Applications</span><strong>{data?.applications?.length||0}</strong></article><article><span>Account role</span><strong>{user?.role||'User'}</strong></article></div><h2>Recent inquiries</h2><div className="table-wrap"><table><thead><tr><th>Subject</th><th>Status</th><th>Date</th></tr></thead><tbody>{data?.inquiries?.map(x=><tr key={x._id}><td>{x.subject}</td><td><span className="status">{x.status}</span></td><td>{new Date(x.createdAt).toLocaleDateString('en-US',dateOptions)}</td></tr>)}</tbody></table>{!data?.inquiries?.length&&<p className="empty">No inquiries submitted yet.</p>}</div></section></main>;
+}
+
+function AdminLayout({children}) {
+  return <main className="dashboard-page admin"><aside className="dashboard-nav"><Link className="brand" to="/"><span>S</span>SERNITE</Link><Link className="active" to="/admin">Overview</Link><Link to="/admin/inquiries">Inquiries</Link><Link to="/blog">Blog</Link><Link to="/portfolio">Portfolio</Link><Link to="/testimonials">Testimonials</Link><Link to="/careers">Careers</Link></aside><section className="dashboard-main">{children}</section></main>;
+}
+
+function AdminDashboard() {
+  const [stats,setStats]=useState({});
+  useEffect(()=>{api('/admin/stats').then(setStats).catch(()=>{});},[]);
+  return <Protected role="admin"><AdminLayout><div className="dash-head"><div><span className="eyebrow">Administration</span><h1>Website overview</h1></div></div><div className="dash-cards admin-cards">{Object.entries(stats).map(([key,value])=><article key={key}><span>{key}</span><strong>{value}</strong></article>)}</div><div className="admin-actions"><Link className="service-card" to="/admin/inquiries"><span>01</span><h3>Manage inquiries</h3><p>Review and update contact and quote requests.</p><b>→</b></Link><Link className="service-card" to="/portfolio"><span>02</span><h3>Review portfolio</h3><p>Inspect public project and case study content.</p><b>→</b></Link></div></AdminLayout></Protected>;
+}
+
+function ManageInquiries() {
+  const [items,setItems]=useState([]); const [selected,setSelected]=useState(null); const [filter,setFilter]=useState('');
+  const load=()=>api(`/admin/inquiries${filter?`?status=${filter}`:''}`).then(setItems).catch(()=>{});
+  useEffect(() => { load(); }, [filter]);
+  const update=async(status)=>{await api(`/admin/inquiries/${selected._id}`,{method:'PATCH',body:JSON.stringify({status})}); setSelected({...selected,status}); load();};
+  return <Protected role="admin"><AdminLayout><div className="dash-head"><div><span className="eyebrow">Manage</span><h1>Contact inquiries</h1></div><select className="filter-select" value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All statuses</option><option>New</option><option>In Progress</option><option>Resolved</option></select></div><div className="inquiry-layout"><div className="table-wrap"><table><thead><tr><th>Contact</th><th>Subject</th><th>Status</th><th>Date</th></tr></thead><tbody>{items.map(x=><tr className={selected?._id===x._id?'selected':''} onClick={()=>setSelected(x)} key={x._id}><td>{x.name}<small>{x.email}</small></td><td>{x.subject}</td><td><span className="status">{x.status}</span></td><td>{new Date(x.createdAt).toLocaleDateString('en-US',dateOptions)}</td></tr>)}</tbody></table></div>{selected&&<aside className="inquiry-detail"><span className="eyebrow">{selected.source==='quote'?'Quote request':'Contact inquiry'}</span><h2>{selected.subject}</h2><p>{selected.message}</p><dl><dt>Name</dt><dd>{selected.name}</dd><dt>Email</dt><dd>{selected.email}</dd><dt>Phone</dt><dd>{selected.phone||'—'}</dd></dl><label>Status<select value={selected.status} onChange={e=>update(e.target.value)}><option>New</option><option>In Progress</option><option>Resolved</option></select></label></aside>}</div></AdminLayout></Protected>;
+}
+
+function NotFound(){return <PageShell title="Page not found" intro="The requested page does not exist or may have moved."><section className="section"><Link className="btn" to="/">Return home</Link></section></PageShell>}
+
+function App() {
+  return <>
+    <Routes>
+      <Route path="/dashboard" element={<><Header/><Dashboard/><Footer/></>}/>
+      <Route path="/admin" element={<AdminDashboard/>}/>
+      <Route path="/admin/inquiries" element={<ManageInquiries/>}/>
+      <Route path="*" element={<><Header/><RoutesInner/><Footer/></>}/>
+    </Routes>
+  </>;
+}
+
+function RoutesInner() {
+  return <Routes>
+    <Route path="/" element={<Home/>}/>
+    <Route path="/about" element={<About/>}/><Route path="/services" element={<Services/>}/>
+    <Route path="/industries" element={<Industries/>}/><Route path="/contact" element={<Contact/>}/><Route path="/quote" element={<Quote/>}/>
+    <Route path="/web-development" element={<ServiceDetail/>}/><Route path="/software-development" element={<ServiceDetail/>}/><Route path="/mobile-app-development" element={<ServiceDetail/>}/><Route path="/android-app-development" element={<ServiceDetail/>}/><Route path="/ios-app-development" element={<ServiceDetail/>}/><Route path="/cloud-computing" element={<ServiceDetail/>}/><Route path="/ai-machine-learning" element={<ServiceDetail/>}/><Route path="/ui-ux-design" element={<ServiceDetail/>}/><Route path="/e-commerce-development" element={<ServiceDetail/>}/><Route path="/crm-erp-development" element={<ServiceDetail/>}/>
+    <Route path="/portfolio" element={<Portfolio/>}/><Route path="/projects" element={<Portfolio/>}/><Route path="/projects/:slug" element={<ProjectDetail/>}/><Route path="/case-studies" element={<CaseStudies/>}/>
+    <Route path="/team" element={<Team/>}/><Route path="/careers" element={<Careers/>}/><Route path="/blog" element={<BlogListing/>}/><Route path="/blog/:slug" element={<BlogDetail/>}/><Route path="/testimonials" element={<Testimonials/>}/><Route path="/faq" element={<FAQ/>}/>
+    <Route path="/register" element={<AuthPage mode="register"/>}/><Route path="/login" element={<AuthPage mode="login"/>}/>
+    <Route path="*" element={<NotFound/>}/>
+  </Routes>;
+}
+
+export default App;

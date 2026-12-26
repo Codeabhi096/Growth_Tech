@@ -1,0 +1,77 @@
+import mongoose from 'mongoose';
+
+const timestamps = { timestamps: true };
+
+export const User = mongoose.model('User', new mongoose.Schema({
+  name: { type: String, required: true, trim: true },
+  email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+  password: { type: String, required: true, select: false },
+  role: { type: String, enum: ['user', 'admin'], default: 'user' },
+  company: String,
+  phone: String
+}, timestamps));
+
+export const Contact = mongoose.model('Contact', new mongoose.Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  phone: String,
+  subject: { type: String, required: true },
+  message: { type: String, required: true },
+  status: { type: String, enum: ['New', 'In Progress', 'Resolved'], default: 'New' },
+  source: { type: String, enum: ['contact', 'quote'], default: 'contact' },
+  service: String,
+  budget: String,
+  timeline: String
+}, timestamps));
+
+export const Blog = mongoose.model('Blog', new mongoose.Schema({
+  title: { type: String, required: true },
+  slug: { type: String, required: true, unique: true },
+  summary: String,
+  content: { type: String, required: true },
+  category: String,
+  author: String,
+  thumbnail: String,
+  published: { type: Boolean, default: true }
+}, timestamps));
+
+export const Project = mongoose.model('Project', new mongoose.Schema({
+  title: { type: String, required: true },
+  slug: { type: String, required: true, unique: true },
+  summary: String,
+  category: String,
+  image: String,
+  technologies: [String],
+  challenge: String,
+  solution: String,
+  outcome: String,
+  featured: { type: Boolean, default: false }
+}, timestamps));
+
+export const Testimonial = mongoose.model('Testimonial', new mongoose.Schema({
+  quote: { type: String, required: true },
+  name: { type: String, required: true },
+  role: String,
+  company: String,
+  image: String
+}, timestamps));
+
+export const Career = mongoose.model('Career', new mongoose.Schema({
+  title: { type: String, required: true },
+  department: String,
+  location: String,
+  type: String,
+  description: String,
+  requirements: [String],
+  status: { type: String, enum: ['Open', 'Closed'], default: 'Open' }
+}, timestamps));
+
+export const Application = mongoose.model('Application', new mongoose.Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  phone: String,
+  career: { type: mongoose.Schema.Types.ObjectId, ref: 'Career' },
+  coverLetter: String,
+  resumeUrl: String,
+  status: { type: String, enum: ['New', 'Reviewed', 'Shortlisted', 'Rejected'], default: 'New' }
+}, timestamps));
