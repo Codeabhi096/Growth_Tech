@@ -1,0 +1,191 @@
+/* Purpose: Give the shared Sernite footer a clear directory, contact path and responsive link groups.
+   Key dependencies: App.jsx Footer and React Router links.
+   State/Auth notes: Public navigation only; no external profile claims. */
+
+.site-footer {
+  padding: 72px max(5vw, calc((100vw - 1440px) / 2)) 24px;
+  background: #080d0f;
+  color: #f5f6f2;
+}
+
+.site-footer-main {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.35fr) repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 46px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+.site-footer .brand {
+  width: fit-content;
+  margin-bottom: 28px;
+}
+
+.site-footer .brand span {
+  background: #fff;
+  color: #10191c;
+}
+
+.site-footer-brand h2 {
+  max-width: 300px;
+  margin: 0;
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.site-footer-brand p {
+  max-width: 330px;
+  margin: 18px 0 24px;
+  color: #b7c1bd;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.site-footer-cta,
+.site-footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #dce8e1;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.site-footer-cta {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #80918b;
+}
+
+.site-footer-group h2,
+.site-footer-connect h3 {
+  margin: 4px 0 19px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.site-footer-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer-group li,
+.site-footer-group a {
+  color: #b7c1bd;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.site-footer-group a {
+  transition: color .18s ease;
+}
+
+.site-footer-group a:hover,
+.site-footer-bottom a:hover,
+.site-footer-cta:hover,
+.site-footer-contact-link:hover {
+  color: #fff;
+}
+
+.site-footer-connect {
+  margin-top: 30px;
+}
+
+.site-footer-connect h3 {
+  margin-bottom: 10px;
+}
+
+.site-footer-connect p {
+  margin: 0 0 14px;
+  color: #8f9d98;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.site-footer-bottom {
+  display: flex;
+  max-width: 1440px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 auto;
+  padding-top: 21px;
+  border-top: 1px solid #394548;
+  color: #b7c1bd;
+  font-size: 14px;
+}
+
+.site-footer-bottom > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.site-footer-bottom a {
+  color: #b7c1bd;
+}
+
+@media (max-width: 1100px) {
+  .site-footer-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer-brand {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-footer {
+    padding: 58px 5vw 22px;
+  }
+
+  .site-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 26px;
+    padding-bottom: 42px;
+  }
+
+  .site-footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .site-footer-main {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .site-footer-brand {
+    grid-column: auto;
+  }
+
+  .site-footer-connect {
+    margin-top: 25px;
+  }
+
+  .site-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer * {
+    transition: none !important;
+  }
+}

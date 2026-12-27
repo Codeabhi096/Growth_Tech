@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import HomePage from './pages/home/HomePage';
+import './Footer.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const getToken = () => localStorage.getItem('sernite_token');
@@ -51,12 +52,86 @@ function Header() {
   </header>;
 }
 
+const footerLinkGroups = [
+  {
+    title: 'Services',
+    links: [
+      ['Web development', '/web-development'],
+      ['Software development', '/software-development'],
+      ['Mobile app development', '/mobile-app-development'],
+      ['Android app development', '/android-app-development'],
+      ['iOS app development', '/ios-app-development'],
+      ['Cloud computing', '/cloud-computing'],
+      ['AI & machine learning', '/ai-machine-learning'],
+      ['UI/UX design', '/ui-ux-design'],
+      ['E-commerce development', '/e-commerce-development'],
+      ['CRM & ERP systems', '/crm-erp-development']
+    ]
+  },
+  {
+    title: 'Industries',
+    links: [
+      ['Financial services', '/industries'],
+      ['Healthcare', '/industries'],
+      ['Retail & commerce', '/industries'],
+      ['Manufacturing', '/industries'],
+      ['Education', '/industries'],
+      ['Professional services', '/industries']
+    ]
+  },
+  {
+    title: 'Work & resources',
+    links: [
+      ['Portfolio', '/portfolio'],
+      ['Case studies', '/case-studies'],
+      ['Projects', '/projects'],
+      ['Insights & blog', '/blog'],
+      ['Testimonials', '/testimonials'],
+      ['Frequently asked questions', '/faq']
+    ]
+  }
+];
+
+function FooterLinkGroup({ title, links }) {
+  return <section className="site-footer-group" aria-labelledby={`footer-${title.toLowerCase().replace(/[^a-z]+/g, '-')}`}>
+    <h2 id={`footer-${title.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{title}</h2>
+    <ul>{links.map(([label, path]) => <li key={`${label}-${path}`}><Link to={path}>{label}</Link></li>)}</ul>
+  </section>;
+}
+
 function Footer() {
-  return <footer className="footer">
-    <div><Link className="brand brand-light" to="/"><span>S</span>SERNITE</Link><p>Engineering resilient digital systems for ambitious organizations.</p></div>
-    <div><h4>Explore</h4><Link to="/about">About us</Link><Link to="/services">Services</Link><Link to="/portfolio">Portfolio</Link><Link to="/careers">Careers</Link></div>
-    <div><h4>Connect</h4><Link to="/contact">Contact Sernite</Link><Link to="/quote">Request a quote</Link></div>
-    <div className="footer-bottom"><span>© 2026 Sernite Technology Services</span><span>Privacy · Terms</span></div>
+  return <footer className="site-footer">
+    <div className="site-footer-main">
+      <section className="site-footer-brand" aria-labelledby="footer-brand-title">
+        <Link className="brand brand-light" to="/" aria-label="Sernite home"><span>S</span>SERNITE</Link>
+        <h2 id="footer-brand-title">Technology that makes everyday work easier.</h2>
+        <p>We help organizations plan and build useful websites, apps and software around the people who use them.</p>
+        <Link className="site-footer-cta" to="/quote">Tell us about your project <span aria-hidden="true">↗</span></Link>
+      </section>
+
+      {footerLinkGroups.map((group) => <FooterLinkGroup key={group.title} {...group} />)}
+
+      <section className="site-footer-group" aria-labelledby="footer-company">
+        <h2 id="footer-company">Company</h2>
+        <ul>
+          <li><Link to="/about">About Sernite</Link></li>
+          <li><Link to="/team">Our team</Link></li>
+          <li><Link to="/careers">Careers</Link></li>
+          <li><Link to="/contact">Contact us</Link></li>
+          <li><Link to="/quote">Request a quote</Link></li>
+          <li><Link to="/login">Sign in</Link></li>
+        </ul>
+        <div className="site-footer-connect">
+          <h3>Talk to Sernite</h3>
+          <p>Tell us what you want to improve. We’ll help you think through a practical next step.</p>
+          <Link className="site-footer-contact-link" to="/contact">Contact Sernite <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+    </div>
+    <div className="site-footer-bottom">
+      <span>© {new Date().getFullYear()} Sernite Technology Services</span>
+      <nav aria-label="Footer navigation"><Link to="/faq">FAQs</Link><Link to="/contact">Contact</Link><Link to="/login">Sign in</Link></nav>
+    </div>
   </footer>;
 }
 

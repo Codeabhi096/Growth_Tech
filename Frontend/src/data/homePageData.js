@@ -4,26 +4,21 @@
 
 export const homePageData = {
   services: [
-    { title: 'Web Development', mark: '</>', path: '/web-development', summary: 'Customer-facing websites and web applications with clear journeys, accessible interfaces and maintainable foundations.' },
-    { title: 'Software Development', mark: '{ }', path: '/software-development', summary: 'Purpose-built software for workflows, portals and business rules that generic products cannot accommodate.' },
-    { title: 'Mobile App Development', mark: 'M', path: '/mobile-app-development', summary: 'Mobile product planning, interaction design, engineering and lifecycle support in one delivery path.' },
-    { title: 'Android App Development', mark: 'A', path: '/android-app-development', summary: 'Android experiences shaped for platform conventions, varied devices and reliable releases.' },
-    { title: 'iOS App Development', mark: 'iOS', path: '/ios-app-development', summary: 'iOS applications with focused user flows, native patterns and considered platform integration.' },
-    { title: 'Cloud Computing', mark: 'C', path: '/cloud-computing', summary: 'Cloud foundations and migration plans aligned to reliability, security and operating needs.' },
-    { title: 'AI & Machine Learning', mark: 'AI', path: '/ai-machine-learning', summary: 'Data-informed automation and intelligent features scoped around measurable use cases.' },
-    { title: 'UI/UX Design', mark: 'UX', path: '/ui-ux-design', summary: 'Research, flows, prototypes and interface systems that make complex tasks easier to complete.' },
-    { title: 'E-commerce Development', mark: 'E', path: '/e-commerce-development', summary: 'Commerce storefronts that connect product discovery, checkout and business operations.' },
-    { title: 'Custom CRM & ERP', mark: '↔', path: '/crm-erp-development', summary: 'Connected customer and operations systems tailored to how teams actually work.' }
-  ],
-  principles: [
-    { number: '01', title: 'Start with the business problem', description: 'Frame the outcome, users, constraints and ways to measure progress before choosing a technology.' },
-    { number: '02', title: 'Keep decisions understandable', description: 'Make architecture and delivery trade-offs visible so client teams can participate and own what ships.' },
-    { number: '03', title: 'Design for the long term', description: 'Consider accessibility, security, maintainability and operational handover throughout delivery.' }
+    { title: 'Websites & web apps', mark: '01', path: '/web-development', summary: 'Clear online experiences that help people find what they need and take the next step.' },
+    { title: 'Custom software', mark: '02', path: '/software-development', summary: 'Practical tools for the everyday work that off-the-shelf products do not quite fit.' },
+    { title: 'Mobile applications', mark: '03', path: '/mobile-app-development', summary: 'Useful phone and tablet experiences for customers and the teams serving them.' },
+    { title: 'Android applications', mark: '04', path: '/android-app-development', summary: 'Reliable Android apps designed around real devices, real people and real routines.' },
+    { title: 'iPhone & iPad apps', mark: '05', path: '/ios-app-development', summary: 'Thoughtful Apple-platform apps with familiar, easy-to-follow interactions.' },
+    { title: 'Cloud services', mark: '06', path: '/cloud-computing', summary: 'A dependable place for digital services to run, grow and stay available.' },
+    { title: 'AI & automation', mark: '07', path: '/ai-machine-learning', summary: 'Carefully scoped ways to reduce repetitive work and make information more useful.' },
+    { title: 'Product & interface design', mark: '08', path: '/ui-ux-design', summary: 'Research and design that make important tasks easier to understand and complete.' },
+    { title: 'Online stores', mark: '09', path: '/e-commerce-development', summary: 'Shopping experiences that make browsing, ordering and follow-up feel straightforward.' },
+    { title: 'CRM & business systems', mark: '10', path: '/crm-erp-development', summary: 'Connected customer and operations tools shaped around how your people work.' }
   ],
   outcomes: [
-    { mark: '01', title: 'Less friction', description: 'Simplify handoffs and repetitive work by connecting product experience to real operating workflows.' },
-    { mark: '02', title: 'Clearer decisions', description: 'Give teams a reliable view of the information they need to prioritize, respond and improve.' },
-    { mark: '03', title: 'Room to evolve', description: 'Build foundations that can adapt as user expectations, business rules and technical needs change.' }
+    { mark: '01', title: 'Less friction', description: 'Make important tasks easier to complete for customers and the teams supporting them.' },
+    { mark: '02', title: 'Clearer decisions', description: 'Bring the right information into view so people can understand what needs attention.' },
+    { mark: '03', title: 'Room to evolve', description: 'Choose a foundation that can grow as your services, users and priorities change.' }
   ],
   deliveryStages: [
     { number: '01', title: 'Discover', description: 'Align on user needs, business context, risks and measures of success.' },
@@ -31,44 +26,58 @@ export const homePageData = {
     { number: '03', title: 'Deliver', description: 'Build and validate in visible increments with regular feedback.' },
     { number: '04', title: 'Improve', description: 'Prepare for operation, learn from use and plan the next iteration.' }
   ],
-  technologyGroups: [
-    {
-      id: 'experience',
-      label: 'Experience',
-      heading: 'Interfaces people can use with confidence.',
-      description: 'The project brief calls out React and the web foundations used to structure, style and make interactive interfaces.',
-      tools: [
-        { name: 'React', mark: 'R', icon: '/media/technology/react.svg', role: 'Reusable interface components' },
-        { name: 'HTML', mark: '<>', icon: '/media/technology/html5.svg', role: 'Semantic structure' },
-        { name: 'CSS', mark: '#', icon: '/media/technology/css3.svg', role: 'Responsive presentation' },
-        { name: 'JavaScript', mark: 'JS', icon: '/media/technology/javascript.svg', role: 'Interactive behavior' }
-      ]
-    },
-    {
-      id: 'application',
-      label: 'Application',
-      heading: 'Application logic with clear boundaries.',
-      description: 'The brief identifies Node.js and Express for application runtime, server logic and request handling in the future full-stack build.',
-      tools: [
-        { name: 'Node.js', mark: 'N', icon: '/media/technology/nodejs.svg', role: 'Application runtime' },
-        { name: 'Express', mark: 'Ex', icon: '/media/technology/express.svg', role: 'HTTP routing layer' }
-      ]
-    },
-    {
-      id: 'data',
-      label: 'Data',
-      heading: 'Data foundations chosen for the product.',
-      description: 'MongoDB is the database named in the brief. Data modeling and production integration belong to the separately approved backend phase.',
-      tools: [
-        { name: 'MongoDB', mark: 'M', icon: '/media/technology/mongodb.svg', role: 'Document database' }
-      ]
-    }
+  technologies: [
+    { name: 'React', icon: '/media/technology/react.svg', role: 'Reusable interface components' },
+    { name: 'HTML', icon: '/media/technology/html5.svg', role: 'Clear page structure' },
+    { name: 'CSS', icon: '/media/technology/css3.svg', role: 'Responsive presentation' },
+    { name: 'JavaScript', icon: '/media/technology/javascript.svg', role: 'Interactive behavior' },
+    { name: 'Node.js', icon: '/media/technology/nodejs.svg', role: 'Application runtime' },
+    { name: 'Express', icon: '/media/technology/express.svg', role: 'Server-side request handling' },
+    { name: 'MongoDB', icon: '/media/technology/mongodb.svg', role: 'Document database' }
   ],
   industries: [
-    'Financial services', 'Healthcare', 'Retail and commerce',
-    'Manufacturing', 'Education', 'Professional services'
+    { name: 'Financial services', summary: 'Make important services easier to access and understand.' },
+    { name: 'Healthcare', summary: 'Help care teams and patients move through everyday tasks.' },
+    { name: 'Retail & commerce', summary: 'Connect product discovery, ordering and customer support.' },
+    { name: 'Manufacturing', summary: 'Give teams a clearer view of work, stock and handoffs.' },
+    { name: 'Education', summary: 'Make learning and administration simpler to navigate.' },
+    { name: 'Professional services', summary: 'Bring client work, communication and knowledge together.' }
   ],
-  projects: [],
-  articles: [],
-  testimonials: []
+  solutions: [
+    {
+      category: 'Customer experience',
+      title: 'Make the next step clear',
+      summary: 'Bring service information, booking and follow-up into one straightforward customer journey.',
+      image: '/media/home/home-office-team.jpg',
+      alt: 'Colleagues reviewing a project together around a laptop.'
+    },
+    {
+      category: 'Team operations',
+      title: 'Bring daily work into focus',
+      summary: 'Connect requests, ownership and progress so teams can spend less time chasing updates.',
+      image: '/media/home/home-collaboration.jpg',
+      alt: 'A group working through ideas together around a table.'
+    },
+    {
+      category: 'Digital commerce',
+      title: 'Make buying online straightforward',
+      summary: 'Connect product discovery, ordering and customer support in one useful experience.',
+      image: '/media/home/home-planning.jpg',
+      alt: 'Colleagues planning a customer-facing service together.'
+    }
+  ],
+  workingPrinciples: [
+    {
+      title: 'Start with people',
+      description: 'Understand what customers and staff need to do, and where today’s experience makes that harder.'
+    },
+    {
+      title: 'Choose technology with purpose',
+      description: 'Shape the solution around a clear goal, the operating context and the constraints that matter.'
+    },
+    {
+      title: 'Build for what comes next',
+      description: 'Plan for accessibility, support and future updates so the product remains useful over time.'
+    }
+  ],
 };
