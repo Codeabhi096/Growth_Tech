@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import HomePage from './pages/home/HomePage';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const getToken = () => localStorage.getItem('sernite_token');
@@ -54,7 +55,7 @@ function Footer() {
   return <footer className="footer">
     <div><Link className="brand brand-light" to="/"><span>S</span>SERNITE</Link><p>Engineering resilient digital systems for ambitious organizations.</p></div>
     <div><h4>Explore</h4><Link to="/about">About us</Link><Link to="/services">Services</Link><Link to="/portfolio">Portfolio</Link><Link to="/careers">Careers</Link></div>
-    <div><h4>Connect</h4><Link to="/contact">Contact</Link><Link to="/quote">Request a quote</Link><a href="mailto:hello@sernite.com">hello@sernite.com</a><a href="tel:+18005550190">+1 800 555 0190</a></div>
+    <div><h4>Connect</h4><Link to="/contact">Contact Sernite</Link><Link to="/quote">Request a quote</Link></div>
     <div className="footer-bottom"><span>© 2026 Sernite Technology Services</span><span>Privacy · Terms</span></div>
   </footer>;
 }
@@ -71,37 +72,6 @@ function PageShell({ eyebrow, title, intro, children, dark = false }) {
 
 function SectionTitle({ eyebrow, title, text }) {
   return <div className="section-head"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></div>{text && <p>{text}</p>}</div>;
-}
-
-function Home() {
-  const [projects, setProjects] = useState([]);
-  const [blogs, setBlogs] = useState([]);
-  useEffect(() => { api('/projects').then(setProjects).catch(() => {}); api('/blogs').then(setBlogs).catch(() => {}); }, []);
-  return <main>
-    <section className="hero">
-      <div className="hero-grid">
-        <div><div className="eyebrow light">Technology partner · Global delivery</div><h1>We build technology<br/>that <em>moves business.</em></h1></div>
-        <div className="hero-copy"><p>Strategy, design and engineering for organizations ready to modernize, scale and lead.</p><div className="actions"><Link className="btn" to="/quote">Start a project <b>↗</b></Link><Link className="text-link" to="/portfolio">Explore our work →</Link></div></div>
-      </div>
-      <div className="hero-orbit"><div className="orb orb-a"></div><div className="orb orb-b"></div><div className="orb-core">S/01</div></div>
-    </section>
-    <section className="section">
-      <SectionTitle eyebrow="What we do" title="Expertise for every stage of growth." text="From first idea to scaled platform, our integrated teams solve the technical and commercial problems that matter."/>
-      <div className="service-grid">{services.map(([name, slug, desc, num]) => <Link className="service-card" to={`/${slug}`} key={slug}><span>{num}</span><h3>{name}</h3><p>{desc}</p><b>→</b></Link>)}</div>
-    </section>
-    <section className="section split">
-      <div><span className="eyebrow">Why Sernite</span><h2>A senior team from strategy to scale.</h2></div>
-      <div className="stat-grid"><div><strong>98%</strong><span>Client retention</span></div><div><strong>12+</strong><span>Core industries</span></div><div><strong>4.9/5</strong><span>Average satisfaction</span></div></div>
-    </section>
-    <section className="section">
-      <SectionTitle eyebrow="Selected work" title="Built for measurable impact." text={<Link className="text-link" to="/portfolio">View all projects →</Link>}/>
-      <div className="project-grid">{projects.slice(0,3).map((p, i) => <Link className={`project-card project-${i+1}`} to={`/projects/${p.slug}`} key={p._id || p.slug}><span>{p.category}</span><div><h3>{p.title}</h3><p>{p.summary}</p></div></Link>)}</div>
-    </section>
-    <section className="section dark-section">
-      <SectionTitle eyebrow="Our perspective" title="Latest thinking."/>
-      <div className="blog-grid">{blogs.slice(0,3).map((post) => <Link className="blog-card" to={`/blog/${post.slug}`} key={post._id || post.slug}><span className="blog-icon">◫</span><small>{post.category} · 5 min read</small><h3>{post.title}</h3><p>{post.summary}</p><b>Read article →</b></Link>)}</div>
-    </section>
-  </main>;
 }
 
 function About() {
@@ -302,7 +272,7 @@ function App() {
 
 function RoutesInner() {
   return <Routes>
-    <Route path="/" element={<Home/>}/>
+    <Route path="/" element={<HomePage/>}/>
     <Route path="/about" element={<About/>}/><Route path="/services" element={<Services/>}/>
     <Route path="/industries" element={<Industries/>}/><Route path="/contact" element={<Contact/>}/><Route path="/quote" element={<Quote/>}/>
     <Route path="/web-development" element={<ServiceDetail/>}/><Route path="/software-development" element={<ServiceDetail/>}/><Route path="/mobile-app-development" element={<ServiceDetail/>}/><Route path="/android-app-development" element={<ServiceDetail/>}/><Route path="/ios-app-development" element={<ServiceDetail/>}/><Route path="/cloud-computing" element={<ServiceDetail/>}/><Route path="/ai-machine-learning" element={<ServiceDetail/>}/><Route path="/ui-ux-design" element={<ServiceDetail/>}/><Route path="/e-commerce-development" element={<ServiceDetail/>}/><Route path="/crm-erp-development" element={<ServiceDetail/>}/>
