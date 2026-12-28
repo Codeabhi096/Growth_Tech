@@ -14,7 +14,9 @@ import {
 } from '../../data/careersData';
 import './CareersPage.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 
 const initialForm = {
   name: '',
@@ -161,20 +163,6 @@ export default function CareersPage() {
     <main className="careers-page">
       {/* Hero */}
       <section className="cr-hero">
-        <video
-          className="cr-hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        >
-          <source
-            src="https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4"
-            type="video/mp4"
-          />
-        </video>
         <div className="cr-hero-overlay" aria-hidden="true" />
         <div className="cr-hero-inner">
           <div>

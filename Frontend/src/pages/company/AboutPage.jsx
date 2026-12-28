@@ -97,18 +97,29 @@ const STRENGTHS = [
 export default function AboutPage() {
   const [activeTabId, setActiveTabId] = useState('mission');
   const [reducedMotion, setReducedMotion] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(max-width: 900px)').matches
   );
   const activeTab = ABOUT_TABS.find((tab) => tab.id === activeTabId) || ABOUT_TABS[0];
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updatePreference = (event) => setReducedMotion(event.matches);
-    if (preference.addEventListener) preference.addEventListener('change', updatePreference);
-    else preference.addListener(updatePreference);
+    const viewport = window.matchMedia('(max-width: 900px)');
+    const updatePreference = () => setReducedMotion(preference.matches || viewport.matches);
+    if (preference.addEventListener) {
+      preference.addEventListener('change', updatePreference);
+      viewport.addEventListener('change', updatePreference);
+    } else {
+      preference.addListener(updatePreference);
+      viewport.addListener(updatePreference);
+    }
     return () => {
-      if (preference.removeEventListener) preference.removeEventListener('change', updatePreference);
-      else preference.removeListener(updatePreference);
+      if (preference.removeEventListener) {
+        preference.removeEventListener('change', updatePreference);
+        viewport.removeEventListener('change', updatePreference);
+      } else {
+        preference.removeListener(updatePreference);
+        viewport.removeListener(updatePreference);
+      }
     };
   }, []);
 

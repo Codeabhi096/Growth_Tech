@@ -6,10 +6,8 @@
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.98);
   border-bottom: 1px solid #e2e7e5;
   transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -313,6 +311,9 @@
   padding: 8px;
   border: 1px solid #d3d9d7;
   background: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-shrink: 0;
 }
 
 .site-menu-toggle span {
@@ -343,18 +344,23 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 49;
+  height: calc(100vh - 78px);
+  height: calc(100dvh - 78px);
+  z-index: 59;
   background: #fff;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border-top: 1px solid #e2e7e5;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(-8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
 .site-mobile-drawer.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }
@@ -471,10 +477,13 @@
 @media (max-width: 600px) {
   .site-header-inner {
     height: 68px;
+    padding: 0 18px;
   }
 
   .site-mobile-drawer {
     top: 68px;
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
   }
 
   .site-brand-text small {

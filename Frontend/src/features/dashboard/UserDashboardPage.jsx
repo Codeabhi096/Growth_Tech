@@ -7,7 +7,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import './UserDashboardPage.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 
 const getSession = () => {
   try {

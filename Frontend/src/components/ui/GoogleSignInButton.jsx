@@ -6,7 +6,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './GoogleSignInButton.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
 export default function GoogleSignInButton({ text = 'continue_with', label = 'Continue with Google' }) {

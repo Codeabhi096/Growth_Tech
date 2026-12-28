@@ -7,7 +7,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import OtpVerifyRow from '../../components/ui/OtpVerifyRow';
 import './SignInPage.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
 export default function ForgotPasswordPage() {

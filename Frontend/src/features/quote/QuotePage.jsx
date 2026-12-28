@@ -8,7 +8,9 @@ import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
 import './QuotePage.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 
 const BUDGET_OPTIONS = ['$10k–$25k', '$25k–$50k', '$50k–$100k', '$100k+'];
 const TIMELINE_OPTIONS = ['1–3 months', '3–6 months', '6–12 months', 'Flexible'];

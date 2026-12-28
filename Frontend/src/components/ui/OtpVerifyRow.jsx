@@ -5,7 +5,9 @@
 import React, { useEffect, useState } from 'react';
 import './OtpVerifyRow.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 
 export default function OtpVerifyRow({
   channel,

@@ -78,11 +78,13 @@ export default function Header() {
   const logout = () => {
     localStorage.removeItem('sernite_token');
     localStorage.removeItem('sernite_user');
+    window.dispatchEvent(new Event('storage'));
     setUser(null);
     setMobileOpen(false);
   };
 
   return (
+    <>
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="site-header-inner">
         <Link className="site-brand" to="/" aria-label="Sernite home">
@@ -214,68 +216,69 @@ export default function Header() {
           <span />
         </button>
       </div>
-
-      {/* Mobile Drawer */}
-      <div
-        id="mobile-nav-drawer"
-        className={`site-mobile-drawer${mobileOpen ? ' is-open' : ''}`}
-        aria-hidden={!mobileOpen}
-      >
-        <nav className="site-mobile-nav" aria-label="Mobile navigation">
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/about">About Sernite</NavLink>
-
-          <div className="site-mobile-accordion">
-            <button
-              type="button"
-              className="site-mobile-accordion-btn"
-              aria-expanded={mobileServicesOpen}
-              onClick={() => setMobileServicesOpen((prev) => !prev)}
-            >
-              <span>Services (10)</span>
-              <span aria-hidden="true">{mobileServicesOpen ? '−' : '+'}</span>
-            </button>
-            {mobileServicesOpen && (
-              <div className="site-mobile-sublinks">
-                <Link to="/services" className="site-mobile-suball">View all services →</Link>
-                {homePageData.services.map((service) => (
-                  <Link key={service.path} to={service.path}>
-                    <span>{service.mark}</span>
-                    {service.title}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <NavLink to="/industries">Industries</NavLink>
-          <NavLink to="/portfolio">Portfolio &amp; Work</NavLink>
-          <NavLink to="/case-studies">Case Studies</NavLink>
-          <NavLink to="/blog">Insights &amp; Blog</NavLink>
-          <NavLink to="/careers">Careers</NavLink>
-          <NavLink to="/contact">Contact Us</NavLink>
-
-          <div className="site-mobile-actions">
-            {user ? (
-              <>
-                <Link className="site-mobile-secondary" to={user.role === 'admin' ? '/admin' : '/dashboard'}>
-                  Go to Dashboard
-                </Link>
-                <button type="button" className="site-mobile-secondary" onClick={logout}>
-                  Sign out
-                </button>
-              </>
-            ) : (
-              <Link className="site-mobile-secondary" to="/login">
-                Sign in
-              </Link>
-            )}
-            <Link className="site-mobile-primary" to="/quote">
-              Request a quote <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </nav>
-      </div>
     </header>
+
+    {/* Mobile Drawer rendered outside <header> so position: fixed always spans the full viewport */}
+    <div
+      id="mobile-nav-drawer"
+      className={`site-mobile-drawer${mobileOpen ? ' is-open' : ''}`}
+      aria-hidden={!mobileOpen}
+    >
+      <nav className="site-mobile-nav" aria-label="Mobile navigation">
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/about">About Sernite</NavLink>
+
+        <div className="site-mobile-accordion">
+          <button
+            type="button"
+            className="site-mobile-accordion-btn"
+            aria-expanded={mobileServicesOpen}
+            onClick={() => setMobileServicesOpen((prev) => !prev)}
+          >
+            <span>Services (10)</span>
+            <span aria-hidden="true">{mobileServicesOpen ? '−' : '+'}</span>
+          </button>
+          {mobileServicesOpen && (
+            <div className="site-mobile-sublinks">
+              <Link to="/services" className="site-mobile-suball">View all services →</Link>
+              {homePageData.services.map((service) => (
+                <Link key={service.path} to={service.path}>
+                  <span>{service.mark}</span>
+                  {service.title}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <NavLink to="/industries">Industries</NavLink>
+        <NavLink to="/portfolio">Portfolio &amp; Work</NavLink>
+        <NavLink to="/case-studies">Case Studies</NavLink>
+        <NavLink to="/blog">Insights &amp; Blog</NavLink>
+        <NavLink to="/careers">Careers</NavLink>
+        <NavLink to="/contact">Contact Us</NavLink>
+
+        <div className="site-mobile-actions">
+          {user ? (
+            <>
+              <Link className="site-mobile-secondary" to={user.role === 'admin' ? '/admin' : '/dashboard'}>
+                Go to Dashboard
+              </Link>
+              <button type="button" className="site-mobile-secondary" onClick={logout}>
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link className="site-mobile-secondary" to="/login">
+              Sign in
+            </Link>
+          )}
+          <Link className="site-mobile-primary" to="/quote">
+            Request a quote <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </nav>
+    </div>
+    </>
   );
 }

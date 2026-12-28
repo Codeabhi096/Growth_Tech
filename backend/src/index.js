@@ -23,17 +23,39 @@ dotenv.config({ path: path.join(__dirname, '../.env') });
 const uploadDir = path.join(__dirname, '../uploads');
 fs.mkdirSync(uploadDir, { recursive: true });
 
+const normalizeOrigin = (value) => String(value || '').trim().replace(/\/+$/, '');
+
 const allowedOrigins = new Set([
   'http://localhost:5173',
   'http://localhost:5174',
-  ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map((s) => s.trim()) : []),
+  ...(process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(',').map(normalizeOrigin).filter(Boolean)
+    : []),
 ]);
+
+function isOriginAllowed(origin) {
+  if (!origin) return true;
+  const clean = normalizeOrigin(origin);
+  if (allowedOrigins.has('*') || allowedOrigins.has(clean)) return true;
+  // Allow Vercel production and preview deployments cleanly
+  try {
+    const parsed = new URL(clean);
+    if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.vercel.app')) {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
 
 app.use(cors({
   origin: (origin, cb) => {
-    if (!origin || allowedOrigins.has(origin)) return cb(null, true);
-    return cb(new Error('Not allowed by CORS'));
+    if (isOriginAllowed(origin)) return cb(null, true);
+    return cb(null, false);
   },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 app.use(express.json({ limit: '2mb' }));
 app.use('/uploads', express.static(uploadDir));
@@ -139,6 +161,10 @@ async function deliverOtp(channel, target, otp) {
 
   throw new Error('Unsupported OTP channel');
 }
+
+app.get('/', (_req, res) => {
+  res.json({ status: 'ok', service: 'Sernite Technology Services API', health: '/api/health' });
+});
 
 app.get('/api/health', (_req, res) => {
   const dbConnected = mongoose.connection.readyState === 1;
@@ -603,7 +629,7 @@ app.get('/api/admin/applications', auth, admin, async (_req, res, next) => {
 });
 app.patch('/api/admin/applications/:id', auth, admin, async (req, res, next) => {
   try {
-    const item = await Application.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true, runValidators: true });
+    const item = await Application.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true, runValidators: true }).populate('career');
     if (!item) return res.status(404).json({ message: 'Application not found' });
     res.json(item);
   } catch (error) { next(error); }

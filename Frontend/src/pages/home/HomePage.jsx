@@ -10,7 +10,9 @@ import { portfolioProjects } from '../../data/portfolioData';
 import { blogPosts } from '../../data/blogData';
 import './HomePage.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 
 const FALLBACK_TESTIMONIALS = [
   {
@@ -29,13 +31,13 @@ const FALLBACK_TESTIMONIALS = [
   },
 ];
 
-function HeroMedia({ reducedMotion }) {
+function HeroMedia({ reducedMotion, isCompactViewport }) {
   const poster = '/media/home/home-collaboration.jpg';
 
   return (
     <div className="home-hero-media" aria-hidden="true">
-      {reducedMotion ? (
-        <img src={poster} alt="" />
+      {reducedMotion || isCompactViewport ? (
+        <img src={poster} alt="" fetchPriority="high" decoding="async" />
       ) : (
         <video autoPlay muted loop playsInline preload="none" poster={poster} tabIndex="-1">
           <source src="/media/home/home-collaboration-loop.mp4" type="video/mp4" />
@@ -52,16 +54,23 @@ export default function HomePage() {
   const [latestBlogs, setLatestBlogs] = useState(() => blogPosts.slice(0, 3));
   const [error, setError] = useState('');
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [isCompactViewport, setIsCompactViewport] = useState(() => window.matchMedia('(max-width: 768px)').matches);
   const pageRef = useRef(null);
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const viewport = window.matchMedia('(max-width: 768px)');
     const updatePreference = (event) => setReducedMotion(event.matches);
+    const updateViewport = (event) => setIsCompactViewport(event.matches);
     if (preference.addEventListener) preference.addEventListener('change', updatePreference);
     else preference.addListener(updatePreference);
+    if (viewport.addEventListener) viewport.addEventListener('change', updateViewport);
+    else viewport.addListener(updateViewport);
     return () => {
       if (preference.removeEventListener) preference.removeEventListener('change', updatePreference);
       else preference.removeListener(updatePreference);
+      if (viewport.removeEventListener) viewport.removeEventListener('change', updateViewport);
+      else viewport.removeListener(updateViewport);
     };
   }, []);
 
@@ -122,7 +131,7 @@ export default function HomePage() {
   return (
     <main className="home-page" ref={pageRef}>
       <section className="home-hero" aria-labelledby="home-title">
-        <HeroMedia reducedMotion={reducedMotion} />
+        <HeroMedia reducedMotion={reducedMotion} isCompactViewport={isCompactViewport} />
         <div className="home-hero-copy">
           <p className="home-kicker"><span>Technology services</span><span>People first. Practical by design.</span></p>
           <h1 id="home-title">Make digital work feel <em>simple.</em></h1>

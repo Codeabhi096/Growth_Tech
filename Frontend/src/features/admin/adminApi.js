@@ -2,7 +2,9 @@
 // Key dependencies: Fetch API, VITE_API_URL, localStorage JWT session.
 // State/Auth notes: Attaches Bearer token from localStorage; throws on 4xx/5xx responses.
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API_BASE = API_URL;
 
 export const getAdminToken = () => localStorage.getItem('sernite_token');
 

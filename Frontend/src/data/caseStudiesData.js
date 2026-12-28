@@ -24,7 +24,7 @@ export const caseStudiesData = [
     year: '2026',
     duration: '22 weeks',
     featured: true,
-    image: 'https://images.pexels.com/photos/5912324/pexels-photo-5912324.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/5912324/pexels-photo-5912324.jpeg?auto=compress&cs=tinysrgb&w=1000',
     imageAlt: 'Operations dashboard displaying real-time analytics and performance metrics on a laptop screen.',
     summary:
       'Replaced disconnected spreadsheets and email threads with a role-based CRM and operations platform supporting dispatch, SLA tracking, and executive reporting.',
@@ -69,7 +69,7 @@ export const caseStudiesData = [
     year: '2026',
     duration: '14 weeks',
     featured: false,
-    image: 'https://images.pexels.com/photos/5452293/pexels-photo-5452293.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/5452293/pexels-photo-5452293.jpeg?auto=compress&cs=tinysrgb&w=1000',
     imageAlt: 'Doctor reviewing digital health records with a patient on a tablet during a clinic consultation.',
     summary:
       'Modernized patient appointment booking, pre-visit intake forms, and clinician schedule views into one accessible, mobile-first experience.',
@@ -114,7 +114,7 @@ export const caseStudiesData = [
     year: '2025',
     duration: '14 weeks',
     featured: false,
-    image: 'https://images.pexels.com/photos/17489163/pexels-photo-17489163/free-photo-of-computer-server-in-data-center-room.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/17489163/pexels-photo-17489163/free-photo-of-computer-server-in-data-center-room.jpeg?auto=compress&cs=tinysrgb&w=1000',
     imageAlt: 'Modern server racks inside a climate-controlled cloud data center.',
     summary:
       'Transitioned a monolithic dispatch platform to containerized cloud infrastructure with automated CI/CD pipelines, health checks, and observability.',
@@ -158,7 +158,7 @@ export const caseStudiesData = [
     year: '2026',
     duration: '18 weeks',
     featured: false,
-    image: 'https://images.pexels.com/photos/17489157/pexels-photo-17489157/free-photo-of-close-up-of-computer-hardware.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/17489157/pexels-photo-17489157/free-photo-of-close-up-of-computer-hardware.jpeg?auto=compress&cs=tinysrgb&w=1000',
     imageAlt: 'High-performance computing hardware representing scalable digital commerce infrastructure.',
     summary:
       'Built a fast, mobile-first commerce storefront connected to real-time warehouse stock, order workflows, and payment reconciliation.',
@@ -203,7 +203,7 @@ export const caseStudiesData = [
     year: '2025',
     duration: '16 weeks',
     featured: false,
-    image: 'https://images.pexels.com/photos/8511933/pexels-photo-8511933.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/8511933/pexels-photo-8511933.jpeg?auto=compress&cs=tinysrgb&w=1000',
     imageAlt: 'Financial analyst inspecting interactive charts and reporting dashboards on a laptop.',
     summary:
       'Delivered a secure self-service client portal with JWT authentication, role-based access control, and structured portfolio reporting views.',
@@ -248,7 +248,7 @@ export const caseStudiesData = [
     year: '2026',
     duration: '12 weeks',
     featured: false,
-    image: 'https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1000',
     imageAlt: 'Structured server infrastructure powering secure enterprise AI indexing and data pipelines.',
     summary:
       'Built an internal knowledge search and summarization assistant that surfaces source-cited answers while respecting department access rules.',

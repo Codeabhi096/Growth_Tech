@@ -9,7 +9,7 @@ export const industriesData = [
     code: '01',
     name: 'Financial Services',
     tagline: 'Trustworthy digital platforms for banking, payments, and wealth operations.',
-    image: 'https://images.pexels.com/photos/6732203/pexels-photo-6732203.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/6732203/pexels-photo-6732203.jpeg?auto=compress&cs=tinysrgb&w=1000',
     challenge:
       'Legacy portals, fragmented onboarding, and strict compliance requirements slow down customer self-service and internal reporting.',
     solution:
@@ -30,7 +30,7 @@ export const industriesData = [
     code: '02',
     name: 'Healthcare',
     tagline: 'Accessible, dependable digital systems built around patients and care teams.',
-    image: 'https://images.pexels.com/photos/4225880/pexels-photo-4225880.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/4225880/pexels-photo-4225880.jpeg?auto=compress&cs=tinysrgb&w=1000',
     challenge:
       'Care coordinators and patients deal with disconnected appointment systems, paper intake, and hard-to-navigate mobile interfaces.',
     solution:
@@ -51,7 +51,7 @@ export const industriesData = [
     code: '03',
     name: 'Retail & Commerce',
     tagline: 'Fast storefronts and connected fulfillment across web, mobile, and warehouse.',
-    image: 'https://images.pexels.com/photos/5498024/pexels-photo-5498024.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/5498024/pexels-photo-5498024.jpeg?auto=compress&cs=tinysrgb&w=1000',
     challenge:
       'Siloed inventory, slow mobile product pages, and rigid checkout flows hurt conversion and create fulfillment delays.',
     solution:
@@ -72,7 +72,7 @@ export const industriesData = [
     code: '04',
     name: 'Manufacturing',
     tagline: 'Connected operations, supply chain visibility, and workflow automation.',
-    image: 'https://images.pexels.com/photos/8438994/pexels-photo-8438994.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/8438994/pexels-photo-8438994.jpeg?auto=compress&cs=tinysrgb&w=1000',
     challenge:
       'Plant managers and operations teams often rely on spreadsheets and disconnected legacy tools to track orders, vendors, and quality checks.',
     solution:
@@ -93,7 +93,7 @@ export const industriesData = [
     code: '05',
     name: 'Education',
     tagline: 'Intuitive learning platforms and enrollment systems for students and staff.',
-    image: 'https://images.pexels.com/photos/9159042/pexels-photo-9159042.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/9159042/pexels-photo-9159042.jpeg?auto=compress&cs=tinysrgb&w=1000',
     challenge:
       'Students, parents, and faculty struggle with dated portals that break on mobile devices and bury key schedules or resources.',
     solution:
@@ -114,7 +114,7 @@ export const industriesData = [
     code: '06',
     name: 'Professional Services',
     tagline: 'Client workspaces, CRM pipelines, and AI-assisted knowledge retrieval.',
-    image: 'https://images.pexels.com/photos/3747070/pexels-photo-3747070.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/3747070/pexels-photo-3747070.jpeg?auto=compress&cs=tinysrgb&w=1000',
     challenge:
       'Advisory and service firms lose billable time searching scattered documents and manually coordinating client handoffs.',
     solution:

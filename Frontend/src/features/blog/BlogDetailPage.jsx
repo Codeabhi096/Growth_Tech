@@ -8,7 +8,9 @@ import { Link, useParams } from 'react-router-dom';
 import { blogPosts } from '../../data/blogData';
 import './BlogPages.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 
 const formatDate = (iso) =>
   new Date(iso || Date.now()).toLocaleDateString('en-US', {
@@ -44,7 +46,7 @@ export default function BlogDetailPage() {
               found.thumbnail ||
               found.image ||
               localMatch?.image ||
-              'https://images.pexels.com/photos/7567208/pexels-photo-7567208.jpeg?auto=compress&cs=tinysrgb&w=1600',
+              'https://images.pexels.com/photos/7567208/pexels-photo-7567208.jpeg?auto=compress&cs=tinysrgb&w=1000',
             sections:
               Array.isArray(found.sections) && found.sections.length > 0
                 ? found.sections
@@ -74,7 +76,7 @@ export default function BlogDetailPage() {
                   item.thumbnail ||
                   item.image ||
                   m?.image ||
-                  'https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&cs=tinysrgb&w=1600',
+                  'https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&cs=tinysrgb&w=1000',
               };
             });
           setRelatedPosts(others);

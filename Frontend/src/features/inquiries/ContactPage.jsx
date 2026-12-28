@@ -8,7 +8,9 @@ import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
 import './ContactPage.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 
 const INDUSTRY_OPTIONS = [
   ...homePageData.industries.map((item) => item.name),

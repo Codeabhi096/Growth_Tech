@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "npm run dev --prefix frontend",
-    "install:frontend": "npm install --prefix frontend",
-    "build": "npm run build --prefix frontend"
+    "dev": "npm run dev --prefix Frontend",
+    "install:frontend": "npm install --prefix Frontend",
+    "build": "npm run build --prefix Frontend"
   }
 }

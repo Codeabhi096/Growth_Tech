@@ -824,18 +824,26 @@
     grid-template-columns: 1fr;
   }
 
+  .adm-main-wrap,
+  .adm-content {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
   .adm-sidebar {
     position: fixed;
     left: 0;
     top: 0;
     bottom: 0;
-    width: 280px;
+    width: min(280px, 85vw);
+    z-index: 80;
     transform: translateX(-100%);
     transition: transform 0.22s ease;
   }
 
   .adm-sidebar.is-open {
     transform: translateX(0);
+    box-shadow: 0 0 0 100vmax rgba(14, 30, 35, 0.45);
   }
 
   .adm-mobile-close,

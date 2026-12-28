@@ -8,7 +8,9 @@ import { Link, useParams } from 'react-router-dom';
 import { portfolioProjects } from '../../data/portfolioData';
 import './ProjectsPage.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { API_URL } from '../../config/api';
+
+const API = API_URL;
 
 const PROJECT_IMAGE_BY_SLUG = {
   'atlas-commerce': '/media/portfolio/atlas-commerce.jpg',
