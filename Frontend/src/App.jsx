@@ -1,8 +1,13 @@
+// Purpose: Root React component defining all 30+ frontend routes, scroll-to-top behavior, shared Header/Footer layout, and the inline ServiceDetail page for Pages 6–15.
+// Key dependencies: react-router-dom, Header.jsx, Footer.css, and all page/feature components under src/pages/ and src/features/.
+// Affects: Controls navigation and which page renders for every URL in the Sernite website (loaded by src/main.jsx).
+
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import HomePage from './pages/home/HomePage';
 import AboutPage from './pages/company/AboutPage';
 import ServicesPage from './pages/services/ServicesPage';
+import ServiceDetailPage from './pages/services/ServiceDetailPage';
 import IndustriesPage from './pages/industries/IndustriesPage';
 import Header from './components/layout/Header';
 import SignInPage from './features/auth/SignInPage';
@@ -372,7 +377,7 @@ function RoutesInner() {
     <Route path="/" element={<HomePage/>}/>
     <Route path="/about" element={<AboutPage/>}/><Route path="/services" element={<ServicesPage/>}/>
     <Route path="/industries" element={<IndustriesPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="/quote" element={<QuotePage/>}/>
-    <Route path="/web-development" element={<ServiceDetail/>}/><Route path="/software-development" element={<ServiceDetail/>}/><Route path="/mobile-app-development" element={<ServiceDetail/>}/><Route path="/android-app-development" element={<ServiceDetail/>}/><Route path="/ios-app-development" element={<ServiceDetail/>}/><Route path="/cloud-computing" element={<ServiceDetail/>}/><Route path="/ai-machine-learning" element={<ServiceDetail/>}/><Route path="/ui-ux-design" element={<ServiceDetail/>}/><Route path="/e-commerce-development" element={<ServiceDetail/>}/><Route path="/crm-erp-development" element={<ServiceDetail/>}/>
+    <Route path="/web-development" element={<ServiceDetailPage/>}/><Route path="/software-development" element={<ServiceDetailPage/>}/><Route path="/mobile-app-development" element={<ServiceDetailPage/>}/><Route path="/android-app-development" element={<ServiceDetailPage/>}/><Route path="/ios-app-development" element={<ServiceDetailPage/>}/><Route path="/cloud-computing" element={<ServiceDetailPage/>}/><Route path="/ai-machine-learning" element={<ServiceDetailPage/>}/><Route path="/ui-ux-design" element={<ServiceDetailPage/>}/><Route path="/e-commerce-development" element={<ServiceDetailPage/>}/><Route path="/crm-erp-development" element={<ServiceDetailPage/>}/>
     <Route path="/portfolio" element={<PortfolioPage/>}/><Route path="/projects" element={<ProjectsPage/>}/><Route path="/projects/:slug" element={<ProjectDetailPage/>}/><Route path="/case-studies" element={<CaseStudiesPage/>}/>
     <Route path="/team" element={<TeamPage/>}/><Route path="/careers" element={<CareersPage/>}/><Route path="/blog" element={<BlogListingPage/>}/><Route path="/blog/:slug" element={<BlogDetailPage/>}/><Route path="/testimonials" element={<TestimonialsPage/>}/><Route path="/faq" element={<FaqPage/>}/>
     <Route path="/register" element={<RegisterPage/>}/><Route path="/login" element={<SignInPage/>}/>

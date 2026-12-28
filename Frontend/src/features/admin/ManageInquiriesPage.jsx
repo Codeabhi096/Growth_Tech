@@ -6,9 +6,26 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AdminLayout from './AdminLayout';
+import ExportMenu from './ExportMenu';
 import { adminRequest, formatAdminDate } from './adminApi';
 
 const STATUS_OPTIONS = ['New', 'In Progress', 'Resolved'];
+
+const INQUIRY_EXPORT_COLUMNS = [
+  { label: 'Name', key: 'name' },
+  { label: 'Email', key: 'email' },
+  { label: 'Phone', key: 'phone' },
+  { label: 'Company', key: 'company' },
+  { label: 'Source', getValue: (row) => (row.source === 'quote' ? 'Quote Request' : 'Contact Inquiry') },
+  { label: 'Service', key: 'service' },
+  { label: 'Budget', key: 'budget' },
+  { label: 'Timeline', key: 'timeline' },
+  { label: 'Subject', key: 'subject' },
+  { label: 'Status', key: 'status' },
+  { label: 'Message', key: 'message' },
+  { label: 'CRM Notes', key: 'crmNotes' },
+  { label: 'Submitted Date', getValue: (row) => formatAdminDate(row.createdAt) },
+];
 
 export default function ManageInquiriesPage() {
   const [items, setItems] = useState([]);
@@ -103,6 +120,16 @@ export default function ManageInquiriesPage() {
           <p>Review contact messages and quote requests, update handling status, and record follow-up notes.</p>
         </div>
         <div className="adm-head-actions">
+          <ExportMenu
+            filename="sernite-crm-inquiries"
+            title="Sernite CRM Inquiries Report"
+            subtitle="Filtered contact inquiries and quote requests"
+            sheetName="Inquiries"
+            columns={INQUIRY_EXPORT_COLUMNS}
+            rows={filteredItems}
+            onFeedback={setFeedback}
+            disabled={loading}
+          />
           <button type="button" className="adm-btn-outline" onClick={loadInquiries} disabled={loading}>
             {loading ? 'Refreshing…' : 'Refresh'}
           </button>

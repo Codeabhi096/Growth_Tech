@@ -1,3 +1,7 @@
+// Purpose: Defines all MongoDB/Mongoose schemas and models (User, OtpVerification, Admin, Contact, Inquiry, Blog, Project, Testimonial, Career, Application).
+// Key dependencies: mongoose.
+// Affects: Used by backend/src/index.js and backend/src/middleware.js to store, validate, and query all website data in MongoDB.
+
 import mongoose from 'mongoose';
 
 const timestamps = { timestamps: true };

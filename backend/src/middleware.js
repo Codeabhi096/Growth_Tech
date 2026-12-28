@@ -1,3 +1,7 @@
+// Purpose: Express middleware for JWT authentication (`auth`) and admin role authorization (`admin`).
+// Key dependencies: jsonwebtoken, models.js (Admin and User models).
+// Affects: Protects private routes in backend/src/index.js such as /api/auth/me, /api/dashboard/me, and all /api/admin/* endpoints.
+
 import jwt from 'jsonwebtoken';
 import { Admin, User } from './models.js';
 

@@ -5,6 +5,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import OtpVerifyRow from '../../components/ui/OtpVerifyRow';
+import GoogleSignInButton from '../../components/ui/GoogleSignInButton';
 import './SignInPage.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -252,6 +253,8 @@ export default function SignInPage() {
                 </p>
               )}
             </form>
+
+            <GoogleSignInButton text="signin_with" label="Sign in with Google" />
 
             <p className="signin-footer-link">
               Don&apos;t have an account? <Link to="/register">Create an account →</Link>

@@ -5,6 +5,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import OtpVerifyRow from '../../components/ui/OtpVerifyRow';
+import GoogleSignInButton from '../../components/ui/GoogleSignInButton';
 import './SignInPage.css';
 import './RegisterPage.css';
 
@@ -353,6 +354,8 @@ export default function RegisterPage() {
                 </p>
               )}
             </form>
+
+            <GoogleSignInButton text="signup_with" label="Sign up with Google" />
 
             <p className="signin-footer-link">
               Already have an account? <Link to="/login">Sign in →</Link>

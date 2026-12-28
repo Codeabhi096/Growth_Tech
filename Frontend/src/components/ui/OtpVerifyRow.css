@@ -1,3 +1,7 @@
+/* Purpose: Styles for the reusable inline Email/Mobile OTP verification row (send button, OTP input, confirm button, and status feedback).
+   Key dependencies: Imported by Frontend/src/components/ui/OtpVerifyRow.jsx.
+   Affects: OTP verification UI on RegisterPage, SignInPage, ForgotPasswordPage, and CareersPage. */
+
 .otp-row {
   margin-top: 6px;
   display: flex;

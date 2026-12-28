@@ -1,3 +1,7 @@
+// Purpose: Main Express backend server entry point for Sernite (auth, OTP, Google Sign-In, contact/quote forms, blogs, projects, testimonials, careers, resume uploads, user & admin APIs, and DB seed).
+// Key dependencies: models.js (MongoDB schemas), middleware.js (auth & admin guards), Express, Mongoose, bcryptjs, jsonwebtoken, multer, nodemailer.
+// Affects: All backend-connected frontend pages (SignIn, Register, Forgot/Reset Password, Contact, Quote, Portfolio, Projects, Case Studies, Blogs, Testimonials, Careers, UserDashboard, AdminDashboard, ManageInquiries).
+
 import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
@@ -136,7 +140,24 @@ async function deliverOtp(channel, target, otp) {
   throw new Error('Unsupported OTP channel');
 }
 
-app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
+app.get('/api/health', (_req, res) => {
+  const dbConnected = mongoose.connection.readyState === 1;
+  res.status(dbConnected ? 200 : 503).json({
+    status: dbConnected ? 'ok' : 'degraded',
+    database: dbConnected ? 'connected' : 'disconnected',
+    googleAuthConfigured: Boolean(process.env.GOOGLE_CLIENT_ID),
+  });
+});
+
+app.use('/api', (req, res, next) => {
+  if (req.path === '/health') return next();
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({
+      message: 'Database is currently unavailable. Please check your MongoDB connection and restart the backend server.',
+    });
+  }
+  return next();
+});
 
 app.post('/api/auth/send-otp', async (req, res, next) => {
   try {
@@ -590,8 +611,16 @@ app.patch('/api/admin/applications/:id', auth, admin, async (req, res, next) => 
 
 app.use((error, _req, res, _next) => {
   console.error(error);
-  const status = error.name === 'ValidationError' ? 400 : error.code === 11000 ? 409 : 500;
-  res.status(status).json({ message: status === 500 ? 'Internal server error' : error.message });
+  if (error.message === 'Not allowed by CORS') {
+    return res.status(403).json({ message: 'Request origin is not allowed by CORS configuration.' });
+  }
+  if (error.name === 'ValidationError' || error.name === 'CastError' || error.name === 'MulterError') {
+    return res.status(400).json({ message: error.message || 'Invalid request data.' });
+  }
+  if (error.code === 11000) {
+    return res.status(409).json({ message: 'A record with this unique value already exists.' });
+  }
+  return res.status(500).json({ message: 'Internal server error' });
 });
 
 async function seed() {
@@ -687,9 +716,15 @@ async function seed() {
 }
 
 async function start() {
+  if (!process.env.JWT_SECRET) {
+    console.error('CRITICAL: JWT_SECRET is missing in backend/.env. Authentication routes will fail.');
+  }
+  if (!process.env.MONGODB_URI) {
+    console.warn('WARNING: MONGODB_URI is missing in backend/.env. Falling back to local MongoDB.');
+  }
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/sernite';
   try {
-    await mongoose.connect(uri);
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 });
     await seed();
     console.log('MongoDB connected');
   } catch (error) {

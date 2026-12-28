@@ -6,7 +6,101 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import AdminLayout from './AdminLayout';
+import ExportMenu from './ExportMenu';
 import { adminRequest, formatAdminDate, slugify } from './adminApi';
+
+const EXPORT_CONFIG = {
+  overview: {
+    filename: 'sernite-crm-inquiries',
+    title: 'Sernite CRM Inquiries Report',
+    subtitle: 'All contact inquiries and quote requests',
+    sheetName: 'Inquiries',
+    columns: [
+      { label: 'Name', key: 'name' },
+      { label: 'Email', key: 'email' },
+      { label: 'Phone', key: 'phone' },
+      { label: 'Source', getValue: (r) => (r.source === 'quote' ? 'Quote' : 'Contact') },
+      { label: 'Service', key: 'service' },
+      { label: 'Budget', key: 'budget' },
+      { label: 'Timeline', key: 'timeline' },
+      { label: 'Subject', key: 'subject' },
+      { label: 'Status', key: 'status' },
+      { label: 'CRM Notes', key: 'crmNotes' },
+      { label: 'Date', getValue: (r) => formatAdminDate(r.createdAt) },
+    ],
+  },
+  blogs: {
+    filename: 'sernite-blogs',
+    title: 'Sernite Blog Posts Report',
+    subtitle: 'Published and draft articles',
+    sheetName: 'Blogs',
+    columns: [
+      { label: 'Title', key: 'title' },
+      { label: 'Slug', key: 'slug' },
+      { label: 'Category', key: 'category' },
+      { label: 'Author', key: 'author' },
+      { label: 'Published', getValue: (r) => (r.published ? 'Yes' : 'Draft') },
+      { label: 'Summary', key: 'summary' },
+      { label: 'Date', getValue: (r) => formatAdminDate(r.createdAt) },
+    ],
+  },
+  projects: {
+    filename: 'sernite-projects',
+    title: 'Sernite Portfolio Projects Report',
+    subtitle: 'Portfolio and project records',
+    sheetName: 'Projects',
+    columns: [
+      { label: 'Title', key: 'title' },
+      { label: 'Slug', key: 'slug' },
+      { label: 'Category', key: 'category' },
+      { label: 'Client', key: 'client' },
+      { label: 'Technologies', getValue: (r) => (r.technologies || []).join(', ') },
+      { label: 'Featured', getValue: (r) => (r.featured ? 'Yes' : 'No') },
+      { label: 'Summary', key: 'summary' },
+    ],
+  },
+  testimonials: {
+    filename: 'sernite-testimonials',
+    title: 'Sernite Testimonials Report',
+    subtitle: 'Client feedback records',
+    sheetName: 'Testimonials',
+    columns: [
+      { label: 'Name', key: 'name' },
+      { label: 'Role', key: 'role' },
+      { label: 'Company', key: 'company' },
+      { label: 'Quote', key: 'quote' },
+      { label: 'Date', getValue: (r) => formatAdminDate(r.createdAt) },
+    ],
+  },
+  careers: {
+    filename: 'sernite-applications',
+    title: 'Sernite Career Applications Report',
+    subtitle: 'Candidate applications',
+    sheetName: 'Applications',
+    columns: [
+      { label: 'Candidate', key: 'name' },
+      { label: 'Email', key: 'email' },
+      { label: 'Phone', key: 'phone' },
+      { label: 'Role', getValue: (r) => r.career?.title || '—' },
+      { label: 'Status', key: 'status' },
+      { label: 'Applied Date', getValue: (r) => formatAdminDate(r.createdAt) },
+    ],
+  },
+  users: {
+    filename: 'sernite-users',
+    title: 'Sernite Registered Users Report',
+    subtitle: 'All registered website users',
+    sheetName: 'Users',
+    columns: [
+      { label: 'Name', key: 'name' },
+      { label: 'Email', key: 'email' },
+      { label: 'Phone', key: 'phone' },
+      { label: 'Company', key: 'company' },
+      { label: 'Role', key: 'role' },
+      { label: 'Joined Date', getValue: (r) => formatAdminDate(r.createdAt) },
+    ],
+  },
+};
 
 const BACKEND_ORIGIN = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
 
@@ -319,6 +413,20 @@ export default function AdminDashboardPage() {
     ? Math.round((resolvedCount / totalInquiriesCount) * 100)
     : 0;
 
+  const activeExportRows =
+    activeTab === 'blogs'
+      ? blogs
+      : activeTab === 'projects'
+        ? projects
+        : activeTab === 'testimonials'
+          ? testimonials
+          : activeTab === 'careers'
+            ? applications
+            : activeTab === 'users'
+              ? users
+              : inquiries;
+  const activeExportCfg = EXPORT_CONFIG[activeTab] || EXPORT_CONFIG.overview;
+
   return (
     <AdminLayout activeTab={activeTab} onTabChange={setTab}>
       {/* Advanced Animated Command Banner */}
@@ -355,6 +463,16 @@ export default function AdminDashboardPage() {
               <button type="button" className="adm-btn-ghost" onClick={loadAll} disabled={loading}>
                 {loading ? 'Syncing…' : '↻ Sync Data'}
               </button>
+              <ExportMenu
+                filename={activeExportCfg.filename}
+                title={activeExportCfg.title}
+                subtitle={activeExportCfg.subtitle}
+                sheetName={activeExportCfg.sheetName}
+                columns={activeExportCfg.columns}
+                rows={activeExportRows}
+                onFeedback={setFeedback}
+                disabled={loading}
+              />
             </div>
           </div>
 

@@ -1,220 +1,244 @@
-# Sernite Frontend Modernization
+# Sernite Technology Services — Full Stack MERN Website
 
-## Project status
+A complete **30-page technology services website** built with the **MERN stack** (React.js, Node.js, Express.js, MongoDB), featuring JWT authentication, bcrypt password hashing, Email/Mobile OTP verification, Google Sign-In (OAuth 2.0), resume uploads, User Dashboard, and an Admin Dashboard + CRM with **CSV, Excel (`.xls`), and PDF export**.
 
-This repository currently contains a MERN prototype. The active work is **Phase 1: frontend modernization only**. The existing `backend/` is legacy prototype code and is out of scope for Phase 1: do not extend, refactor, or depend on it while modernizing pages.
+---
 
-No page is considered production-ready just because its prototype route exists. Each page must be reviewed, implemented/refactored, manually verified, and approved separately.
+## Tech Stack
 
-## Step 0 — Prototype audit
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite 6, React Router DOM 7, HTML5, CSS3, JavaScript (ES6+) |
+| Backend | Node.js (ES Modules), Express 5, CORS, Multer, Nodemailer |
+| Database | MongoDB & Mongoose 8 |
+| Auth & Security | `bcryptjs`, JWT (`jsonwebtoken`), OTP Verification, Google OAuth 2.0 (`gsi/client`) |
+| Version Control | Git & GitHub |
 
-### Current repository shape
+---
+
+## Project Structure
 
 ```text
 Growth_Tech/
-  frontend/
-    index.html
-    package.json
-    src/
-      main.jsx
-      App.jsx
-      styles.css
-      data/
-        homePageData.js
-      pages/home/
-        HomePage.jsx
-        HomePage.css
-      services/
-        apiClient.js
-        endpoints.js
-        adapters/localAdapter.js
-  backend/                 # Existing prototype, moved from server/ without code changes
-  docs/
-    README.md
-  package.json
-  .gitignore
-  README.md
+├── Frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── public/media/                # Local images, video, and SVG technology logos
+│   └── src/
+│       ├── main.jsx                 # React entry point
+│       ├── App.jsx                  # Router, layout shell, Header & Footer
+│       ├── styles.css               # Global base styles
+│       ├── Footer.css               # Footer styles
+│       ├── components/
+│       │   ├── layout/Header.jsx    # Sticky responsive navbar + 10-service mega menu
+│       │   └── ui/
+│       │       ├── OtpVerifyRow.jsx
+│       │       └── GoogleSignInButton.jsx
+│       ├── data/                    # Static/fallback content & servicePagesData.js
+│       ├── pages/
+│       │   ├── home/                # Page 1: Home Page
+│       │   ├── company/             # Page 2: About Us, Page 19: Our Team
+│       │   ├── services/            # Page 3: Services & Pages 6–15: ServiceDetailPage
+│       │   ├── industries/          # Page 4: Industries We Serve
+│       │   └── faq/                 # Page 24: FAQ
+│       ├── features/
+│       │   ├── inquiries/           # Page 5: Contact Us
+│       │   ├── quote/               # Page 25: Request a Quote
+│       │   ├── portfolio/           # Pages 16–18: Portfolio, Case Studies, Projects & Detail
+│       │   ├── careers/             # Page 20: Careers + resume upload
+│       │   ├── blog/                # Pages 21–22: Blog Listing & Details
+│       │   ├── testimonials/        # Page 23: Testimonials
+│       │   ├── auth/                # Pages 26–27: Register, Sign In, Forgot/Reset Password
+│       │   ├── dashboard/           # Page 28: User Dashboard
+│       │   └── admin/               # Pages 29–30: Admin Dashboard, CRM Inquiries & Export
+│       └── services/                # apiClient.js, endpoints.js, localAdapter.js
+├── backend/
+│   ├── package.json
+│   ├── uploads/                     # Uploaded candidate resumes (.pdf/.doc/.docx)
+│   └── src/
+│       ├── index.js                 # Express server, routes, health check & seed()
+│       ├── middleware.js            # JWT auth & admin role middleware
+│       └── models.js                # Mongoose schemas & models
+├── docs/
+└── package.json
 ```
 
-### Findings
+---
 
-- The frontend is a Vite + React application using React Router.
-- `frontend/src/App.jsx` still owns most route definitions, page components, forms, auth state, API calls, and dashboard state. It is the main extraction/refactor boundary.
-- `frontend/src/styles.css` contains the existing global styling and design tokens in one stylesheet.
-- Most prototype routes still call `http://localhost:5000/api` directly through a helper in `App.jsx`. Page 1 has a small local-only adapter and initial endpoint registry; the remaining routes have not been moved to that boundary.
-- Page 1 is extracted to `frontend/src/pages/home/` and reads its public content through that local-only adapter. Other prototype routes remain in `App.jsx` and still use the legacy API helper; they have not been refactored in this step.
-- Authentication currently uses `localStorage` for token and user state. Phase 1 mock auth must remain frontend-only and must not persist real passwords or pretend to provide production security.
-- Prototype routes exist for the requested page set, but several routes share one template or data source. Route presence is not evidence that page-specific content, accessibility, responsive behavior, or workflows are complete.
-- The app folders are now physically separated as `frontend/`, `backend/`, and `docs/`. `client/` and `server/` were moved to their corresponding names; backend source and credentials were not edited.
-- Root `npm run dev` and `npm run build` now target only `frontend/`. Other prototype routes still depend on the legacy API; they must be migrated to local adapters one approved page/module at a time.
-- No Sernite-owned team, office, event, project, or customer media was provided. The Home review draft uses locally stored Pexels stock photos/video and Simple Icons marks. Stock people are not Sernite employees, concept cards are not shipped projects, and sample article ideas are not published posts.
-- GitHub branch/remote and push readiness must be checked in the actual Git working copy before a commit or push. Do not include `.env`, credentials, or real personal inquiry data in commits.
+## All 30 Required Website Pages
 
-## Phase 1 — Frontend-only architecture
+| # | Page | Route |
+|---:|---|---|
+| 1 | Home Page | `/` |
+| 2 | About Us | `/about` |
+| 3 | Our Services | `/services` |
+| 4 | Industries We Serve | `/industries` |
+| 5 | Contact Us | `/contact` |
+| 6 | Web Development Services | `/web-development` |
+| 7 | Software Development Services | `/software-development` |
+| 8 | Mobile App Development | `/mobile-app-development` |
+| 9 | Android App Development | `/android-app-development` |
+| 10 | iOS App Development | `/ios-app-development` |
+| 11 | Cloud Computing Services | `/cloud-computing` |
+| 12 | Artificial Intelligence & Machine Learning | `/ai-machine-learning` |
+| 13 | UI/UX Design Services | `/ui-ux-design` |
+| 14 | E-commerce Development | `/e-commerce-development` |
+| 15 | Custom CRM & ERP Development | `/crm-erp-development` |
+| 16 | Our Portfolio | `/portfolio` |
+| 17 | Case Studies | `/case-studies` |
+| 18 | Our Projects (+ Detail) | `/projects`, `/projects/:slug` |
+| 19 | Our Team | `/team` |
+| 20 | Careers / Job Opportunities | `/careers` |
+| 21 | Blog Listing | `/blog` |
+| 22 | Blog Details | `/blog/:slug` |
+| 23 | Testimonials | `/testimonials` |
+| 24 | Frequently Asked Questions | `/faq` |
+| 25 | Request a Quote | `/quote` |
+| 26 | User Registration | `/register` |
+| 27 | User Login (+ Forgot/Reset Password) | `/login`, `/forgot-password`, `/reset-password` |
+| 28 | User Dashboard | `/dashboard` |
+| 29 | Admin Dashboard | `/admin` |
+| 30 | Manage Contact Inquiries (CRM + CSV/Excel/PDF Export) | `/admin/inquiries` |
 
-### Target folder map
+---
 
-```text
-frontend/
-  index.html
-  package.json
-  public/
-    media/                       # Only verified/licensed local assets
-  src/
-    app/                         # Router, app shell, providers
-    components/
-      layout/                    # Header, footer, navigation, page shell
-      ui/                         # Accessible reusable primitives
-      sections/                   # Reusable page sections
-    config/                      # Public frontend configuration only
-    data/                        # Editorial/demo content and mock records
-    features/
-      auth/
-      blog/
-      careers/
-      inquiries/
-      portfolio/
-      quote/
-      testimonials/
-    pages/                       # Route-level page compositions
-    services/
-      apiClient.js               # Stable service boundary; local adapter in Phase 1
-      endpoints.js               # Endpoint names/contracts for Phase 2 handoff
-      adapters/
-        localAdapter.js          # Mock/local persistence; no server calls in Phase 1
-    styles/
-      tokens.css
-      global.css
-      motion.css
-    utils/
-  backend/                       # Existing legacy prototype; Phase 2 work only
-  docs/                          # Approved architecture and handoff documentation
-  README.md
+## Local Setup Instructions
+
+### 1. Backend Setup
+
+Create `backend/.env` (never commit `.env` to Git):
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+PORT=5000
+CLIENT_URL=http://localhost:5173
+GOOGLE_CLIENT_ID=your_google_oauth_client_id
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_app_password
+SMTP_FROM=Sernite <your_email@gmail.com>
 ```
 
-### Phase 1 rules
+Install dependencies and start the backend:
 
-1. Keep all UI state, local persistence, mock API adapters, and any future AI/LLM helpers inside `frontend/`.
-2. Do not call the Node server or MongoDB from Phase 1 pages. Components use `apiClient.js`; its Phase 1 implementation talks only to the local adapter.
-3. Keep service contracts stable so Phase 2 can replace the adapter without rewriting page components.
-4. Mock/local data is demo data, not secure authentication or production persistence. Never store real passwords, access tokens, or secrets in frontend storage.
-5. Use restrained enterprise styling: readable editorial typography, clear hierarchy, strong contrast, purposeful spacing, and reduced-motion support. No generic gradient/glass/neon treatment.
-6. Use only verified local media. If an approved image or video is not available, mark the slot clearly and do not invent an asset URL.
-7. Add a concise purpose/dependencies/state-auth header to each new or refactored source file. Inline comments explain non-obvious decisions only.
-8. Work on one page or one cohesive module at a time. After its review and verification checklist, stop for the user's approval and GitHub push before starting the next item.
-
-### Local setup
-
-Frontend dependencies are declared in `frontend/package.json`. From the repository root:
-
-```cmd
-npm.cmd run install:frontend
-npm.cmd run dev
+```bash
+cd backend
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:5173`.
+Verify backend & database status at: `http://localhost:5000/api/health`
 
-The Home page works from local data without the backend. Other unrefactored prototype routes may show missing-data/error states until their approved Phase 1 steps replace API calls with local adapters. Do not start or modify `backend/` as part of Phase 1.
+### 2. Frontend Setup
 
-Frontend environment variables:
+Create `Frontend/.env` (only public `VITE_*` variables — never put private keys here):
 
-- Phase 1 should need no private environment variables.
-- `VITE_DATA_MODE=local` may select the local adapter.
-- `VITE_API_URL` is reserved for the Phase 2 adapter and must never contain a secret.
-- Browser-exposed `VITE_*` values are public. Never put database credentials, signing keys, or private AI keys there.
-- No active AI/LLM helper was found during the audit. Any later AI demo must be a local deterministic adapter with no embedded provider key.
-
-## 30-page refactor and verification matrix
-
-All rows are **pending production refactor and page review**. Prototype routes are listed only to aid migration; they are not completion claims.
-
-| # | Required page | Prototype route | Planned frontend domain |
-|---:|---|---|---|
-| 1 | Home Page | `/` | `pages/home/` |
-| 2 | About Us | `/about` | `pages/company/` |
-| 3 | Our Services | `/services` | `pages/services/` |
-| 4 | Industries We Serve | `/industries` | `pages/industries/` |
-| 5 | Contact Us | `/contact` | `features/inquiries/` |
-| 6 | Web Development Services | `/web-development` | `pages/services/web-development/` |
-| 7 | Software Development Services | `/software-development` | `pages/services/software-development/` |
-| 8 | Mobile App Development | `/mobile-app-development` | `pages/services/mobile-app-development/` |
-| 9 | Android App Development | `/android-app-development` | `pages/services/android-app-development/` |
-| 10 | iOS App Development | `/ios-app-development` | `pages/services/ios-app-development/` |
-| 11 | Cloud Computing Services | `/cloud-computing` | `pages/services/cloud-computing/` |
-| 12 | Artificial Intelligence & Machine Learning | `/ai-machine-learning` | `pages/services/ai-machine-learning/` |
-| 13 | UI/UX Design Services | `/ui-ux-design` | `pages/services/ui-ux-design/` |
-| 14 | E-commerce Development | `/e-commerce-development` | `pages/services/e-commerce-development/` |
-| 15 | Custom CRM & ERP Development | `/crm-erp-development` | `pages/services/crm-erp-development/` |
-| 16 | Our Portfolio | `/portfolio` | `features/portfolio/` |
-| 17 | Case Studies | `/case-studies` | `features/portfolio/` |
-| 18 | Our Projects | `/projects` | `features/portfolio/` |
-| 19 | Our Team | `/team` | `pages/company/` |
-| 20 | Careers / Job Opportunities | `/careers` | `features/careers/` |
-| 21 | Blog Listing | `/blog` | `features/blog/` |
-| 22 | Blog Details | `/blog/:slug` | `features/blog/` |
-| 23 | Testimonials | `/testimonials` | `features/testimonials/` |
-| 24 | Frequently Asked Questions | `/faq` | `pages/faq/` |
-| 25 | Request a Quote | `/quote` | `features/quote/` |
-| 26 | User Registration | `/register` | `features/auth/` |
-| 27 | User Login | `/login` | `features/auth/` |
-| 28 | User Dashboard | `/dashboard` | `features/dashboard/` |
-| 29 | Admin Dashboard | `/admin` | `features/admin/` |
-| 30 | Manage Contact Inquiries | `/admin/inquiries` | `features/admin/inquiries/` |
-
-### Per-page verification checklist
-
-- Correct route, navigation, page title, primary call to action, and not-found behavior.
-- Page-specific content is useful and distinct; no accidental service-template duplication.
-- Keyboard navigation, semantic headings/labels, focus visibility, contrast, and reduced-motion behavior.
-- Mobile, tablet, and desktop layout; no horizontal overflow or avoidable layout shift.
-- Loading, empty, success, and error states for local adapter interactions.
-- Local adapter behavior verified without a running backend.
-- No secrets, unverified media URLs, console errors, or dead internal links.
-- Build succeeds. Record manual checks and remaining verified-asset needs before asking for approval.
-
-## Migration sequence and approval gate
-
-Step 0 (audit, README, and route/folder plan) is complete. The physical `frontend/`, `backend/`, and `docs/` separation is now in place. Page 1 has explicit approval and is implemented as a review draft in `frontend/`; it is not marked accepted or production-ready. Rows 2–30 remain pending.
-
-The Home review draft has a people-first hero with locally stored collaboration footage, plain-language company and service descriptions, compact links to all 10 services, industry contexts, common digital use cases, a simple delivery overview, the named technology stack, customer-focused outcomes, and working principles. Locally stored Pexels people photography/video is contextual stock media, not evidence of Sernite staff or client work. The shared footer provides a direct contact path instead of unconfirmed social profiles. No customer names, quotes, satisfaction ratings, client results, staff identities, company history, or social handles are invented.
-
-### Home visual asset sources
-
-- The hero clip is **“A Group of People Working Together”** by Pexels, downloaded locally as `frontend/public/media/home/home-collaboration-loop.mp4` with a local photo poster. It is decorative stock footage, not Sernite team footage. [Video page](https://www.pexels.com/video/a-group-of-people-working-together-7504621/) · [Pexels license](https://www.pexels.com/license/).
-- Locally stored illustrative photos are from Pexels: [collaboration](https://www.pexels.com/photo/group-of-people-working-together-7640435/), [colleagues at a laptop](https://www.pexels.com/photo/woman-pointing-at-laptop-in-front-of-man-in-glasses-7644064/), [planning](https://www.pexels.com/photo/businesspeople-brainstorming-in-a-meeting-7693692/), [office celebration](https://www.pexels.com/photo/people-celebrating-at-the-office-7793999/), [outdoor team activity](https://www.pexels.com/photo/women-giving-a-high-five-7551225/), and [office collaboration](https://www.pexels.com/photo/women-and-men-at-work-8278875/). The Pexels license permits free website use; these are moodboard images and should be replaced by approved Sernite photos before launch.
-- Transparent framework/runtime/database/web technology marks are from [Simple Icons v14](https://simpleicons.org/), locally stored as SVG under `frontend/public/media/technology/`. Simple Icons v14 is provided under [CC0 1.0](https://cdn.jsdelivr.net/npm/simple-icons@v14/LICENSE.md). The SVG files retain their source/license comments.
-
-The Home review build passed. Browser checks at 1440px and 360px found no horizontal overflow; all 10 service links, 6 industries, 3 use cases, 3 working principles, and local images rendered. Standard-motion mode displays the hero video, reduced-motion mode uses its static poster, and no browser console/page errors or failed image loads were observed. Service, use-case and approach copy is original, general capability content—not client proof or a claim of specific company history. The stock imagery is contextual and should be replaced with approved Sernite media if company-owned imagery is preferred. This remains a review draft until the user accepts it and confirms official company details; rows 2–30 are untouched.
-
-After each explicit page/module approval, explain its user/business purpose and design decisions, change only that item and necessary shared dependencies, run its focused checks, provide exact changed files and a Git checklist, then stop. Do not start the next item until the user has reviewed, verified, and pushed the current change.
-
-### GitHub review/push checklist
-
-This workspace is on branch `main` with an `origin` remote. Review the exact file moves and content before staging; this project step has not been committed or pushed.
-
-```cmd
-git status
-git remote -v
-git diff --stat
-git check-ignore backend/.env
-git add -A -- README.md package.json docs frontend backend client server
-git diff --cached --stat
-git commit -m "feat(home): add local-first Sernite homepage"
-git push origin main
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 ```
 
-The `git add` command stages the directory renames as well as Page 1; inspect the staged diff and ensure the private env file is ignored before committing. For later page steps, stage only the files reviewed for that step. The user performs/reviews the GitHub push, then explicitly approves the next page.
+Install dependencies and start the frontend:
 
-## Phase 2 — Backend + MongoDB handoff
+```bash
+cd Frontend
+npm install
+npm run dev
+```
 
-Phase 2 starts only after the frontend pages and local adapters are approved. The existing prototype is under `backend/` and must remain untouched during Phase 1.
+Open: `http://localhost:5173`
 
-1. Freeze the frontend service contracts in `frontend/src/services/endpoints.js` and adapter tests.
-2. Replace the local adapter implementation behind `apiClient.js` with HTTP transport; keep page/component contracts unchanged.
-3. Configure the public API base URL as a non-secret environment value. Put MongoDB URI, JWT signing key, and other private credentials only in backend environment configuration.
-4. Implement and validate MongoDB models, authorization, input validation, status codes, file-upload restrictions, and role-based admin routes.
-5. Connect backend integration tests to the API adapter, then run end-to-end flows for contact, quote, auth, user dashboard, admin inquiries, content management, and careers.
-6. Verify CORS, token expiry, upload storage, error states, backups, and deployment settings before production release.
-7. Never expose database credentials or private keys in browser code, `VITE_*` variables, screenshots, logs, or Git history.
+To build for production:
 
-Phase 2 does not begin automatically when Phase 1 pages are done; it requires a separate explicit approval.
+```bash
+cd Frontend
+npm run build
+```
+
+---
+
+## MongoDB Collections
+
+| Collection | Purpose |
+|---|---|
+| `Users` | Registered user accounts (`bcrypt`-hashed passwords, verification flags) |
+| `Admins` | Administrator accounts and roles |
+| `Contacts` | Contact Us form submissions & CRM status/notes |
+| `Inquiries` | Request a Quote submissions (service, budget, timeline, CRM status/notes) |
+| `Blogs` | Blog posts, slugs, categories, authors, publish status |
+| `Projects` | Portfolio projects, case study details, technologies, highlights |
+| `Testimonials` | Client quotes and attribution |
+| `Careers` | Open job listings |
+| `Applications` | Candidate applications linked to `Career` + resume path |
+| `OtpVerification` | Hashed OTP records with TTL auto-expiry and attempt limits |
+
+---
+
+## REST API Endpoints
+
+### Health
+- `GET /api/health` — Live server, MongoDB connection, and Google Auth config status
+
+### Authentication & OTP
+- `POST /api/auth/send-otp` — Send 6-digit OTP via Email/SMS
+- `POST /api/auth/verify-otp` — Verify OTP and issue signed verification token
+- `POST /api/auth/register` — Register new user account
+- `POST /api/auth/login` — Sign in with email/password (returns JWT)
+- `POST /api/auth/reset-password` — Reset password using verified OTP token
+- `POST /api/auth/google` — Authenticate using Google OAuth ID token
+- `GET /api/auth/me` — Current authenticated user profile *(Auth required)*
+
+### Public Content & Forms
+- `POST /api/contact` — Submit contact inquiry
+- `POST /api/quotes` — Submit project quote request
+- `GET /api/blogs` | `GET /api/blogs/:slug` — List published blogs / single post
+- `GET /api/projects` | `GET /api/projects/:slug` — List projects / single project
+- `GET /api/testimonials` — List testimonials
+- `GET /api/careers` — List open career positions
+- `POST /api/careers/:id/apply` — Submit job application with resume upload (`multipart/form-data`)
+
+### User Dashboard *(JWT Required)*
+- `GET /api/dashboard/me` — User profile, submitted inquiries, quotes, and applications
+
+### Admin Dashboard & CRM *(Admin JWT Required)*
+- `GET /api/admin/stats` — KPI counts across collections
+- `GET /api/admin/users` — List registered users
+- `GET /api/admin/inquiries` | `PATCH /api/admin/inquiries/:id` — View/filter inquiries, update status & CRM notes
+- `GET / POST / PUT / DELETE /api/admin/blogs` — Blog CRUD
+- `GET / POST / PUT / DELETE /api/admin/projects` — Project CRUD
+- `GET / POST / PUT / DELETE /api/admin/testimonials` — Testimonial CRUD
+- `GET / POST / PUT / DELETE /api/admin/careers` — Career listing CRUD
+- `GET /api/admin/applications` | `PATCH /api/admin/applications/:id` — Review and update applicant status
+
+---
+
+## Security Notes
+- `.env` files are excluded via `.gitignore`. Never commit database URIs, JWT secrets, SMTP passwords, or private API keys.
+- All user passwords and OTP codes are hashed with `bcryptjs`.
+- Protected routes enforce JWT verification (`auth`) and role-based access control (`admin`).
+
+---
+
+## Documentation
+For full end-to-end technical architecture, authentication/OTP/OAuth flows, Mongoose schema specs, API request/response details, and deployment checklist, see [docs/README.md](./docs/README.md).
+
+---
+
+## Deployment Checklist (Frontend + Backend + DB)
+1. **MongoDB Atlas:** Allow deployment server IPs (or `0.0.0.0/0` for dynamic cloud IPs) under *Security → Network Access*.
+2. **Backend (Render / Railway):**
+   - Root directory: `backend`
+   - Build command: `npm install`
+   - Start command: `npm start`
+   - Set environment variables: `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL` (your live frontend URL), `GOOGLE_CLIENT_ID`, and optional `SMTP_*` / SMS keys.
+3. **Frontend (Vercel / Netlify):**
+   - Root directory: `Frontend`
+   - Build command: `npm run build`
+   - Output directory: `dist`
+   - Set environment variables: `VITE_API_URL` (your live backend `/api` URL) and `VITE_GOOGLE_CLIENT_ID`.
+   - Add your live frontend domain to Google Cloud Console → *Google Auth Platform → Clients → Authorized JavaScript origins*.
+4. **Verify:** Open `<backend-url>/api/health` and confirm `database: "connected"` and `googleAuthConfigured: true`.
+
