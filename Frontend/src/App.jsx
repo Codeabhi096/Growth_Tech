@@ -1,6 +1,29 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import HomePage from './pages/home/HomePage';
+import AboutPage from './pages/company/AboutPage';
+import ServicesPage from './pages/services/ServicesPage';
+import IndustriesPage from './pages/industries/IndustriesPage';
+import Header from './components/layout/Header';
+import SignInPage from './features/auth/SignInPage';
+import RegisterPage from './features/auth/RegisterPage';
+import ForgotPasswordPage from './features/auth/ForgotPasswordPage';
+import ResetPasswordPage from './features/auth/ResetPasswordPage';
+import QuotePage from './features/quote/QuotePage';
+import ContactPage from './features/inquiries/ContactPage';
+import PortfolioPage from './features/portfolio/PortfolioPage';
+import ProjectsPage from './features/portfolio/ProjectsPage';
+import ProjectDetailPage from './features/portfolio/ProjectDetailPage';
+import CaseStudiesPage from './features/portfolio/CaseStudiesPage';
+import CareersPage from './features/careers/CareersPage';
+import BlogListingPage from './features/blog/BlogListingPage';
+import BlogDetailPage from './features/blog/BlogDetailPage';
+import TeamPage from './pages/company/TeamPage';
+import TestimonialsPage from './features/testimonials/TestimonialsPage';
+import FaqPage from './pages/faq/FaqPage';
+import UserDashboardPage from './features/dashboard/UserDashboardPage';
+import AdminDashboardPage from './features/admin/AdminDashboardPage';
+import ManageInquiriesPage from './features/admin/ManageInquiriesPage';
 import './Footer.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -26,31 +49,6 @@ const services = [
   ['E-commerce', 'e-commerce-development', 'Conversion-focused stores integrated for growth.', '07'],
   ['CRM & ERP', 'crm-erp-development', 'Connected operations and tailored business workflows.', '08']
 ];
-
-function Header() {
-  const [open, setOpen] = useState(false);
-  const [user, setUser] = useState(getSession());
-  useEffect(() => {
-    const sync = () => setUser(getSession());
-    window.addEventListener('storage', sync);
-    return () => window.removeEventListener('storage', sync);
-  }, []);
-  const logout = () => { localStorage.removeItem('sernite_token'); localStorage.removeItem('sernite_user'); setUser(null); };
-  return <header className="header">
-    <Link className="brand" to="/" aria-label="Sernite home"><span>S</span>SERNITE</Link>
-    <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Toggle navigation">☰</button>
-    <nav className={open ? 'nav open' : 'nav'}>
-      <NavLink to="/about" onClick={() => setOpen(false)}>About</NavLink>
-      <NavLink to="/services" onClick={() => setOpen(false)}>Services</NavLink>
-      <NavLink to="/portfolio" onClick={() => setOpen(false)}>Work</NavLink>
-      <NavLink to="/industries" onClick={() => setOpen(false)}>Industries</NavLink>
-      <NavLink to="/blog" onClick={() => setOpen(false)}>Insights</NavLink>
-      {user ? <Link className="nav-user" to={user.role === 'admin' ? '/admin' : '/dashboard'} onClick={() => setOpen(false)}>Dashboard</Link> : <Link className="nav-login" to="/login" onClick={() => setOpen(false)}>Sign in</Link>}
-      {user && <button className="nav-logout" onClick={logout}>Sign out</button>}
-      <Link className="btn btn-small" to="/quote" onClick={() => setOpen(false)}>Get a quote <b>↗</b></Link>
-    </nav>
-  </header>;
-}
 
 const footerLinkGroups = [
   {
@@ -334,12 +332,36 @@ function ManageInquiries() {
 
 function NotFound(){return <PageShell title="Page not found" intro="The requested page does not exist or may have moved."><section className="section"><Link className="btn" to="/">Return home</Link></section></PageShell>}
 
+function ScrollToTop() {
+  const { pathname, search, hash, key } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const frame = requestAnimationFrame(() => {
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    return undefined;
+  }, [pathname, search, hash, key]);
+
+  return null;
+}
+
 function App() {
   return <>
+    <ScrollToTop />
     <Routes>
-      <Route path="/dashboard" element={<><Header/><Dashboard/><Footer/></>}/>
-      <Route path="/admin" element={<AdminDashboard/>}/>
-      <Route path="/admin/inquiries" element={<ManageInquiries/>}/>
+      <Route path="/dashboard" element={<><Header/><UserDashboardPage/><Footer/></>}/>
+      <Route path="/admin" element={<AdminDashboardPage/>}/>
+      <Route path="/admin/inquiries" element={<ManageInquiriesPage/>}/>
       <Route path="*" element={<><Header/><RoutesInner/><Footer/></>}/>
     </Routes>
   </>;
@@ -348,12 +370,13 @@ function App() {
 function RoutesInner() {
   return <Routes>
     <Route path="/" element={<HomePage/>}/>
-    <Route path="/about" element={<About/>}/><Route path="/services" element={<Services/>}/>
-    <Route path="/industries" element={<Industries/>}/><Route path="/contact" element={<Contact/>}/><Route path="/quote" element={<Quote/>}/>
+    <Route path="/about" element={<AboutPage/>}/><Route path="/services" element={<ServicesPage/>}/>
+    <Route path="/industries" element={<IndustriesPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="/quote" element={<QuotePage/>}/>
     <Route path="/web-development" element={<ServiceDetail/>}/><Route path="/software-development" element={<ServiceDetail/>}/><Route path="/mobile-app-development" element={<ServiceDetail/>}/><Route path="/android-app-development" element={<ServiceDetail/>}/><Route path="/ios-app-development" element={<ServiceDetail/>}/><Route path="/cloud-computing" element={<ServiceDetail/>}/><Route path="/ai-machine-learning" element={<ServiceDetail/>}/><Route path="/ui-ux-design" element={<ServiceDetail/>}/><Route path="/e-commerce-development" element={<ServiceDetail/>}/><Route path="/crm-erp-development" element={<ServiceDetail/>}/>
-    <Route path="/portfolio" element={<Portfolio/>}/><Route path="/projects" element={<Portfolio/>}/><Route path="/projects/:slug" element={<ProjectDetail/>}/><Route path="/case-studies" element={<CaseStudies/>}/>
-    <Route path="/team" element={<Team/>}/><Route path="/careers" element={<Careers/>}/><Route path="/blog" element={<BlogListing/>}/><Route path="/blog/:slug" element={<BlogDetail/>}/><Route path="/testimonials" element={<Testimonials/>}/><Route path="/faq" element={<FAQ/>}/>
-    <Route path="/register" element={<AuthPage mode="register"/>}/><Route path="/login" element={<AuthPage mode="login"/>}/>
+    <Route path="/portfolio" element={<PortfolioPage/>}/><Route path="/projects" element={<ProjectsPage/>}/><Route path="/projects/:slug" element={<ProjectDetailPage/>}/><Route path="/case-studies" element={<CaseStudiesPage/>}/>
+    <Route path="/team" element={<TeamPage/>}/><Route path="/careers" element={<CareersPage/>}/><Route path="/blog" element={<BlogListingPage/>}/><Route path="/blog/:slug" element={<BlogDetailPage/>}/><Route path="/testimonials" element={<TestimonialsPage/>}/><Route path="/faq" element={<FaqPage/>}/>
+    <Route path="/register" element={<RegisterPage/>}/><Route path="/login" element={<SignInPage/>}/>
+    <Route path="/forgot-password" element={<ForgotPasswordPage/>}/><Route path="/reset-password" element={<ResetPasswordPage/>}/>
     <Route path="*" element={<NotFound/>}/>
   </Routes>;
 }

@@ -1,0 +1,530 @@
+/* Purpose: Style Sernite's Request a Quote page to fit cleanly in a desktop viewport
+   with a live 3D layered project blueprint animation and compact form controls.
+   Key dependencies: QuotePage.jsx markup.
+   State/Auth notes: Respects prefers-reduced-motion. */
+
+.quote-page {
+  min-height: calc(100svh - 78px);
+  display: flex;
+  align-items: stretch;
+  background: #f5f5f0;
+  color: #17252d;
+}
+
+.quote-page a:focus-visible,
+.quote-page button:focus-visible,
+.quote-page input:focus-visible,
+.quote-page select:focus-visible,
+.quote-page textarea:focus-visible {
+  outline: 3px solid #d88a3d;
+  outline-offset: 2px;
+}
+
+.quote-shell {
+  display: grid;
+  grid-template-columns: 0.96fr 1.14fr;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(14, 30, 35, 0.08);
+}
+
+/* Left Visual Panel */
+.quote-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 40px) clamp(26px, 3.5vw, 44px);
+  background: linear-gradient(155deg, #0e1e23 0%, #182a30 55%, #1b5358 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.quote-visual-glow {
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 222, 212, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.quote-visual-head {
+  position: relative;
+  z-index: 1;
+}
+
+.quote-pill {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid rgba(201, 222, 212, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #c9ded4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.quote-visual h1 {
+  margin: 14px 0 0;
+  font-size: clamp(28px, 3.1vw, 42px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+
+.quote-visual h1 em {
+  color: #c9ded4;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.quote-visual-lede {
+  margin: 12px 0 0;
+  color: #d3ded9;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* Live 3D Layered Blueprint Animation */
+.blueprint3d-stage {
+  position: relative;
+  z-index: 1;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+}
+
+.blueprint3d-glow {
+  position: absolute;
+  width: 240px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 222, 212, 0.22) 0%, transparent 72%);
+  filter: blur(12px);
+}
+
+.blueprint3d-stack {
+  position: relative;
+  width: min(320px, 90%);
+  height: 132px;
+  transform-style: preserve-3d;
+  animation: blueprintFloat 6s ease-in-out infinite alternate;
+}
+
+@keyframes blueprintFloat {
+  from {
+    transform: rotateX(14deg) rotateY(-12deg) translateY(-4px);
+  }
+  to {
+    transform: rotateX(10deg) rotateY(10deg) translateY(4px);
+  }
+}
+
+.blueprint3d-layer {
+  position: absolute;
+  inset: 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(201, 222, 212, 0.28);
+  background: rgba(14, 30, 35, 0.84);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+}
+
+.blueprint3d-back {
+  transform: translate3d(26px, -22px, -48px);
+  background: rgba(27, 83, 88, 0.45);
+}
+
+.blueprint3d-mid {
+  transform: translate3d(13px, -11px, -24px);
+  background: rgba(20, 44, 50, 0.72);
+}
+
+.blueprint3d-front {
+  transform: translateZ(0);
+  border-color: rgba(201, 222, 212, 0.52);
+  background: linear-gradient(145deg, rgba(16, 35, 41, 0.94), rgba(27, 83, 88, 0.78));
+}
+
+.blueprint3d-beam {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201, 222, 212, 0.16), transparent);
+  animation: blueprintSweep 3.4s ease-in-out infinite;
+}
+
+@keyframes blueprintSweep {
+  0% {
+    left: -45%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+.blueprint3d-layer span,
+.blueprint3d-badge {
+  display: inline-block;
+  color: #c9ded4;
+  font: 700 10.5px ui-monospace, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blueprint3d-layer strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.blueprint3d-front p {
+  margin: 8px 0 0;
+  color: #d3ded9;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Compact 3-Column Next Steps */
+.quote-steps {
+  position: relative;
+  z-index: 1;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.quote-steps h2 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c9ded4;
+}
+
+.quote-steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quote-steps li > span {
+  color: #c9ded4;
+  font: 700 12px ui-monospace, Consolas, monospace;
+}
+
+.quote-steps strong {
+  display: block;
+  font-size: 13px;
+  color: #fff;
+}
+
+.quote-steps p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #c7d4cf;
+  line-height: 1.4;
+}
+
+/* Right Compact Form Panel */
+.quote-form-panel {
+  padding: clamp(22px, 3vw, 36px) clamp(24px, 3.5vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote-card {
+  width: min(560px, 100%);
+}
+
+.quote-eyebrow {
+  display: block;
+  color: #1b5358;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.quote-card-head h2 {
+  margin: 6px 0 4px;
+  font-size: clamp(24px, 2.4vw, 30px);
+  letter-spacing: -0.03em;
+}
+
+.quote-card-head p {
+  margin: 0 0 16px;
+  color: #52616a;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.quote-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.quote-field label,
+.quote-chip-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #17252d;
+}
+
+.quote-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.quote-label-row label {
+  margin-bottom: 0;
+}
+
+.quote-label-row small {
+  color: #6b7a82;
+  font-size: 11.5px;
+}
+
+.quote-field input,
+.quote-field select,
+.quote-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cdd5d2;
+  background: #fff;
+  color: #17252d;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.quote-field input:focus,
+.quote-field select:focus,
+.quote-field textarea:focus {
+  border-color: #1b5358;
+  box-shadow: 0 0 0 3px rgba(27, 83, 88, 0.12);
+}
+
+.quote-field.has-error input,
+.quote-field.has-error textarea {
+  border-color: #b42318;
+}
+
+.quote-error {
+  display: block;
+  margin-top: 4px;
+  color: #b42318;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Interactive Budget & Timeline Chips */
+.quote-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quote-chip {
+  padding: 6px 11px;
+  border: 1px solid #cdd5d2;
+  background: #f5f7f6;
+  color: #273740;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.quote-chip:hover {
+  border-color: #1b5358;
+}
+
+.quote-chip.is-active {
+  border-color: #1b5358;
+  background: #1b5358;
+  color: #fff;
+}
+
+.quote-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 0;
+  background: #1b5358;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.quote-btn-primary:hover:not(:disabled) {
+  background: #143f43;
+  transform: translateY(-1px);
+}
+
+.quote-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.quote-submit {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.quote-status-error {
+  margin: 0;
+  padding: 9px 12px;
+  background: #fef3f2;
+  border-left: 3px solid #b42318;
+  color: #912018;
+  font-size: 13px;
+}
+
+.quote-privacy-note {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #52616a;
+}
+
+.quote-privacy-note a {
+  color: #1b5358;
+  font-weight: 700;
+}
+
+/* Confirmation State */
+.quote-confirmation {
+  padding: 24px;
+  background: #f5f7f6;
+  border: 1px solid #cdd5d2;
+}
+
+.quote-confirm-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #ecfdf3;
+  color: #067647;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quote-confirmation h3 {
+  margin: 12px 0 6px;
+  font-size: 21px;
+}
+
+.quote-confirmation p {
+  margin: 0 0 18px;
+  color: #52616a;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.quote-confirm-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #dde3e1;
+}
+
+.quote-confirm-summary dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #6b7a82;
+  font-weight: 700;
+}
+
+.quote-confirm-summary dd {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17252d;
+}
+
+.quote-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.quote-btn-secondary {
+  padding: 11px 16px;
+  border: 1px solid #17252d;
+  color: #17252d;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .quote-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .quote-page {
+    min-height: calc(100svh - 68px);
+  }
+
+  .quote-grid-2,
+  .quote-confirm-summary,
+  .quote-steps ol {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint3d-stack,
+  .blueprint3d-beam {
+    animation: none !important;
+  }
+
+  .quote-field input,
+  .quote-field select,
+  .quote-field textarea,
+  .quote-chip,
+  .quote-btn-primary {
+    transition: none !important;
+  }
+}

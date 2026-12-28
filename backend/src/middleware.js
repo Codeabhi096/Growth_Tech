@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { User } from './models.js';
+import { Admin, User } from './models.js';
 
 export async function auth(req, res, next) {
   try {
@@ -7,9 +7,12 @@ export async function auth(req, res, next) {
     const token = header.startsWith('Bearer ') ? header.slice(7) : null;
     if (!token) return res.status(401).json({ message: 'Authentication required' });
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(payload.id);
-    if (!user) return res.status(401).json({ message: 'Invalid session' });
-    req.user = user;
+    const account =
+      (payload.role === 'admin' ? await Admin.findById(payload.id) : null) ||
+      (await User.findById(payload.id)) ||
+      (await Admin.findById(payload.id));
+    if (!account) return res.status(401).json({ message: 'Invalid session' });
+    req.user = account;
     next();
   } catch {
     res.status(401).json({ message: 'Invalid or expired token' });

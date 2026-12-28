@@ -1,0 +1,190 @@
+/* Purpose: Additional layout and password guidance styles for RegisterPage.
+   Key dependencies: RegisterPage.jsx and shared SignInPage.css rules.
+   State/Auth notes: Respects prefers-reduced-motion. */
+
+.register-card {
+  width: min(480px, 100%);
+}
+
+.register-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.register-pw-guide {
+  margin-top: 8px;
+}
+
+.register-strength-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.register-strength-bar span {
+  height: 4px;
+  background: #e2e7e5;
+  transition: background-color 0.2s ease;
+}
+
+.register-strength-bar span.is-level-1 {
+  background: #d92d20;
+}
+
+.register-strength-bar span.is-level-2 {
+  background: #d88a3d;
+}
+
+.register-strength-bar span.is-level-3 {
+  background: #067647;
+}
+
+.register-pw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 11.5px;
+  color: #6b7a82;
+}
+
+.register-pw-meta span.is-met {
+  color: #067647;
+  font-weight: 600;
+}
+
+.register-pw-meta strong {
+  margin-left: auto;
+  font-size: 11.5px;
+}
+
+.register-pw-meta strong.strength-weak {
+  color: #b42318;
+}
+
+.register-pw-meta strong.strength-fair {
+  color: #b54708;
+}
+
+.register-pw-meta strong.strength-strong {
+  color: #067647;
+}
+
+@media (max-width: 600px) {
+  .register-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-strength-bar span {
+    transition: none !important;
+  }
+
+  .vault3d-cube,
+  .vault3d-ring,
+  .vault3d-tag {
+    animation: none !important;
+  }
+}
+
+/* 3D Security Vault Cube Animation (Register Page) */
+.vault3d-stage {
+  position: relative;
+  z-index: 1;
+  height: 250px;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  margin: 8px 0;
+}
+
+.vault3d-ring {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(201, 222, 212, 0.25);
+  border-top-color: #c9ded4;
+  animation: vaultRingSpin 10s linear infinite;
+}
+
+@keyframes vaultRingSpin {
+  from {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+.vault3d-cube {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  transform-style: preserve-3d;
+  animation: vaultCubeSpin 12s linear infinite;
+}
+
+@keyframes vaultCubeSpin {
+  0% {
+    transform: rotateX(-20deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateX(18deg) rotateY(180deg);
+  }
+  100% {
+    transform: rotateX(-20deg) rotateY(360deg);
+  }
+}
+
+.vault3d-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201, 222, 212, 0.45);
+  background: rgba(27, 83, 88, 0.42);
+  backdrop-filter: blur(4px);
+  color: #dfeae4;
+  font: 700 12px ui-monospace, Consolas, monospace;
+  letter-spacing: 0.1em;
+  box-shadow: inset 0 0 18px rgba(201, 222, 212, 0.14);
+}
+
+.vault3d-front  { transform: translateZ(42px); }
+.vault3d-back   { transform: rotateY(180deg) translateZ(42px); }
+.vault3d-right  { transform: rotateY(90deg) translateZ(42px); }
+.vault3d-left   { transform: rotateY(-90deg) translateZ(42px); }
+.vault3d-top    { transform: rotateX(90deg) translateZ(42px); background: rgba(201, 222, 212, 0.22); }
+.vault3d-bottom { transform: rotateX(-90deg) translateZ(42px); }
+
+.vault3d-tag {
+  position: absolute;
+  padding: 5px 10px;
+  background: rgba(14, 30, 35, 0.85);
+  border: 1px solid rgba(201, 222, 212, 0.32);
+  color: #dfeae4;
+  font: 600 11px ui-monospace, Consolas, monospace;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.vault3d-tag-1 {
+  top: 16px;
+  left: 10%;
+  animation: secBadgeBob 3.8s ease-in-out infinite alternate;
+}
+
+.vault3d-tag-2 {
+  top: 28px;
+  right: 8%;
+  animation: secBadgeBob 4.4s ease-in-out infinite alternate-reverse;
+}
+
+.vault3d-tag-3 {
+  bottom: 16px;
+  animation: secBadgeBob 3.5s ease-in-out infinite alternate;
+}

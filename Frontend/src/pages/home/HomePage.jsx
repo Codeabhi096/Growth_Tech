@@ -1,12 +1,33 @@
-// Purpose: Present Sernite's company, capabilities and contact paths on the Home page.
-// Key dependencies: React, React Router, the Phase 1 local apiClient, HomePage.css.
-// State/Auth notes: Public read-only local content; no backend calls or authentication.
+// Purpose: Present Sernite's company, capabilities, live backend previews, and contact paths on the Home page.
+// Key dependencies: React, React Router, apiClient, fallback data modules, HomePage.css.
+// State/Auth notes: Public read-only page; fetches featured projects, testimonials, and blogs from backend API.
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiClient } from '../../services/apiClient';
 import { endpoints } from '../../services/endpoints';
+import { portfolioProjects } from '../../data/portfolioData';
+import { blogPosts } from '../../data/blogData';
 import './HomePage.css';
+
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
+const FALLBACK_TESTIMONIALS = [
+  {
+    _id: 'home-t-1',
+    quote: 'Sernite turned a complex roadmap into a clear, dependable product. Their team worked as an extension of ours.',
+    name: 'Maya Chen',
+    role: 'COO',
+    company: 'Atlas Retail Group',
+  },
+  {
+    _id: 'home-t-2',
+    quote: 'We improved delivery speed and operational visibility within the first quarter.',
+    name: 'Daniel Okafor',
+    role: 'Operations Director',
+    company: 'Pulse Systems',
+  },
+];
 
 function HeroMedia({ reducedMotion }) {
   const poster = '/media/home/home-collaboration.jpg';
@@ -26,6 +47,9 @@ function HeroMedia({ reducedMotion }) {
 
 export default function HomePage() {
   const [content, setContent] = useState(null);
+  const [featuredProjects, setFeaturedProjects] = useState(() => portfolioProjects.slice(0, 3));
+  const [testimonials, setTestimonials] = useState(FALLBACK_TESTIMONIALS);
+  const [latestBlogs, setLatestBlogs] = useState(() => blogPosts.slice(0, 3));
   const [error, setError] = useState('');
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const pageRef = useRef(null);
@@ -46,6 +70,24 @@ export default function HomePage() {
     apiClient.get(endpoints.homePage)
       .then((data) => { if (active) setContent(data); })
       .catch((cause) => { if (active) setError(cause.message); });
+
+    Promise.all([
+      fetch(`${API}/projects`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(`${API}/testimonials`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(`${API}/blogs`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([projData, testData, blogData]) => {
+      if (!active) return;
+      if (Array.isArray(projData) && projData.length > 0) {
+        setFeaturedProjects(projData.slice(0, 3));
+      }
+      if (Array.isArray(testData) && testData.length > 0) {
+        setTestimonials(testData.slice(0, 3));
+      }
+      if (Array.isArray(blogData) && blogData.length > 0) {
+        setLatestBlogs(blogData.slice(0, 3));
+      }
+    });
+
     return () => { active = false; };
   }, []);
 
@@ -236,6 +278,68 @@ export default function HomePage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="home-featured-projects home-section" data-home-reveal>
+        <div className="home-section-heading">
+          <div><div className="home-section-label"><span>Featured work</span></div><h2>Selected projects &amp; portfolio previews.</h2></div>
+          <p>Explore how Sernite plans, designs, and builds full-stack platforms for growing organizations.</p>
+        </div>
+        <div className="home-preview-grid">
+          {featuredProjects.map((project, index) => (
+            <Link className="home-preview-card" to={`/projects/${project.slug}`} key={project._id || project.slug}>
+              <div className="home-preview-meta">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <small>{project.category}</small>
+              </div>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+              <span className="home-preview-link">View project <span aria-hidden="true">→</span></span>
+            </Link>
+          ))}
+        </div>
+        <div className="home-service-foot"><span>Want to see more client engagements?</span><Link className="home-text-link" to="/portfolio">Explore full portfolio <span aria-hidden="true">→</span></Link></div>
+      </section>
+
+      <section className="home-testimonials-preview home-section" data-home-reveal>
+        <div className="home-section-heading">
+          <div><div className="home-section-label"><span>Client testimonials</span></div><h2>Trusted by teams we build with.</h2></div>
+          <p>Feedback from product, operations, and engineering leaders partnering with Sernite.</p>
+        </div>
+        <div className="home-preview-grid">
+          {testimonials.map((item, idx) => (
+            <article className="home-testimonial-card" key={item._id || idx}>
+              <span className="home-quote-mark" aria-hidden="true">“</span>
+              <p>{item.quote}</p>
+              <footer>
+                <strong>{item.name}</strong>
+                <span>{[item.role, item.company].filter(Boolean).join(' · ')}</span>
+              </footer>
+            </article>
+          ))}
+        </div>
+        <div className="home-service-foot"><span>Read more client perspectives.</span><Link className="home-text-link" to="/testimonials">View all testimonials <span aria-hidden="true">→</span></Link></div>
+      </section>
+
+      <section className="home-blogs-preview home-section" data-home-reveal>
+        <div className="home-section-heading">
+          <div><div className="home-section-label"><span>Latest insights</span></div><h2>Recent articles from our team.</h2></div>
+          <p>Practical perspectives on software architecture, cloud infrastructure, AI, and product design.</p>
+        </div>
+        <div className="home-preview-grid">
+          {latestBlogs.map((post) => (
+            <Link className="home-preview-card" to={`/blog/${post.slug}`} key={post._id || post.slug}>
+              <div className="home-preview-meta">
+                <small>{post.category || 'Insights'}</small>
+                <small>{post.author || 'Sernite Team'}</small>
+              </div>
+              <h3>{post.title}</h3>
+              <p>{post.summary}</p>
+              <span className="home-preview-link">Read article <span aria-hidden="true">→</span></span>
+            </Link>
+          ))}
+        </div>
+        <div className="home-service-foot"><span>Explore all published articles.</span><Link className="home-text-link" to="/blog">Visit insights blog <span aria-hidden="true">→</span></Link></div>
       </section>
 
       <section className="home-contact" data-home-reveal>

@@ -3,5 +3,6 @@
 // State/Auth notes: Public Home content only; no authentication is required.
 
 export const endpoints = Object.freeze({
-  homePage: 'home-page'
+  homePage: 'home-page',
+  caseStudies: 'case-studies'
 });

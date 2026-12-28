@@ -3,10 +3,12 @@
 // State/Auth notes: Read-only public content; no browser storage or credentials.
 
 import { homePageData } from '../../data/homePageData';
+import { caseStudiesData } from '../../data/caseStudiesData';
 import { endpoints } from '../endpoints';
 
 const localResources = Object.freeze({
-  [endpoints.homePage]: homePageData
+  [endpoints.homePage]: homePageData,
+  [endpoints.caseStudies]: caseStudiesData
 });
 
 export async function getLocalResource(resource) {

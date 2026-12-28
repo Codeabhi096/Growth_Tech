@@ -787,6 +787,107 @@
   transition: opacity .55s ease, transform .55s ease;
 }
 
+.home-featured-projects,
+.home-blogs-preview {
+  background: #fff;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-testimonials-preview {
+  background: var(--home-paper);
+  border-top: 1px solid var(--home-line);
+}
+
+.home-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-preview-card,
+.home-testimonial-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid var(--home-line);
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.home-preview-card:hover {
+  border-color: var(--home-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(23, 37, 45, 0.06);
+}
+
+.home-preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--home-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-preview-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.home-preview-card p,
+.home-testimonial-card p {
+  margin: 0 0 18px;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.home-preview-link {
+  color: var(--home-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.home-quote-mark {
+  color: var(--home-accent);
+  font-size: 36px;
+  line-height: 1;
+  font-family: Georgia, serif;
+  margin-bottom: 8px;
+}
+
+.home-testimonial-card footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 14px;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-testimonial-card footer strong {
+  font-size: 15px;
+}
+
+.home-testimonial-card footer span {
+  color: var(--home-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 960px) {
+  .home-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1050px) {
   .home-hero {
     min-height: 680px;
