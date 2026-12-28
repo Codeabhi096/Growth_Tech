@@ -104,7 +104,7 @@ export const servicePagesData = {
     title: 'Dependable mobile apps for customers and field teams.',
     summary:
       'From early product planning to app store release, we build native and cross-platform mobile applications that feel responsive, secure, and effortless to use.',
-    image: 'https://images.pexels.com/photos/1786433/pexels-photo-1786433.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/11216260/pexels-photo-11216260.jpeg',
     imageAlt: 'Person holding a smartphone showing clean mobile application icons.',
     problemTitle: 'Desktop-only experiences leave mobile users frustrated.',
     problemText:
@@ -151,7 +151,7 @@ export const servicePagesData = {
     title: 'High-quality Android applications built for real-world devices.',
     summary:
       'We engineer reliable Android apps with smooth Material UI, broad device compatibility, offline resilience, and streamlined Google Play releases.',
-    image: 'https://images.pexels.com/photos/15865239/pexels-photo-15865239.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/14553713/pexels-photo-14553713.jpeg',
     imageAlt: 'Hand holding a smartphone displaying a modern mobile app interface.',
     problemTitle: 'Fragmented Android devices expose fragile apps quickly.',
     problemText:
@@ -197,7 +197,7 @@ export const servicePagesData = {
     title: 'Refined native iOS apps with Apple-grade clarity and security.',
     summary:
       'We build fast, intuitive iPhone and iPad applications using Swift and SwiftUI — engineered for crisp interactions, accessibility, and App Store compliance.',
-    image: 'https://images.pexels.com/photos/6256241/pexels-photo-6256241.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/5444435/pexels-photo-5444435.jpeg',
     imageAlt: 'Person holding an iPhone ready for modern iOS app interaction.',
     problemTitle: 'iOS users notice clunky interactions and slow flows immediately.',
     problemText:
@@ -289,7 +289,7 @@ export const servicePagesData = {
     title: 'Practical AI and automation grounded in real business value.',
     summary:
       'Skip the hype. We identify high-impact workflows where AI assistants, document automation, and predictive models save time and improve decisions.',
-    image: 'https://images.pexels.com/photos/8566521/pexels-photo-8566521.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg',
     imageAlt: 'Modern AI robotics and intelligent automation technology visual.',
     problemTitle: 'Teams lose hours on repetitive sorting, summarizing, and answering.',
     problemText:
@@ -383,7 +383,7 @@ export const servicePagesData = {
     title: 'Connected online stores built for smooth browsing and checkout.',
     summary:
       'We build fast, dependable e-commerce storefronts with intuitive product catalogs, secure checkout flows, order tracking, and inventory synchronization.',
-    image: 'https://images.pexels.com/photos/7265535/pexels-photo-7265535.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    image: 'https://images.pexels.com/photos/7667442/pexels-photo-7667442.jpeg',
     imageAlt: 'Laptop with shopping bags and a payment card representing online commerce.',
     problemTitle: 'Clunky checkout and out-of-sync stock cause abandoned carts.',
     problemText:
