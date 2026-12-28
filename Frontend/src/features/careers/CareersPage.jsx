@@ -163,6 +163,14 @@ export default function CareersPage() {
     <main className="careers-page">
       {/* Hero */}
       <section className="cr-hero">
+        <img
+          className="cr-hero-video"
+          src="/media/home/home-planning.jpg"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          aria-hidden="true"
+        />
         <div className="cr-hero-overlay" aria-hidden="true" />
         <div className="cr-hero-inner">
           <div>

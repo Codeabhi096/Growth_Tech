@@ -242,6 +242,30 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleDeleteInquiry = async (item) => {
+    if (!item?._id) return;
+    const confirmed = window.confirm(
+      `Delete inquiry "${item.subject}" from ${item.name}? This will permanently remove it from MongoDB.`
+    );
+    if (!confirmed) return;
+
+    setSaving(true);
+    setFeedback({ type: '', message: '' });
+    try {
+      await adminRequest(`/admin/inquiries/${item._id}`, { method: 'DELETE' });
+      setInquiries((prev) => prev.filter((row) => row._id !== item._id));
+      setStats((prev) => ({
+        ...prev,
+        inquiries: Math.max(0, (prev.inquiries ?? inquiries.length) - 1),
+      }));
+      setFeedback({ type: 'success', message: 'Inquiry deleted permanently.' });
+    } catch (error) {
+      setFeedback({ type: 'error', message: error.message });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   // --- Blog CRUD ---
   const handleSaveBlog = async (e) => {
     e.preventDefault();
@@ -657,16 +681,26 @@ export default function AdminDashboardPage() {
                             </td>
                             <td>{formatAdminDate(item.createdAt)}</td>
                             <td>
-                              <select
-                                className="adm-inline-select"
-                                value={item.status}
-                                aria-label={`Update status for ${item.name}`}
-                                onChange={(e) => handleQuickInquiryStatus(item._id, e.target.value)}
-                              >
-                                <option value="New">New</option>
-                                <option value="In Progress">In Progress</option>
-                                <option value="Resolved">Resolved</option>
-                              </select>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                                <select
+                                  className="adm-inline-select"
+                                  value={item.status}
+                                  aria-label={`Update status for ${item.name}`}
+                                  onChange={(e) => handleQuickInquiryStatus(item._id, e.target.value)}
+                                >
+                                  <option value="New">New</option>
+                                  <option value="In Progress">In Progress</option>
+                                  <option value="Resolved">Resolved</option>
+                                </select>
+                                <button
+                                  type="button"
+                                  className="adm-mini-btn is-danger"
+                                  disabled={saving}
+                                  onClick={() => handleDeleteInquiry(item)}
+                                >
+                                  Delete
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}

@@ -556,6 +556,13 @@ app.get('/api/dashboard/me', auth, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+app.use('/api/admin', (_req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.set('Pragma', 'no-cache');
+  res.set('Expires', '0');
+  next();
+});
+
 app.get('/api/admin/stats', auth, admin, async (_req, res, next) => {
   try {
     const [users, contactCount, inquiryCount, blogs, projects, testimonials, applications] = await Promise.all([
@@ -596,6 +603,19 @@ app.patch('/api/admin/inquiries/:id', auth, admin, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+app.delete('/api/admin/inquiries/:id', auth, admin, async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid inquiry identifier' });
+    }
+    const deleted =
+      (await Inquiry.findByIdAndDelete(req.params.id)) ||
+      (await Contact.findByIdAndDelete(req.params.id));
+    if (!deleted) return res.status(404).json({ message: 'Inquiry not found' });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
 function crudRoutes(model, pathName, lookup = 'id') {
   app.get(`/api/admin/${pathName}`, auth, admin, async (_req, res, next) => {
     try { res.json(await model.find().sort({ createdAt: -1 })); } catch (error) { next(error); }
@@ -632,6 +652,17 @@ app.patch('/api/admin/applications/:id', auth, admin, async (req, res, next) => 
     const item = await Application.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true, runValidators: true }).populate('career');
     if (!item) return res.status(404).json({ message: 'Application not found' });
     res.json(item);
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/admin/applications/:id', auth, admin, async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid application identifier' });
+    }
+    const item = await Application.findByIdAndDelete(req.params.id);
+    if (!item) return res.status(404).json({ message: 'Application not found' });
+    res.status(204).end();
   } catch (error) { next(error); }
 });
 

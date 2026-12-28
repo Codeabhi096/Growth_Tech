@@ -24,7 +24,11 @@ export async function adminRequest(path, options = {}) {
     ...options.headers,
   };
 
-  const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  const response = await fetch(`${API_BASE}${path}`, {
+    cache: 'no-store',
+    ...options,
+    headers,
+  });
   if (response.status === 204) return null;
 
   const data = await response.json().catch(() => ({}));

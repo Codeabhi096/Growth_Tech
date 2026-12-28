@@ -4,6 +4,37 @@ A complete **30-page technology services website** built with the **MERN stack**
 
 ---
 
+## Live Deployment
+
+| Service | Live URL |
+|---|---|
+| **Frontend (Vercel)** | https://growth-tech-iota.vercel.app/ |
+| **Backend API (Render)** | https://sernite-backend.onrender.com/ |
+| **API Health Check** | https://sernite-backend.onrender.com/api/health |
+
+> **Note:** The backend is hosted on Render's free tier, so the very first request after ~15 minutes of inactivity may take 30–60 seconds to wake up.
+
+---
+
+## Screenshots
+
+### Home Page
+![Sernite Home Page](./docs/screenshots/home-page.jpg)
+
+### Our Services
+![Sernite Services Page](./docs/screenshots/services-page.jpg)
+
+### Our Portfolio / Work
+![Sernite Portfolio Page](./docs/screenshots/portfolio-page.jpg)
+
+### Sign In (Email/Password + Google OAuth 2.0)
+![Sernite Sign In Page](./docs/screenshots/sign-in-page.jpg)
+
+### Footer & Site Directory
+![Sernite Footer Section](./docs/screenshots/footer-section.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |

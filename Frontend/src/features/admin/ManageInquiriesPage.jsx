@@ -111,6 +111,30 @@ export default function ManageInquiriesPage() {
     }
   };
 
+  const handleDeleteInquiry = async (item) => {
+    if (!item?._id) return;
+    const confirmed = window.confirm(
+      `Delete inquiry "${item.subject}" from ${item.name}? This will permanently remove it from MongoDB.`
+    );
+    if (!confirmed) return;
+
+    setSaving(true);
+    setFeedback({ type: '', message: '' });
+    try {
+      await adminRequest(`/admin/inquiries/${item._id}`, { method: 'DELETE' });
+      setItems((prev) => {
+        const next = prev.filter((row) => row._id !== item._id);
+        setSelectedId((curr) => (curr === item._id ? next[0]?._id || null : curr));
+        return next;
+      });
+      setFeedback({ type: 'success', message: 'Inquiry deleted permanently.' });
+    } catch (error) {
+      setFeedback({ type: 'error', message: error.message });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <AdminLayout>
       <div className="adm-page-head">
@@ -223,6 +247,7 @@ export default function ManageInquiriesPage() {
                     <th>Source</th>
                     <th>Status</th>
                     <th>Date</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -251,6 +276,19 @@ export default function ManageInquiriesPage() {
                         </span>
                       </td>
                       <td>{formatAdminDate(item.createdAt)}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="adm-mini-btn is-danger"
+                          disabled={saving}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteInquiry(item);
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -339,16 +377,26 @@ export default function ManageInquiriesPage() {
                   onChange={(e) => setCrmNotes(e.target.value)}
                   placeholder="Add call notes, owner assignment, or next follow-up date…"
                 />
-                <button
-                  type="button"
-                  className="adm-btn-primary"
-                  disabled={saving}
-                  onClick={() =>
-                    handleUpdateInquiry(selected._id, { crmNotes }, 'CRM notes saved.')
-                  }
-                >
-                  {saving ? 'Saving…' : 'Save CRM Notes'}
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <button
+                    type="button"
+                    className="adm-btn-primary"
+                    disabled={saving}
+                    onClick={() =>
+                      handleUpdateInquiry(selected._id, { crmNotes }, 'CRM notes saved.')
+                    }
+                  >
+                    {saving ? 'Saving…' : 'Save CRM Notes'}
+                  </button>
+                  <button
+                    type="button"
+                    className="adm-mini-btn is-danger"
+                    disabled={saving}
+                    onClick={() => handleDeleteInquiry(selected)}
+                  >
+                    Delete Inquiry
+                  </button>
+                </div>
               </div>
             </>
           ) : (
