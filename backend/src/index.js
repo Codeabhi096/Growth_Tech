@@ -89,25 +89,82 @@ function verifyTokenMatch(token, channel, target, purpose) {
 
 async function deliverOtp(channel, target, otp) {
   if (channel === 'email') {
+    const subject = 'Sernite Verification Code';
+    const text = `Your Sernite verification OTP is ${otp}. It expires in 10 minutes.`;
+    const html = `<p>Your Sernite verification OTP is <strong>${otp}</strong>.</p><p>This code expires in 10 minutes.</p>`;
+
+    // Prefer HTTPS email API (Resend) when configured — works reliably on Render (which blocks outbound SMTP ports on free tier)
+    if (process.env.RESEND_API_KEY) {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM || process.env.SMTP_FROM || 'Sernite <onboarding@resend.dev>',
+          to: [target],
+          subject,
+          text,
+          html,
+        }),
+        signal: AbortSignal.timeout(12000),
+      }).catch((fetchErr) => {
+        const err = new Error(
+          fetchErr.name === 'TimeoutError'
+            ? 'Email delivery timed out. Please try again.'
+            : 'Unable to reach email service right now.'
+        );
+        err.statusCode = 504;
+        throw err;
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        const err = new Error(errBody.message || 'Failed to send verification email via Resend.');
+        err.statusCode = 502;
+        throw err;
+      }
+      return { deliveredBy: 'resend' };
+    }
+
     if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-      const err = new Error('Email OTP is not configured. Add SMTP_USER and SMTP_PASS (Gmail App Password) to backend/.env.');
+      const err = new Error('Email OTP is not configured. Add RESEND_API_KEY or SMTP_USER/SMTP_PASS to backend environment variables.');
       err.statusCode = 503;
       throw err;
     }
+
+    const smtpPort = Number(process.env.SMTP_PORT || 587);
+    const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465;
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: process.env.SMTP_SECURE === 'true',
+      port: smtpPort,
+      secure: smtpSecure,
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
     });
-    await transporter.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to: target,
-      subject: 'Sernite Verification Code',
-      text: `Your Sernite verification OTP is ${otp}. It expires in 10 minutes.`,
-      html: `<p>Your Sernite verification OTP is <strong>${otp}</strong>.</p><p>This code expires in 10 minutes.</p>`,
-    });
-    return { deliveredBy: 'smtp' };
+
+    try {
+      await transporter.sendMail({
+        from: process.env.SMTP_FROM || process.env.SMTP_USER,
+        to: target,
+        subject,
+        text,
+        html,
+      });
+      return { deliveredBy: 'smtp' };
+    } catch (smtpErr) {
+      console.error('SMTP OTP delivery failed:', smtpErr.code || '', smtpErr.message);
+      const isTimeout = ['ETIMEDOUT', 'ESOCKET', 'ECONNECTION'].includes(smtpErr.code);
+      const err = new Error(
+        isTimeout
+          ? 'Email server connection timed out (Render free tier blocks outbound SMTP ports 25/465/587). Use Resend HTTPS API (RESEND_API_KEY) or try again.'
+          : 'Failed to send verification email. Please check SMTP credentials or try again later.'
+      );
+      err.statusCode = isTimeout ? 504 : 502;
+      throw err;
+    }
   }
 
   if (channel === 'phone') {
@@ -122,6 +179,7 @@ async function deliverOtp(channel, target, otp) {
         method: 'POST',
         headers: { Authorization: `Basic ${authHeader}`, 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params,
+        signal: AbortSignal.timeout(12000),
       });
       if (!res.ok) {
         const errBody = await res.json().catch(() => ({}));
@@ -145,6 +203,7 @@ async function deliverOtp(channel, target, otp) {
           variables_values: otp,
           numbers: digitsOnly,
         }),
+        signal: AbortSignal.timeout(12000),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || body.return === false) {
@@ -169,10 +228,17 @@ app.get('/', (_req, res) => {
 
 app.get('/api/health', (_req, res) => {
   const dbConnected = mongoose.connection.readyState === 1;
+  const emailOtpProvider = process.env.RESEND_API_KEY
+    ? 'resend'
+    : process.env.SMTP_USER && process.env.SMTP_PASS
+      ? 'smtp'
+      : 'none';
   res.status(dbConnected ? 200 : 503).json({
     status: dbConnected ? 'ok' : 'degraded',
     database: dbConnected ? 'connected' : 'disconnected',
     googleAuthConfigured: Boolean(process.env.GOOGLE_CLIENT_ID),
+    emailOtpConfigured: emailOtpProvider !== 'none',
+    emailOtpProvider,
   });
 });
 
@@ -217,9 +283,14 @@ app.post('/api/auth/send-otp', async (req, res, next) => {
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
 
     await OtpVerification.deleteMany({ target: normalizedTarget, channel, purpose });
-    await OtpVerification.create({ target: normalizedTarget, channel, purpose, codeHash, expiresAt });
+    const createdOtp = await OtpVerification.create({ target: normalizedTarget, channel, purpose, codeHash, expiresAt });
 
-    await deliverOtp(channel, normalizedTarget, otp);
+    try {
+      await deliverOtp(channel, normalizedTarget, otp);
+    } catch (deliveryErr) {
+      await OtpVerification.deleteOne({ _id: createdOtp._id }).catch(() => {});
+      throw deliveryErr;
+    }
     res.json({
       message: `A 6-digit OTP has been sent to your ${channel === 'email' ? 'email address' : 'mobile number'}.`,
     });

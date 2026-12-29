@@ -35,19 +35,29 @@ export default function OtpVerifyRow({
   const handleSendOtp = async () => {
     setFeedback({ type: '', message: '' });
     setBusy(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
     try {
       const res = await fetch(`${API}/auth/send-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ channel, target, purpose }),
+        signal: controller.signal,
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || 'Could not send OTP.');
       setOtpSent(true);
       setFeedback({ type: 'info', message: data.message || 'OTP sent.' });
     } catch (err) {
-      setFeedback({ type: 'error', message: err.message });
+      const message =
+        err.name === 'AbortError'
+          ? 'Request timed out. The server took too long to send the OTP — please try again.'
+          : err.message === 'Failed to fetch'
+            ? 'Unable to reach the server right now. Please try again.'
+            : err.message;
+      setFeedback({ type: 'error', message });
     } finally {
+      clearTimeout(timeoutId);
       setBusy(false);
     }
   };
@@ -59,19 +69,29 @@ export default function OtpVerifyRow({
     }
     setFeedback({ type: '', message: '' });
     setBusy(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
     try {
       const res = await fetch(`${API}/auth/verify-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ channel, target, otp: otp.trim(), purpose, email }),
+        signal: controller.signal,
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || 'Invalid OTP.');
       onVerified(data.verificationToken);
       setFeedback({ type: 'success', message: data.message || 'Verified.' });
     } catch (err) {
-      setFeedback({ type: 'error', message: err.message });
+      const message =
+        err.name === 'AbortError'
+          ? 'Verification timed out. Please try again.'
+          : err.message === 'Failed to fetch'
+            ? 'Unable to reach the server right now. Please try again.'
+            : err.message;
+      setFeedback({ type: 'error', message });
     } finally {
+      clearTimeout(timeoutId);
       setBusy(false);
     }
   };
