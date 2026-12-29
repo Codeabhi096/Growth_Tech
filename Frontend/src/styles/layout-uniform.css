@@ -91,11 +91,35 @@
   gap: clamp(32px, 4.5vw, 64px);
 }
 
+.bl-detail-hero {
+  background: linear-gradient(125deg, #0e1e23 0%, #163138 56%, #1b5358 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #244348;
+}
+
 .bl-detail-hero > .bl-hero-inner {
   width: min(var(--sn-container), calc(100% - var(--sn-gutter) * 2)) !important;
   max-width: none !important;
   margin-inline: auto !important;
   padding-inline: 0 !important;
+  position: relative;
+  z-index: 2;
+}
+
+.bl-detail-hero h1,
+.bl-detail-hero .bl-lede {
+  color: #ffffff !important;
+}
+
+.bl-detail-hero .bl-eyebrow,
+.bl-detail-hero .bl-back-link {
+  color: #9de5e0 !important;
+}
+
+.bl-detail-hero .bl-detail-meta,
+.bl-detail-hero .bl-detail-meta span,
+.bl-detail-hero .bl-detail-meta strong {
+  color: #d6e6e4 !important;
 }
 
 /* Mobile & Tablet stack cleanly with identical spacing */

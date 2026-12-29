@@ -135,6 +135,7 @@ export default function BlogDetailPage() {
   return (
     <main className="blog-page">
       <section className="bl-hero bl-detail-hero">
+        <div className="bl-hero-overlay" aria-hidden="true" />
         <PageHeroBackdrop variant="blog" />
         <div className="bl-hero-inner">
           <div>
