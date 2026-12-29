@@ -6,6 +6,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { servicePagesData } from '../../data/servicePagesData';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './ServiceDetailPage.css';
 
 export default function ServiceDetailPage() {
@@ -36,6 +37,7 @@ export default function ServiceDetailPage() {
     <main className="sd-page">
       {/* Hero Section */}
       <section className="sd-hero" aria-labelledby="sd-title">
+        <PageHeroBackdrop variant="service-detail" seed={slug} />
         <div className="sd-hero-inner">
           <div className="sd-hero-copy">
             <Link className="sd-back-link" to="/services">

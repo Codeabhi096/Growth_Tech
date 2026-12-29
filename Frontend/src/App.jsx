@@ -30,6 +30,7 @@ import UserDashboardPage from './features/dashboard/UserDashboardPage';
 import AdminDashboardPage from './features/admin/AdminDashboardPage';
 import ManageInquiriesPage from './features/admin/ManageInquiriesPage';
 import CookieConsentBanner from './components/ui/CookieConsentBanner';
+import GlobalScrollMotion from './components/ui/GlobalScrollMotion';
 import './Footer.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -364,6 +365,7 @@ function ScrollToTop() {
 function App() {
   return <>
     <ScrollToTop />
+    <GlobalScrollMotion />
     <Routes>
       <Route path="/dashboard" element={<><Header/><UserDashboardPage/><Footer/></>}/>
       <Route path="/admin" element={<AdminDashboardPage/>}/>

@@ -6,6 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './TestimonialsPage.css';
 
 import { API_URL } from '../../config/api';
@@ -77,6 +78,7 @@ export default function TestimonialsPage() {
   return (
     <main className="testimonials-page">
       <section className="tst-hero">
+        <PageHeroBackdrop variant="testimonials" />
         <div className="tst-hero-inner">
           <div>
             <span className="tst-eyebrow tst-eyebrow-light">Client Perspectives</span>

@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import OtpVerifyRow from '../../components/ui/OtpVerifyRow';
 import GoogleSignInButton from '../../components/ui/GoogleSignInButton';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './SignInPage.css';
 
 import { API_URL } from '../../config/api';
@@ -90,6 +91,7 @@ export default function SignInPage() {
       <div className="signin-shell">
         {/* Left Brand & 3D Security Shield Panel */}
         <section className="signin-visual" aria-label="Sernite secure sign in">
+          <PageHeroBackdrop variant="signin" />
           <div className="signin-visual-glow" aria-hidden="true" />
 
           <div className="signin-visual-top">

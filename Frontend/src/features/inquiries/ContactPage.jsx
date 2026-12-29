@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
 import PageHeroScene from '../../components/ui/PageHeroScene';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './ContactPage.css';
 
 import { API_URL } from '../../config/api';
@@ -123,6 +124,7 @@ export default function ContactPage() {
       <div className="contact-shell">
         {/* Left Gradient Panel */}
         <section className="contact-visual" aria-label="Sernite contact channels">
+          <PageHeroBackdrop variant="contact" />
           <div className="contact-glow contact-glow-a" aria-hidden="true" />
           <div className="contact-glow contact-glow-b" aria-hidden="true" />
 

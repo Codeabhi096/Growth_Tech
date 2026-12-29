@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioCategories, portfolioProjects } from '../../data/portfolioData';
 import PageHeroScene from '../../components/ui/PageHeroScene';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './PortfolioPage.css';
 
 import { API_URL } from '../../config/api';
@@ -93,6 +94,7 @@ export default function PortfolioPage() {
     <main className="portfolio-page">
       {/* Hero */}
       <section className="pf-hero pf-hero-video-wrap">
+        <PageHeroBackdrop variant="portfolio" />
         <div className="pf-hero-overlay" aria-hidden="true" />
         <div className="pf-hero-inner">
           <div>

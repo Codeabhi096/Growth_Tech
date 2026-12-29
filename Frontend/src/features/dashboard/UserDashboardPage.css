@@ -755,3 +755,92 @@
   }
 }
 
+
+/* =========================================================
+   ENHANCED USER DASHBOARD DYNAMIC MOTION
+   Smooth entrance, upward hover lift on cards/metrics/rows,
+   subtle pulsing indicators, and fluid tab transitions.
+   ========================================================= */
+.user-dashboard-page,
+.ud-page {
+  animation: snCardRiseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ud-hero,
+.ud-header,
+.ud-panel,
+.ud-card,
+.ud-stat-card,
+.ud-kpi-card,
+.ud-action-card,
+.ud-step-card,
+.ud-inquiry-row {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.ud-stat-card:hover,
+.ud-kpi-card:hover,
+.ud-action-card:hover,
+.ud-step-card:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 16px 34px rgba(14, 30, 35, 0.1);
+}
+
+.ud-inquiry-row:hover {
+  transform: translate3d(4px, 0, 0);
+}
+
+.ud-panel {
+  animation: snCardRiseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ud-tab,
+.ud-nav-item,
+.ud-btn {
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.24s ease;
+}
+
+.ud-tab:hover,
+.ud-nav-item:hover,
+.ud-btn:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.ud-page h1,
+.ud-page h2 {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ud-page h1:hover,
+.ud-page h2:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-dashboard-page,
+  .ud-page,
+  .ud-panel {
+    animation: none !important;
+  }
+
+  .ud-stat-card:hover,
+  .ud-kpi-card:hover,
+  .ud-action-card:hover,
+  .ud-step-card:hover,
+  .ud-inquiry-row:hover,
+  .ud-tab:hover,
+  .ud-nav-item:hover,
+  .ud-btn:hover,
+  .ud-page h1:hover,
+  .ud-page h2:hover {
+    transform: none !important;
+  }
+}

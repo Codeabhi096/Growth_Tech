@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { caseStudiesData, caseStudyCategories } from '../../data/caseStudiesData';
 import PageHeroScene from '../../components/ui/PageHeroScene';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './CaseStudiesPage.css';
 
 import { API_URL } from '../../config/api';
@@ -199,6 +200,7 @@ export default function CaseStudiesPage() {
     <main className="case-studies-page">
       {/* Hero */}
       <section className="cs-hero" aria-labelledby="cs-hero-title">
+        <PageHeroBackdrop variant="case-studies" />
         <div className="cs-hero-inner">
           <div className="cs-hero-copy">
             <span className="cs-eyebrow cs-eyebrow-light">Case Studies</span>

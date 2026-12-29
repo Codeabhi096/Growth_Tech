@@ -6,6 +6,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeroScene from '../../components/ui/PageHeroScene';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './FaqPage.css';
 
 const FAQ_CATEGORIES = ['All', 'Services', 'Process & Timelines', 'Communication & Support', 'Security & Ownership'];
@@ -99,6 +100,7 @@ export default function FaqPage() {
   return (
     <main className="faq-page">
       <section className="faq-hero">
+        <PageHeroBackdrop variant="faq" />
         <div className="faq-hero-inner">
           <div>
             <span className="faq-eyebrow faq-eyebrow-light">Frequently Asked Questions</span>

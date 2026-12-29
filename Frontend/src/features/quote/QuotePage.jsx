@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
 import PageHeroScene from '../../components/ui/PageHeroScene';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './QuotePage.css';
 
 import { API_URL } from '../../config/api';
@@ -120,6 +121,7 @@ export default function QuotePage() {
       <div className="quote-shell">
         {/* Left Panel: Live 3D Non-Tech + Tech Combo Visual & Process */}
         <section className="quote-visual" aria-label="How Sernite turns business goals into software">
+          <PageHeroBackdrop variant="quote" />
           <div className="quote-visual-glow" aria-hidden="true" />
 
           <div className="quote-visual-head">

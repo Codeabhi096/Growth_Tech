@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
 import { servicePagesData } from '../../data/servicePagesData';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './ServicesPage.css';
 
 const serviceCategories = ['All', 'Web & Software', 'Mobile', 'Cloud & AI', 'Design & Commerce'];
@@ -62,6 +63,7 @@ export default function ServicesPage() {
     <main className="services-page">
       {/* Animated Hero */}
       <section className="sv-hero">
+        <PageHeroBackdrop variant="services" />
         <div className="sv-hero-orb sv-hero-orb-1" aria-hidden="true" />
         <div className="sv-hero-orb sv-hero-orb-2" aria-hidden="true" />
 

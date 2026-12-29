@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import OtpVerifyRow from '../../components/ui/OtpVerifyRow';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import {
   careerBenefits,
   careerDepartments,
@@ -164,6 +165,7 @@ export default function CareersPage() {
     <main className="careers-page">
       {/* Hero */}
       <section className="cr-hero">
+        <PageHeroBackdrop variant="careers" />
         <div className="cr-hero-overlay" aria-hidden="true" />
         <div className="cr-hero-inner">
           <div>

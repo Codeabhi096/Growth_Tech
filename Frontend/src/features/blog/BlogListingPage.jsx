@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { blogCategories, blogPosts } from '../../data/blogData';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './BlogPages.css';
 
 import { API_URL } from '../../config/api';
@@ -104,6 +105,7 @@ export default function BlogListingPage() {
     <main className="blog-page">
       {/* Hero */}
       <section className="bl-hero">
+        <PageHeroBackdrop variant="blog" />
         <div className="bl-hero-overlay" aria-hidden="true" />
         <div className="bl-hero-inner">
           <div>

@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { industriesData } from '../../data/industriesData';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './IndustriesPage.css';
 
 export default function IndustriesPage() {
@@ -26,6 +27,7 @@ export default function IndustriesPage() {
     <main className="industries-page">
       {/* Hero with Full-Background Step-by-Step Sliding Transparent Images */}
       <section className="ind-hero">
+        <PageHeroBackdrop variant="industries" />
         <div className="ind-hero-bg-overlay" aria-hidden="true" />
 
         <div className="ind-hero-inner">

@@ -6,6 +6,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import OtpVerifyRow from '../../components/ui/OtpVerifyRow';
 import GoogleSignInButton from '../../components/ui/GoogleSignInButton';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './SignInPage.css';
 import './RegisterPage.css';
 
@@ -126,6 +127,7 @@ export default function RegisterPage() {
       <div className="signin-shell">
         {/* Left Brand & 3D Security Vault Cube Panel */}
         <section className="signin-visual" aria-label="Sernite account onboarding">
+          <PageHeroBackdrop variant="register" />
           <div className="signin-visual-glow" aria-hidden="true" />
 
           <div className="signin-visual-top">

@@ -1236,3 +1236,101 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* =========================================================
+   ENHANCED ADMIN DASHBOARD & CRM DYNAMIC MOTION
+   Silky GPU entrance animations, KPI lift, nav micro-shift,
+   and smooth table/drawer hover responsiveness.
+   ========================================================= */
+.adm-main,
+.adm-content {
+  animation: snCardRiseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.adm-nav-item {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.adm-nav-item:hover {
+  transform: translate3d(4px, 0, 0);
+}
+
+.adm-kpi-card,
+.adm-stat-card,
+.adm-card,
+.adm-panel {
+  animation: snCardRiseIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.adm-kpi-card:hover,
+.adm-stat-card:hover,
+.adm-card:hover {
+  transform: translate3d(0, -5px, 0);
+  box-shadow: 0 14px 30px rgba(14, 30, 35, 0.1);
+}
+
+.adm-table tbody tr {
+  transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.adm-table tbody tr:hover {
+  transform: translate3d(3px, 0, 0);
+}
+
+.adm-btn,
+.adm-action-btn,
+.adm-tab {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.adm-btn:hover,
+.adm-action-btn:hover,
+.adm-tab:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.adm-shell h1,
+.adm-shell h2 {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.adm-shell h1:hover,
+.adm-shell h2:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-main,
+  .adm-content,
+  .adm-kpi-card,
+  .adm-stat-card,
+  .adm-card,
+  .adm-panel {
+    animation: none !important;
+  }
+
+  .adm-nav-item:hover,
+  .adm-kpi-card:hover,
+  .adm-stat-card:hover,
+  .adm-card:hover,
+  .adm-table tbody tr:hover,
+  .adm-btn:hover,
+  .adm-action-btn:hover,
+  .adm-tab:hover,
+  .adm-shell h1:hover,
+  .adm-shell h2:hover {
+    transform: none !important;
+  }
+}

@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioProjects } from '../../data/portfolioData';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './ProjectsPage.css';
 
 import { API_URL } from '../../config/api';
@@ -82,6 +83,7 @@ export default function ProjectsPage() {
   return (
     <main className="projects-page">
       <section className="prj-hero">
+        <PageHeroBackdrop variant="projects" />
         <div className="prj-hero-inner">
           <div>
             <span className="prj-eyebrow prj-eyebrow-light">Our Projects</span>

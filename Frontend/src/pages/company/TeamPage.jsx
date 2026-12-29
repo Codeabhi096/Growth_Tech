@@ -6,6 +6,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './TeamPage.css';
 
 const TEAM_DEPARTMENTS = ['All', 'Leadership', 'Engineering', 'Design', 'Cloud & Delivery'];
@@ -96,6 +97,7 @@ export default function TeamPage() {
   return (
     <main className="team-page">
       <section className="tm-hero">
+        <PageHeroBackdrop variant="team" />
         <div className="tm-hero-inner">
           <div>
             <span className="tm-eyebrow tm-eyebrow-light">Our Team</span>
