@@ -444,8 +444,9 @@
 
 /* Detail Page */
 .bl-detail-hero {
-  background: #f5f5f0;
-  padding: clamp(48px, 6vw, 80px) max(5vw, calc((100vw - 920px) / 2));
+  background: linear-gradient(125deg, #0e1e23 0%, #163138 56%, #1b5358 100%);
+  color: #ffffff;
+  border-bottom: 1px solid #244348;
 }
 
 .bl-back-link {
