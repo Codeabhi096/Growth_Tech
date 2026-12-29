@@ -111,7 +111,7 @@ export default function GlobalScrollMotion() {
     // Wait a tick for route render & scroll-to-top to settle
     const initialTimer = window.setTimeout(registerNodes, 60);
 
-    // Watch for async-fetched lists (projects, blogs, testimonials, careers, dashboard cards)
+    // Watch only direct content updates inside <main> to avoid document-wide thrashing
     let mutRaf = null;
     const mutationObserver = new MutationObserver(() => {
       if (mutRaf !== null) return;
@@ -121,18 +121,18 @@ export default function GlobalScrollMotion() {
       });
     });
 
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
+    const mainEl = document.querySelector('main');
+    if (mainEl) {
+      mutationObserver.observe(mainEl, { childList: true });
+    }
 
-    // Safety net: ensure nothing ever stays hidden if a layout is unusual
+    // Safety net: ensure nothing ever stays hidden
     const safetyTimer = window.setTimeout(() => {
       document.querySelectorAll('.sn-scroll-pending').forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 1.15) {
-          el.classList.add('sn-scroll-in');
-          el.classList.remove('sn-scroll-pending');
-        }
+        el.classList.add('sn-scroll-in');
+        el.classList.remove('sn-scroll-pending');
       });
-    }, 900);
+    }, 1100);
 
     return () => {
       window.clearTimeout(initialTimer);

@@ -1032,3 +1032,294 @@
     transform: none !important;
   }
 }
+
+/* =========================================================
+   TRANSFORMED ABOUT PAGE EDITORIAL DEPTH & ENERGETIC MOTION
+   Upgrades the plain white story/timeline sections into a
+   layered, studio-grade interactive layout with stronger GPU motion.
+   ========================================================= */
+
+/* Stronger, livelier scroll reveal */
+.rz-pending {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0) scale(0.975);
+}
+
+.rz-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Livelier hero floating & orbiting cards */
+.rz-hero-frame {
+  animation: snStudioFloat 5.6s ease-in-out infinite;
+}
+
+.rz-orbit-card-a {
+  animation: snOrbitDriftA 4.6s ease-in-out infinite;
+}
+
+.rz-orbit-card-b {
+  animation: snOrbitDriftB 5.2s ease-in-out infinite;
+}
+
+/* Architectural backdrop for Quote & Story bands (no more plain white void) */
+.rz-quote-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 20%, rgba(90, 210, 203, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, #f5faf9 100%);
+}
+
+.rz-story-sec {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 50%, rgba(20, 99, 106, 0.1) 0%, transparent 52%),
+    radial-gradient(rgba(20, 99, 106, 0.08) 1.2px, transparent 1.2px),
+    linear-gradient(180deg, #f8fbfa 0%, #eef5f4 100%);
+  background-size: auto, 30px 30px, auto;
+  border-top: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+}
+
+/* Interactive Story Point Cards (instead of flat lines) */
+.rz-story-points {
+  margin-top: 28px;
+  padding-left: 0;
+  border-left: 0;
+  gap: 12px;
+}
+
+.rz-story-points > div {
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 99, 106, 0.14);
+  box-shadow: 0 10px 26px rgba(7, 18, 22, 0.05);
+  align-items: center;
+  gap: 14px;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s ease,
+    border-color 0.25s ease;
+}
+
+.rz-story-points > div:hover {
+  transform: translate3d(8px, -4px, 0);
+  border-color: var(--accent-primary);
+  box-shadow: 0 18px 36px rgba(20, 99, 106, 0.12);
+}
+
+.rz-story-points span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #14636a 0%, #1d8a8e 100%);
+  color: #fff;
+  font-size: 11.5px;
+  flex: 0 0 32px;
+}
+
+/* Layered Dynamic Photo Mosaic with Opposing Float & Live Badge */
+.rz-mosaic {
+  position: relative;
+  padding: 18px 0 38px;
+  grid-template-columns: 1.18fr 0.82fr;
+  align-items: center;
+  gap: 0;
+}
+
+.rz-mosaic-glow {
+  position: absolute;
+  inset: -12px 10px 10px -12px;
+  border-radius: 32px;
+  background: radial-gradient(circle at 60% 40%, rgba(90, 210, 203, 0.24) 0%, transparent 66%);
+  pointer-events: none;
+  animation: snGlowDrift 10s ease-in-out infinite;
+}
+
+.rz-mosaic-img {
+  position: relative;
+  z-index: 1;
+  border-radius: 20px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 28px 64px rgba(7, 18, 22, 0.16);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.rz-mosaic-main {
+  animation: rzMosaicFloatA 5.4s ease-in-out infinite;
+}
+
+.rz-mosaic-sub {
+  margin-left: -28px;
+  margin-top: 64px;
+  z-index: 2;
+  animation: rzMosaicFloatB 6.1s ease-in-out infinite;
+}
+
+.rz-mosaic-img:hover {
+  z-index: 4;
+  box-shadow: 0 36px 80px rgba(7, 18, 22, 0.24);
+}
+
+@keyframes rzMosaicFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.4deg); }
+  50% { transform: translate3d(0, -16px, 0) rotate(0.4deg); }
+}
+
+@keyframes rzMosaicFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0.6deg); }
+  50% { transform: translate3d(0, 14px, 0) rotate(-0.5deg); }
+}
+
+.rz-mosaic-badge {
+  position: absolute;
+  z-index: 3;
+  left: 16px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: #0c1d22;
+  border: 1px solid rgba(90, 210, 203, 0.38);
+  box-shadow: 0 18px 40px rgba(7, 18, 22, 0.28);
+  color: #fff;
+  animation: snOrbitDriftA 4.8s ease-in-out infinite;
+}
+
+.rz-mosaic-badge strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.rz-mosaic-badge small {
+  display: block;
+  font-size: 11px;
+  color: #a8c0be;
+}
+
+.rz-mosaic-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #27c083;
+  animation: snPulseLive 2s ease-out infinite;
+}
+
+/* Ledger row dynamic motion */
+.rz-ledger-row {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+}
+
+.rz-ledger-row:hover {
+  transform: translate3d(6px, 0, 0);
+  background: #f2f8f7;
+}
+
+/* Timeline upgraded to interactive elevated cards */
+.rz-timeline-sec {
+  background:
+    radial-gradient(circle at 12% 30%, rgba(20, 99, 106, 0.08) 0%, transparent 45%),
+    #ffffff;
+}
+
+.rz-journey-list {
+  border-top: 0;
+  padding-top: 0;
+  gap: 16px;
+}
+
+.rz-journey-list li {
+  position: relative;
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: #f7fbfa;
+  border: 1px solid rgba(20, 99, 106, 0.14);
+  box-shadow: 0 10px 26px rgba(7, 18, 22, 0.04);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s ease,
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.rz-journey-list li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, #14636a, #5ad2cb);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rz-journey-list li:hover {
+  transform: translate3d(0, -10px, 0);
+  background: #ffffff;
+  border-color: var(--accent-primary);
+  box-shadow: 0 22px 42px rgba(20, 99, 106, 0.14);
+}
+
+.rz-journey-list li:hover::before {
+  transform: scaleX(1);
+}
+
+.rz-live-pills span {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rz-live-pills span:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--accent-primary);
+  background: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .rz-mosaic {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-bottom: 12px;
+  }
+
+  .rz-mosaic-sub {
+    margin-left: 0;
+    margin-top: 0;
+  }
+
+  .rz-mosaic-badge {
+    position: static;
+    margin-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rz-mosaic-glow,
+  .rz-mosaic-main,
+  .rz-mosaic-sub,
+  .rz-mosaic-badge,
+  .rz-mosaic-dot {
+    animation: none !important;
+  }
+
+  .rz-story-points > div:hover,
+  .rz-ledger-row:hover,
+  .rz-journey-list li:hover,
+  .rz-live-pills span:hover {
+    transform: none !important;
+  }
+}

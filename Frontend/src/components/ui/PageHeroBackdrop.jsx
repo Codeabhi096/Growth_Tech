@@ -164,6 +164,15 @@ export default function PageHeroBackdrop({ variant = 'services', seed = '' }) {
           <div className="phb-onboard-glow" />
         </>
       )}
+
+      {variant === 'about' && (
+        <>
+          <div className="phb-about-grid" />
+          <div className="phb-about-ring phb-ab-r1" />
+          <div className="phb-about-ring phb-ab-r2" />
+          <div className="phb-about-sweep" />
+        </>
+      )}
     </div>
   );
 }

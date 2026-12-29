@@ -6,6 +6,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { portfolioProjects } from '../../data/portfolioData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './ProjectsPage.css';
 
 import { API_URL } from '../../config/api';
@@ -81,6 +83,7 @@ export default function ProjectDetailPage() {
   return (
     <main className="projects-page">
       <section className="prj-hero">
+        <PageHeroBackdrop variant="projects" />
         <div className="prj-hero-inner">
           <div>
             <Link className="prj-back-link" to="/projects">
@@ -100,9 +103,13 @@ export default function ProjectDetailPage() {
           </div>
 
           {(project.image || PROJECT_IMAGE_BY_SLUG[project.slug]) && (
-            <div className="prj-detail-hero-img">
-              <img src={project.image || PROJECT_IMAGE_BY_SLUG[project.slug]} alt={project.title} />
-            </div>
+            <AnimatedPageVisual
+              src={project.image || PROJECT_IMAGE_BY_SLUG[project.slug]}
+              alt={project.title}
+              variant="dark"
+              topCard={{ icon: '✓', title: project.category || 'Shipped Build', subtitle: 'Production ready', pulse: true }}
+              bottomCard={{ icon: 'bars', title: 'Full Ownership', subtitle: 'Clean architecture' }}
+            />
           )}
         </div>
       </section>

@@ -8,6 +8,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { API_URL } from '../../config/api';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './AboutPage.css';
 
 const PRINCIPLES_LEDGER = [
@@ -150,25 +151,47 @@ export default function AboutPage() {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          entry.target.classList.remove('rz-pending');
           entry.target.classList.add('rz-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.02, rootMargin: '0px 0px 40px 0px' });
 
+    const viewportH = window.innerHeight || 900;
     nodes.forEach((node) => {
-      node.classList.add('rz-pending');
-      observer.observe(node);
+      const rect = node.getBoundingClientRect();
+      if (rect.top < viewportH * 0.95) {
+        node.classList.add('rz-visible');
+      } else {
+        node.classList.add('rz-pending');
+        observer.observe(node);
+      }
     });
-    return () => observer.disconnect();
+
+    // Safety fallback so no section can ever stay hidden
+    const fallback = window.setTimeout(() => {
+      nodes.forEach((node) => {
+        if (node.classList.contains('rz-pending')) {
+          node.classList.remove('rz-pending');
+          node.classList.add('rz-visible');
+        }
+      });
+    }, 1400);
+
+    return () => {
+      window.clearTimeout(fallback);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <main className="rz-about" ref={pageRef}>
       {/* 1. RAZORPAY-INSPIRED BRIGHT STUDIO HERO (Sernite Obsidian Teal Palette) */}
       <section className="rz-hero" aria-labelledby="rz-about-title">
+        <PageHeroBackdrop variant="about" />
         <div className="rz-hero-shape" aria-hidden="true" />
-        <div className="rz-wrap rz-hero-grid">
+        <div className="rz-wrap rz-hero-grid" style={{ position: 'relative', zIndex: 2 }}>
           <div className="rz-hero-copy">
             <span className="rz-pill">
               <i className="rz-pill-dot" aria-hidden="true" />
@@ -307,6 +330,7 @@ export default function AboutPage() {
           </div>
 
           <div className="rz-mosaic">
+            <div className="rz-mosaic-glow" aria-hidden="true" />
             <figure className="rz-mosaic-img rz-mosaic-main">
               <img
                 src="/media/home/home-collaboration.jpg"
@@ -323,6 +347,13 @@ export default function AboutPage() {
                 decoding="async"
               />
             </figure>
+            <div className="rz-mosaic-badge" aria-hidden="true">
+              <span className="rz-mosaic-dot" />
+              <div>
+                <strong>Same Slack · Senior Pod</strong>
+                <small>Zero agency handoff layers</small>
+              </div>
+            </div>
           </div>
         </div>
       </section>

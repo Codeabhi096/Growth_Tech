@@ -6,6 +6,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { blogPosts } from '../../data/blogData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroBackdrop from '../../components/ui/PageHeroBackdrop';
 import './BlogPages.css';
 
 import { API_URL } from '../../config/api';
@@ -132,27 +134,34 @@ export default function BlogDetailPage() {
 
   return (
     <main className="blog-page">
-      <section className="bl-detail-hero">
-        <div className="bl-detail-inner">
-          <Link className="bl-back-link" to="/blog">
-            ← Back to insights
-          </Link>
-          <span className="bl-eyebrow">{post.category}</span>
-          <h1>{post.title}</h1>
-          <p className="bl-detail-summary">{post.summary}</p>
-          <div className="bl-detail-meta">
-            <strong>{post.author}</strong>
-            <span>·</span>
-            <span>{formatDate(post.date)}</span>
-            <span>·</span>
-            <span>{post.readTime}</span>
+      <section className="bl-hero bl-detail-hero">
+        <PageHeroBackdrop variant="blog" />
+        <div className="bl-hero-inner">
+          <div>
+            <Link className="bl-back-link" to="/blog">
+              ← Back to insights
+            </Link>
+            <span className="bl-eyebrow bl-eyebrow-light">{post.category}</span>
+            <h1>{post.title}</h1>
+            <p className="bl-lede">{post.summary}</p>
+            <div className="bl-detail-meta">
+              <strong>{post.author}</strong>
+              <span>·</span>
+              <span>{formatDate(post.date)}</span>
+              <span>·</span>
+              <span>{post.readTime}</span>
+            </div>
           </div>
+
+          <AnimatedPageVisual
+            src={post.image}
+            alt={post.title}
+            variant="dark"
+            topCard={{ icon: '✓', title: post.category || 'Engineering Guide', subtitle: post.readTime || '5 min read', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'Sernite Insights', subtitle: 'Practical & tested' }}
+          />
         </div>
       </section>
-
-      <div className="bl-detail-cover-wrap">
-        <img className="bl-detail-cover" src={post.image} alt={post.title} />
-      </div>
 
       <article className="bl-article">
         {post.sections.map((section) => (

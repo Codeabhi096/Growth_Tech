@@ -165,8 +165,8 @@ export default function CareersPage() {
     <main className="careers-page">
       {/* Hero */}
       <section className="cr-hero">
-        <PageHeroBackdrop variant="careers" />
         <div className="cr-hero-overlay" aria-hidden="true" />
+        <PageHeroBackdrop variant="careers" />
         <div className="cr-hero-inner">
           <div>
             <span className="cr-eyebrow cr-eyebrow-light">Careers at Sernite</span>

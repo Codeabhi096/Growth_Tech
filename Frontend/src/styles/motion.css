@@ -7,7 +7,7 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -16px, 0);
   }
 }
 
@@ -16,7 +16,7 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(0, -11px, 0);
   }
 }
 
@@ -25,7 +25,7 @@
     transform: scale(1.01) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.075) translate3d(-1.4%, -1%, 0);
+    transform: scale(1.095) translate3d(-2%, -1.4%, 0);
   }
 }
 
@@ -34,7 +34,7 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -11px, 0);
+    transform: translate3d(0, -16px, 0);
   }
 }
 
@@ -43,7 +43,7 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 15px, 0);
   }
 }
 
@@ -292,15 +292,15 @@
 
 .sn-scroll-pending {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 44px, 0) scale(0.975);
 }
 
 .sn-scroll-in {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--sn-reveal-delay, 0ms),
-    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--sn-reveal-delay, 0ms);
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--sn-reveal-delay, 0ms),
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--sn-reveal-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -314,4 +314,59 @@
   .sn-global-progress {
     display: none;
   }
+}
+
+/* =========================================================
+   UNIFIED HERO BACKGROUND SIZE ACROSS ALL PUBLIC PAGES
+   Keeps every page hero consistent, balanced, and cohesive.
+   ========================================================= */
+@media (min-width: 1025px) {
+  .rz-hero,
+  .sv-hero,
+  .sd-hero,
+  .ind-hero,
+  .pf-hero,
+  .prj-hero,
+  .cs-hero,
+  .tm-hero,
+  .cr-hero,
+  .bl-hero,
+  .bl-detail-hero,
+  .tst-hero,
+  .faq-hero {
+    min-height: clamp(500px, 68svh, 640px);
+    display: flex;
+    align-items: center;
+  }
+
+  .sv-hero > .sv-hero-inner,
+  .sd-hero > .sd-hero-inner,
+  .ind-hero > .ind-hero-inner,
+  .pf-hero > .pf-hero-inner,
+  .prj-hero > .prj-hero-inner,
+  .cs-hero > .cs-hero-inner,
+  .tm-hero > .tm-hero-inner,
+  .cr-hero > .cr-hero-inner,
+  .bl-hero > .bl-hero-inner,
+  .tst-hero > .tst-hero-inner,
+  .faq-hero > .faq-hero-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+}
+
+.bl-detail-hero h1,
+.bl-detail-hero .bl-lede,
+.bl-detail-hero .bl-detail-meta {
+  color: #f4faf9;
+}
+
+.bl-detail-hero .bl-back-link {
+  color: #9de5e0;
+}
+
+.bl-detail-hero .bl-detail-meta span,
+.bl-detail-hero .bl-detail-meta strong {
+  color: #d6e6e4;
 }

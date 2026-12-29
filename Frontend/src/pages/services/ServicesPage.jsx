@@ -63,9 +63,9 @@ export default function ServicesPage() {
     <main className="services-page">
       {/* Animated Hero */}
       <section className="sv-hero">
-        <PageHeroBackdrop variant="services" />
         <div className="sv-hero-orb sv-hero-orb-1" aria-hidden="true" />
         <div className="sv-hero-orb sv-hero-orb-2" aria-hidden="true" />
+        <PageHeroBackdrop variant="services" />
 
         <div className="sv-hero-inner">
           <div className="sv-hero-copy">

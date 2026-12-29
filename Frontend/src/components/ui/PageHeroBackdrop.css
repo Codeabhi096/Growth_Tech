@@ -9,6 +9,13 @@
   z-index: 1;
 }
 
+.cr-hero-overlay,
+.bl-hero-overlay,
+.pf-hero-overlay,
+.ind-hero-bg-overlay {
+  z-index: 0 !important;
+}
+
 /* Ensure every hero stays a clean stacking context with content above the backdrop */
 .sv-hero,
 .sd-hero,
@@ -50,28 +57,28 @@
   display: block;
 }
 
-/* 1. Services: Isometric Blueprint Matrix + Light Sweeps */
+/* 1. Services: Isometric Blueprint Matrix + Vivid Light Sweeps */
 .phb-iso-grid {
   position: absolute;
-  inset: -40px;
+  inset: -56px;
   background-image:
-    linear-gradient(30deg, rgba(90, 210, 203, 0.08) 1px, transparent 1px),
-    linear-gradient(150deg, rgba(90, 210, 203, 0.08) 1px, transparent 1px);
+    linear-gradient(30deg, rgba(90, 210, 203, 0.22) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(90, 210, 203, 0.22) 1px, transparent 1px);
   background-size: 56px 56px;
-  animation: phbPanDiagonal 22s linear infinite;
+  animation: phbPanDiagonal 16s linear infinite;
 }
 
 .phb-sweep {
   position: absolute;
-  width: 48%;
-  height: 180%;
-  top: -40%;
+  width: 44%;
+  height: 190%;
+  top: -45%;
   transform: rotate(22deg);
-  background: linear-gradient(90deg, transparent, rgba(90, 210, 203, 0.09), transparent);
+  background: linear-gradient(90deg, transparent, rgba(90, 210, 203, 0.24), transparent);
 }
 
-.phb-sweep-a { left: -30%; animation: phbSweepX 12s ease-in-out infinite; }
-.phb-sweep-b { right: -30%; animation: phbSweepX 16s ease-in-out infinite reverse; }
+.phb-sweep-a { left: -24%; animation: phbSweepX 9s ease-in-out infinite; }
+.phb-sweep-b { right: -24%; animation: phbSweepX 12s ease-in-out infinite reverse; }
 
 @keyframes phbPanDiagonal {
   from { transform: translate3d(0, 0, 0); }
@@ -227,46 +234,49 @@
   50% { transform: translate3d(36px, 24px, 0) scale(1.12); }
 }
 
-/* 8. Careers: Rising Momentum Sparks */
+/* 8. Careers: Vivid Rising Momentum Diamonds & Glow */
 .phb-sparks i {
   position: absolute;
-  bottom: -20px;
+  bottom: -24px;
   left: var(--phb-x);
-  width: var(--phb-s);
-  height: var(--phb-s);
-  border: 1px solid rgba(90, 210, 203, 0.42);
-  background: rgba(90, 210, 203, 0.12);
+  width: calc(var(--phb-s) * 2.2);
+  height: calc(var(--phb-s) * 2.2);
+  border: 1.8px solid rgba(90, 210, 203, 0.65);
+  background: rgba(90, 210, 203, 0.22);
+  box-shadow: 0 0 18px rgba(90, 210, 203, 0.35);
   transform: rotate(45deg);
-  animation: phbSparkRise 11s linear infinite;
+  animation: phbSparkRise 8.5s linear infinite;
   animation-delay: var(--phb-d);
 }
 
 @keyframes phbSparkRise {
-  0% { transform: translate3d(0, 0, 0) rotate(45deg); opacity: 0; }
-  15% { opacity: 0.7; }
-  85% { opacity: 0.5; }
-  100% { transform: translate3d(0, -680px, 0) rotate(135deg); opacity: 0; }
+  0% { transform: translate3d(0, 0, 0) rotate(45deg) scale(0.8); opacity: 0; }
+  18% { opacity: 0.9; }
+  82% { opacity: 0.72; }
+  100% { transform: translate3d(0, -680px, 0) rotate(135deg) scale(1.15); opacity: 0; }
 }
 
-/* 9. Blog: Editorial Lined Sheet + Reading Beam */
+/* 9. Blog: Vivid Editorial Lined Sheet + Reading Beam */
 .phb-editorial-lines {
   position: absolute;
   inset: 0;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 39px,
-    rgba(255, 255, 255, 0.045) 40px
-  );
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 35px,
+      rgba(90, 210, 203, 0.16) 36px
+    ),
+    radial-gradient(circle at 80% 35%, rgba(90, 210, 203, 0.22) 0%, transparent 52%);
 }
 
 .phb-reading-beam {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 240px;
-  background: linear-gradient(90deg, transparent, rgba(90, 210, 203, 0.11), transparent);
-  animation: phbReadingScan 11s ease-in-out infinite;
+  width: 280px;
+  background: linear-gradient(90deg, transparent, rgba(90, 210, 203, 0.26), transparent);
+  animation: phbReadingScan 8.5s ease-in-out infinite;
 }
 
 @keyframes phbReadingScan {
@@ -421,6 +431,51 @@
   animation: phbRibbonDrift 15s ease-in-out infinite;
 }
 
+/* 16. About Page (Light Studio Hero): Crisp Teal Drafting Grid + Orbital Rings */
+.phb-about-grid {
+  position: absolute;
+  inset: -40px;
+  background-image:
+    linear-gradient(to right, rgba(20, 99, 106, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 99, 106, 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: phbPanDiagonal 28s linear infinite;
+}
+
+.phb-about-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(20, 99, 106, 0.16);
+  pointer-events: none;
+}
+
+.phb-ab-r1 {
+  width: 440px;
+  height: 440px;
+  top: -120px;
+  right: 8%;
+  border-style: dashed;
+  animation: phbSlowSpin 42s linear infinite;
+}
+
+.phb-ab-r2 {
+  width: 280px;
+  height: 280px;
+  bottom: -90px;
+  left: -40px;
+  border-color: rgba(20, 99, 106, 0.14);
+  animation: phbRibbonDrift 14s ease-in-out infinite;
+}
+
+.phb-about-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(90, 210, 203, 0.16), transparent);
+  animation: phbReadingScan 10s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .phb-iso-grid,
   .phb-sweep,
@@ -440,7 +495,11 @@
   .phb-hex-grid,
   .phb-auth-pulse,
   .phb-chevron-stream span,
-  .phb-onboard-glow {
+  .phb-onboard-glow,
+  .phb-about-grid,
+  .phb-ab-r1,
+  .phb-ab-r2,
+  .phb-about-sweep {
     animation: none !important;
   }
 }

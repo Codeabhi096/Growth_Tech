@@ -105,8 +105,8 @@ export default function BlogListingPage() {
     <main className="blog-page">
       {/* Hero */}
       <section className="bl-hero">
-        <PageHeroBackdrop variant="blog" />
         <div className="bl-hero-overlay" aria-hidden="true" />
+        <PageHeroBackdrop variant="blog" />
         <div className="bl-hero-inner">
           <div>
             <span className="bl-eyebrow bl-eyebrow-light">Insights &amp; Journal</span>
