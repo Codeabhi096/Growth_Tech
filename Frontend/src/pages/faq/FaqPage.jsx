@@ -5,7 +5,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroScene from '../../components/ui/PageHeroScene';
 import './FaqPage.css';
 
 const FAQ_CATEGORIES = ['All', 'Services', 'Process & Timelines', 'Communication & Support', 'Security & Ownership'];
@@ -118,13 +118,7 @@ export default function FaqPage() {
             </div>
           </div>
 
-          <AnimatedPageVisual
-            src="/media/home/home-planning.jpg"
-            alt="Technical lead walking through project roadmap and answers on a tablet"
-            variant="dark"
-            topCard={{ icon: '✓', title: 'Plain-English Answers', subtitle: 'No sales scripts', pulse: true }}
-            bottomCard={{ icon: 'bars', title: '24h Architect Reply', subtitle: 'Clear scope & IP notes' }}
-          />
+          <PageHeroScene variant="faq" />
         </div>
       </section>
 

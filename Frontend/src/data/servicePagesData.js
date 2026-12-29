@@ -57,8 +57,8 @@ export const servicePagesData = {
     title: 'Purpose-built software shaped around how your teams work.',
     summary:
       'When off-the-shelf tools force awkward workarounds, we build custom business software, internal portals, and automated workflows that fit your exact operations.',
-    image: '/media/portfolio/pulse-operations.jpg',
-    imageAlt: 'Laptop displaying custom software source code on a wooden desk.',
+    image: '/media/services/software-dev.jpg',
+    imageAlt: 'Dual-monitor software engineering workspace showing clean modular source code.',
     problemTitle: 'Spreadsheets and disconnected tools slow growing teams down.',
     problemText:
       'Manual handoffs, duplicate data entry, and brittle legacy software create bottlenecks as operations scale. Custom software centralizes business logic, protects data with role-based access, and automates repetitive steps end to end.',
@@ -151,8 +151,8 @@ export const servicePagesData = {
     title: 'High-quality Android applications built for real-world devices.',
     summary:
       'We engineer reliable Android apps with smooth Material UI, broad device compatibility, offline resilience, and streamlined Google Play releases.',
-    image: '/media/portfolio/northstar-mobile.jpg',
-    imageAlt: 'Hand holding a smartphone displaying a modern mobile app interface.',
+    image: '/media/services/android-app.jpg',
+    imageAlt: 'Smartphone displaying an Android mobile application interface during development.',
     problemTitle: 'Fragmented Android devices expose fragile apps quickly.',
     problemText:
       'With thousands of screen sizes, OS versions, and variable mobile networks, poorly tested Android apps crash, drain battery, or render awkwardly. We build resilient Android apps tested for everyday conditions.',
@@ -197,8 +197,8 @@ export const servicePagesData = {
     title: 'Refined native iOS apps with Apple-grade clarity and security.',
     summary:
       'We build fast, intuitive iPhone and iPad applications using Swift and SwiftUI — engineered for crisp interactions, accessibility, and App Store compliance.',
-    image: '/media/services/mobile-app.jpg',
-    imageAlt: 'Person holding an iPhone ready for modern iOS app interaction.',
+    image: '/media/services/ios-app.jpg',
+    imageAlt: 'Minimal iPhone workspace showcasing native iOS mobile application UI.',
     problemTitle: 'iOS users notice clunky interactions and slow flows immediately.',
     problemText:
       'Apple platform users expect fluid gestures, sharp typography, biometric security, and privacy-first behavior. Meeting App Store review standards also requires careful engineering from day one.',
@@ -289,8 +289,8 @@ export const servicePagesData = {
     title: 'Practical AI and automation grounded in real business value.',
     summary:
       'Skip the hype. We identify high-impact workflows where AI assistants, document automation, and predictive models save time and improve decisions.',
-    image: '/media/portfolio/meridian-cloud.jpg',
-    imageAlt: 'Modern AI robotics and intelligent automation technology visual.',
+    image: '/media/services/ai-ml.jpg',
+    imageAlt: 'Futuristic AI neural network and intelligent automation visualization.',
     problemTitle: 'Teams lose hours on repetitive sorting, summarizing, and answering.',
     problemText:
       'Many AI projects stall because they start with technology instead of a concrete problem. We focus on scoped, measurable use cases — reliable data, human review guardrails, and seamless integration into existing tools.',
@@ -336,8 +336,8 @@ export const servicePagesData = {
     title: 'Clear, accessible interfaces that make complex work feel simple.',
     summary:
       'Through research, user flows, wireframes, and scalable design systems, we craft digital products that look trustworthy and reduce friction on every screen.',
-    image: '/media/portfolio/harbor-portal.jpg',
-    imageAlt: 'Clean visual layout and interface styling displayed on a computer monitor.',
+    image: '/media/services/ui-ux.jpg',
+    imageAlt: 'UI/UX design workspace featuring wireframes, prototypes, and interface layouts.',
     problemTitle: 'Confusing interfaces hurt adoption, even when the backend is strong.',
     problemText:
       'If users cannot quickly find what they need, complete a form, or understand a dashboard, they abandon the product or flood your support inbox. Good UI/UX fixes structure and clarity before engineering time is spent.',
@@ -429,8 +429,8 @@ export const servicePagesData = {
     title: 'Tailored CRM and ERP systems aligned to your real operations.',
     summary:
       'Replace fragmented spreadsheets with unified customer, sales, inventory, and operations platforms built with role-based access, reporting, and clean exports.',
-    image: '/media/home/hero-showcase.jpg',
-    imageAlt: 'Business analytics dashboard and reporting interface displayed on a laptop.',
+    image: '/media/services/crm-erp.jpg',
+    imageAlt: 'Laptop displaying enterprise CRM and ERP operational analytics dashboard.',
     problemTitle: 'When sales, ops, and finance live in silos, visibility disappears.',
     problemText:
       'Chasing lead statuses across emails, chat threads, and disconnected sheets wastes hours every week. A tailored CRM/ERP brings leads, quotes, tasks, follow-up notes, and exportable reports into one accountable workspace.',

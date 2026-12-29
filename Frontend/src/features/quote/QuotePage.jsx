@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
-import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroScene from '../../components/ui/PageHeroScene';
 import './QuotePage.css';
 
 import { API_URL } from '../../config/api';
@@ -132,13 +132,7 @@ export default function QuotePage() {
             </p>
           </div>
 
-          <AnimatedPageVisual
-            src="/media/portfolio/meridian-cloud.jpg"
-            alt="Cloud architecture and project scoping roadmap dashboard"
-            variant="dark"
-            topCard={{ icon: '✓', title: 'Itemized Scope', subtitle: 'Written before sprint 1', pulse: true }}
-            bottomCard={{ icon: 'bars', title: 'Clear Budget Plan', subtitle: '100% IP ownership' }}
-          />
+          <PageHeroScene variant="quote" />
 
           {/* Compact 3-Step Next Steps */}
           <div className="quote-steps">

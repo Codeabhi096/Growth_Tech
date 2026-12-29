@@ -104,14 +104,6 @@ export default function BlogListingPage() {
     <main className="blog-page">
       {/* Hero */}
       <section className="bl-hero">
-        <img
-          className="bl-hero-video"
-          src="/media/services/cloud-computing.jpg"
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          decoding="async"
-        />
         <div className="bl-hero-overlay" aria-hidden="true" />
         <div className="bl-hero-inner">
           <div>

@@ -6,7 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioCategories, portfolioProjects } from '../../data/portfolioData';
-import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroScene from '../../components/ui/PageHeroScene';
 import './PortfolioPage.css';
 
 import { API_URL } from '../../config/api';
@@ -93,14 +93,6 @@ export default function PortfolioPage() {
     <main className="portfolio-page">
       {/* Hero */}
       <section className="pf-hero pf-hero-video-wrap">
-        <img
-          className="pf-hero-video"
-          src="/media/home/hero-showcase.jpg"
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          decoding="async"
-        />
         <div className="pf-hero-overlay" aria-hidden="true" />
         <div className="pf-hero-inner">
           <div>
@@ -121,13 +113,7 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <AnimatedPageVisual
-            src="/media/portfolio/harbor-portal.jpg"
-            alt="Curated Sernite web portal and platform showcase"
-            variant="dark"
-            topCard={{ icon: '✓', title: 'Production Releases', subtitle: 'Web · Mobile · Cloud', pulse: true }}
-            bottomCard={{ icon: 'bars', title: 'Measurable Impact', subtitle: 'Clean architecture' }}
-          />
+          <PageHeroScene variant="portfolio" />
         </div>
       </section>
 

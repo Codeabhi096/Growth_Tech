@@ -6,7 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { caseStudiesData, caseStudyCategories } from '../../data/caseStudiesData';
-import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroScene from '../../components/ui/PageHeroScene';
 import './CaseStudiesPage.css';
 
 import { API_URL } from '../../config/api';
@@ -218,13 +218,7 @@ export default function CaseStudiesPage() {
             </div>
           </div>
 
-          <AnimatedPageVisual
-            src="/media/portfolio/pulse-operations.jpg"
-            alt="Pulse Operations suite and enterprise workflow outcomes dashboard"
-            variant="dark"
-            topCard={{ icon: '✓', title: `${String(studies.length).padStart(2, '0')} Case Studies`, subtitle: 'Challenge to outcome', pulse: true }}
-            bottomCard={{ icon: 'bars', title: '6 Sectors Covered', subtitle: 'Verified deliverables' }}
-          />
+          <PageHeroScene variant="case-studies" />
         </div>
       </section>
 

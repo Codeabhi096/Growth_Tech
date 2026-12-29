@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
-import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
+import PageHeroScene from '../../components/ui/PageHeroScene';
 import './ContactPage.css';
 
 import { API_URL } from '../../config/api';
@@ -136,13 +136,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <AnimatedPageVisual
-            src="/media/home/home-collaboration.jpg"
-            alt="Sernite solutions leads collaborating on a client inquiry"
-            variant="dark"
-            topCard={{ icon: '✓', title: '1 Business Day SLA', subtitle: 'Direct specialist reply', pulse: true }}
-            bottomCard={{ icon: 'bars', title: 'Mutual NDA Ready', subtitle: 'No sales queues' }}
-          />
+          <PageHeroScene variant="contact" />
 
           {/* Direct Communication Channels */}
           <div className="contact-channels">

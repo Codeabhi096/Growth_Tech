@@ -3,27 +3,16 @@
 // Key dependencies: industriesData.js, react-router-dom.
 // State/Auth notes: Local Phase 1 data only; no backend requests required.
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { industriesData } from '../../data/industriesData';
 import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './IndustriesPage.css';
 
-const HERO_SLIDES = industriesData.slice(0, 4);
-
 export default function IndustriesPage() {
   const [activeId, setActiveId] = useState(industriesData[0].id);
-  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
   const activeSector =
     industriesData.find((sector) => sector.id === activeId) || industriesData[0];
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const timer = setInterval(() => {
-      setHeroSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleSelectSector = (id) => {
     setActiveId(id);
@@ -37,19 +26,7 @@ export default function IndustriesPage() {
     <main className="industries-page">
       {/* Hero with Full-Background Step-by-Step Sliding Transparent Images */}
       <section className="ind-hero">
-        <div className="ind-hero-bg-slider" aria-hidden="true">
-          <div
-            className="ind-hero-bg-track"
-            style={{ transform: `translateX(-${heroSlideIndex * 100}%)` }}
-          >
-            {HERO_SLIDES.map((sector) => (
-              <div className="ind-hero-bg-slide" key={sector.id}>
-                <img src={sector.image} alt="" />
-              </div>
-            ))}
-          </div>
-          <div className="ind-hero-bg-overlay" />
-        </div>
+        <div className="ind-hero-bg-overlay" aria-hidden="true" />
 
         <div className="ind-hero-inner">
           <div className="ind-hero-content">
