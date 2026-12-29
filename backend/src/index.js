@@ -157,11 +157,7 @@ async function deliverOtp(channel, target, otp) {
     } catch (smtpErr) {
       console.error('SMTP OTP delivery failed:', smtpErr.code || '', smtpErr.message);
       const isTimeout = ['ETIMEDOUT', 'ESOCKET', 'ECONNECTION'].includes(smtpErr.code);
-      const err = new Error(
-        isTimeout
-          ? 'Email server connection timed out (Render free tier blocks outbound SMTP ports 25/465/587). Use Resend HTTPS API (RESEND_API_KEY) or try again.'
-          : 'Failed to send verification email. Please check SMTP credentials or try again later.'
-      );
+      const err = new Error('Please try again.');
       err.statusCode = isTimeout ? 504 : 502;
       throw err;
     }
