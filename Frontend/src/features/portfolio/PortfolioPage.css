@@ -149,7 +149,6 @@
   background: rgba(14, 30, 35, 0.74);
   border: 1px solid rgba(201, 222, 212, 0.3);
   border-left: 4px solid #8ce0dc;
-  backdrop-filter: blur(10px);
 }
 
 .pf-quote-badge {

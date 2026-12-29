@@ -6,6 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { caseStudiesData, caseStudyCategories } from '../../data/caseStudiesData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './CaseStudiesPage.css';
 
 import { API_URL } from '../../config/api';
@@ -13,9 +14,9 @@ import { API_URL } from '../../config/api';
 const API = API_URL;
 
 const CASE_STUDY_FALLBACK_IMAGES = [
-  'https://images.pexels.com/photos/5912324/pexels-photo-5912324.jpeg?auto=compress&cs=tinysrgb&w=1000',
-  'https://images.pexels.com/photos/5452293/pexels-photo-5452293.jpeg?auto=compress&cs=tinysrgb&w=1000',
-  'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1000',
+  '/media/home/hero-showcase.jpg',
+  '/media/home/home-office-team.jpg',
+  '/media/home/home-planning.jpg',
 ];
 
 const METHODOLOGY_STEPS = [
@@ -217,20 +218,13 @@ export default function CaseStudiesPage() {
             </div>
           </div>
 
-          <div className="cs-hero-metrics" aria-label="Case study archive summary">
-            <div className="cs-metric-card">
-              <strong>{String(studies.length).padStart(2, '0')}</strong>
-              <span>Detailed case studies across core industries</span>
-            </div>
-            <div className="cs-metric-card">
-              <strong>End-to-End</strong>
-              <span>Context, architecture, deliverables &amp; outcomes</span>
-            </div>
-            <div className="cs-metric-card">
-              <strong>6 Sectors</strong>
-              <span>Operations, healthcare, cloud, retail, finance &amp; AI</span>
-            </div>
-          </div>
+          <AnimatedPageVisual
+            src="/media/portfolio/pulse-operations.jpg"
+            alt="Pulse Operations suite and enterprise workflow outcomes dashboard"
+            variant="dark"
+            topCard={{ icon: '✓', title: `${String(studies.length).padStart(2, '0')} Case Studies`, subtitle: 'Challenge to outcome', pulse: true }}
+            bottomCard={{ icon: 'bars', title: '6 Sectors Covered', subtitle: 'Verified deliverables' }}
+          />
         </div>
       </section>
 

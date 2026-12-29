@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './QuotePage.css';
 
 import { API_URL } from '../../config/api';
@@ -131,26 +132,13 @@ export default function QuotePage() {
             </p>
           </div>
 
-          {/* Live 3D Layered Project Blueprint Animation (Business-Friendly, Smart & Modern) */}
-          <div className="blueprint3d-stage" aria-hidden="true">
-            <div className="blueprint3d-glow" />
-            <div className="blueprint3d-stack">
-              <div className="blueprint3d-layer blueprint3d-back">
-                <span>03 · Ready to Launch</span>
-                <strong>Scalable Growth</strong>
-              </div>
-              <div className="blueprint3d-layer blueprint3d-mid">
-                <span>02 · Smart Roadmap</span>
-                <strong>Design &amp; Delivery</strong>
-              </div>
-              <div className="blueprint3d-layer blueprint3d-front">
-                <div className="blueprint3d-beam" />
-                <span className="blueprint3d-badge">01 · Your Vision</span>
-                <strong>Clear Business Outcomes</strong>
-                <p>Faster workflows · Better customer experience · Predictable cost</p>
-              </div>
-            </div>
-          </div>
+          <AnimatedPageVisual
+            src="/media/portfolio/meridian-cloud.jpg"
+            alt="Cloud architecture and project scoping roadmap dashboard"
+            variant="dark"
+            topCard={{ icon: '✓', title: 'Itemized Scope', subtitle: 'Written before sprint 1', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'Clear Budget Plan', subtitle: '100% IP ownership' }}
+          />
 
           {/* Compact 3-Step Next Steps */}
           <div className="quote-steps">

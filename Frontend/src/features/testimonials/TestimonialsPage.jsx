@@ -5,6 +5,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './TestimonialsPage.css';
 
 import { API_URL } from '../../config/api';
@@ -95,38 +96,13 @@ export default function TestimonialsPage() {
             </div>
           </div>
 
-          {activeItem && (
-            <div className="tst-spotlight-card" aria-live="polite">
-              <span className="tst-quote-mark" aria-hidden="true">“</span>
-              <p className="tst-spotlight-quote">{activeItem.quote}</p>
-              <div className="tst-spotlight-foot">
-                <div>
-                  <strong>{activeItem.name}</strong>
-                  <span>{[activeItem.role, activeItem.company].filter(Boolean).join(', ')}</span>
-                </div>
-                {items.length > 1 && (
-                  <div className="tst-carousel-controls">
-                    <button
-                      type="button"
-                      aria-label="Previous testimonial"
-                      onClick={() =>
-                        setActiveIndex((prev) => (prev - 1 + items.length) % items.length)
-                      }
-                    >
-                      ←
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next testimonial"
-                      onClick={() => setActiveIndex((prev) => (prev + 1) % items.length)}
-                    >
-                      →
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+          <AnimatedPageVisual
+            src="/media/home/home-celebration.jpg"
+            alt="Sernite client partnership celebration and product launch milestone"
+            variant="dark"
+            topCard={{ icon: '✓', title: '98% On-Time', subtitle: 'Verified client reviews', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'Long-Term Trust', subtitle: 'Direct senior delivery' }}
+          />
         </div>
       </section>
 

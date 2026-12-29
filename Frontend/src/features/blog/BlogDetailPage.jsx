@@ -46,7 +46,7 @@ export default function BlogDetailPage() {
               found.thumbnail ||
               found.image ||
               localMatch?.image ||
-              'https://images.pexels.com/photos/7567208/pexels-photo-7567208.jpeg?auto=compress&cs=tinysrgb&w=1000',
+              '/media/services/cloud-computing.jpg',
             sections:
               Array.isArray(found.sections) && found.sections.length > 0
                 ? found.sections
@@ -76,7 +76,7 @@ export default function BlogDetailPage() {
                   item.thumbnail ||
                   item.image ||
                   m?.image ||
-                  'https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                  '/media/portfolio/meridian-cloud.jpg',
               };
             });
           setRelatedPosts(others);

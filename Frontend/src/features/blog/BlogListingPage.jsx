@@ -6,6 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { blogCategories, blogPosts } from '../../data/blogData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './BlogPages.css';
 
 import { API_URL } from '../../config/api';
@@ -13,12 +14,12 @@ import { API_URL } from '../../config/api';
 const API = API_URL;
 
 const BLOG_FALLBACK_IMAGES = [
-  'https://images.pexels.com/photos/7567208/pexels-photo-7567208.jpeg?auto=compress&cs=tinysrgb&w=1000',
-  'https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&cs=tinysrgb&w=1000',
-  'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1000',
-  'https://images.pexels.com/photos/41389978/pexels-photo-41389978.jpeg?auto=compress&cs=tinysrgb&w=1000',
-  'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1000',
-  'https://images.pexels.com/photos/9534649/pexels-photo-9534649.jpeg?auto=compress&cs=tinysrgb&w=1000',
+  '/media/services/cloud-computing.jpg',
+  '/media/portfolio/meridian-cloud.jpg',
+  '/media/services/web-development.jpg',
+  '/media/services/mobile-app.jpg',
+  '/media/home/home-planning.jpg',
+  '/media/portfolio/pulse-operations.jpg',
 ];
 
 const formatDate = (iso) =>
@@ -103,29 +104,32 @@ export default function BlogListingPage() {
     <main className="blog-page">
       {/* Hero */}
       <section className="bl-hero">
-        <video
+        <img
           className="bl-hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+          src="/media/services/cloud-computing.jpg"
+          alt=""
           aria-hidden="true"
-        >
-          <source
-            src="https://videos.pexels.com/video-files/7230998/7230998-sd_640_360_25fps.mp4"
-            type="video/mp4"
-          />
-        </video>
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="bl-hero-overlay" aria-hidden="true" />
         <div className="bl-hero-inner">
-          <span className="bl-eyebrow bl-eyebrow-light">Insights &amp; Journal</span>
-          <h1>
-            Practical ideas for <em>building</em> better systems.
-          </h1>
-          <p className="bl-lede">
-            Perspectives from Sernite engineers, designers, and product leads on modern web architecture, AI readiness, cloud reliability, and thoughtful UX.
-          </p>
+          <div>
+            <span className="bl-eyebrow bl-eyebrow-light">Insights &amp; Journal</span>
+            <h1>
+              Practical ideas for <em>building</em> better systems.
+            </h1>
+            <p className="bl-lede">
+              Perspectives from Sernite engineers, designers, and product leads on modern web architecture, AI readiness, cloud reliability, and thoughtful UX.
+            </p>
+          </div>
+          <AnimatedPageVisual
+            src="/media/pages/blog-hero.jpg"
+            alt="Minimalist editorial desk with laptop showing structured engineering articles and grid notebook"
+            variant="dark"
+            topCard={{ icon: '✓', title: `${posts.length} Field Guides`, subtitle: 'Written by builders', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'Architecture & UX', subtitle: 'Zero fluff insights' }}
+          />
         </div>
       </section>
 

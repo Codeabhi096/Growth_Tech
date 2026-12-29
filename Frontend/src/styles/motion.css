@@ -1,0 +1,266 @@
+/* Purpose: Shared GPU-accelerated dynamic movement & hover-lift animation utilities
+   applied across Sernite's Home page and all public subpages (Obsidian Teal aesthetic).
+   Performance: Strictly transform & opacity animations; respects prefers-reduced-motion. */
+
+@keyframes snStudioFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes snStudioFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes snStudioKenBurns {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-1.4%, -1%, 0);
+  }
+}
+
+@keyframes snOrbitDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0);
+  }
+}
+
+@keyframes snOrbitDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@keyframes snGlowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 18px, 0) scale(1.08);
+  }
+}
+
+@keyframes snMaskRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 106%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes snCardRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes snPulseLive {
+  0% {
+    box-shadow: 0 0 0 0 rgba(90, 210, 203, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(90, 210, 203, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(90, 210, 203, 0);
+  }
+}
+
+/* Reusable Dynamic Kinetic Lift for Headings, Text Blocks & Interactive Cards */
+.sn-hover-lift {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    color 0.25s ease;
+  will-change: transform;
+}
+
+.sn-hover-lift:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+/* Subtle upward lift for text headings / paragraphs across pages */
+.sn-kinetic-copy {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.sn-kinetic-copy:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+/* Animated Media Frame helper for subpage cards & hero images */
+.sn-animated-img {
+  animation: snStudioKenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.sn-animated-img-alt {
+  animation: snStudioKenBurns 22s ease-in-out infinite alternate-reverse;
+  will-change: transform;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .sn-animated-img,
+  .sn-animated-img-alt {
+    animation: none !important;
+  }
+
+  .sn-hover-lift,
+  .sn-kinetic-copy {
+    transition: none !important;
+  }
+
+  .sn-hover-lift:hover,
+  .sn-kinetic-copy:hover {
+    transform: none !important;
+  }
+}
+
+/* Global Dynamic Movement Across All Public Subpages */
+.services-page h1,
+.services-page h2,
+.sd-page h1,
+.sd-page h2,
+.industries-page h1,
+.industries-page h2,
+.portfolio-page h1,
+.portfolio-page h2,
+.projects-page h1,
+.projects-page h2,
+.case-studies-page h1,
+.case-studies-page h2,
+.team-page h1,
+.team-page h2,
+.careers-page h1,
+.careers-page h2,
+.blog-page h1,
+.blog-page h2,
+.testimonials-page h1,
+.testimonials-page h2,
+.faq-page h1,
+.faq-page h2,
+.contact-page h1,
+.quote-page h1 {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease;
+}
+
+.services-page h1:hover,
+.services-page h2:hover,
+.sd-page h1:hover,
+.sd-page h2:hover,
+.industries-page h1:hover,
+.industries-page h2:hover,
+.portfolio-page h1:hover,
+.portfolio-page h2:hover,
+.projects-page h1:hover,
+.projects-page h2:hover,
+.case-studies-page h1:hover,
+.case-studies-page h2:hover,
+.team-page h1:hover,
+.team-page h2:hover,
+.careers-page h1:hover,
+.careers-page h2:hover,
+.blog-page h1:hover,
+.blog-page h2:hover,
+.testimonials-page h1:hover,
+.testimonials-page h2:hover,
+.faq-page h1:hover,
+.faq-page h2:hover,
+.contact-page h1:hover,
+.quote-page h1:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+.sd-offering-card,
+.sv-card,
+.prj-card,
+.pf-card,
+.cs-card,
+.tm-card,
+.cr-benefit-card,
+.bl-card,
+.tst-card,
+.faq-item {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.sd-offering-card:hover,
+.sv-card:hover,
+.prj-card:hover,
+.pf-card:hover,
+.cs-card:hover,
+.tm-card:hover,
+.cr-benefit-card:hover,
+.bl-card:hover,
+.tst-card:hover,
+.faq-item:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-page h1:hover,
+  .services-page h2:hover,
+  .sd-page h1:hover,
+  .sd-page h2:hover,
+  .industries-page h1:hover,
+  .industries-page h2:hover,
+  .portfolio-page h1:hover,
+  .portfolio-page h2:hover,
+  .projects-page h1:hover,
+  .projects-page h2:hover,
+  .case-studies-page h1:hover,
+  .case-studies-page h2:hover,
+  .team-page h1:hover,
+  .team-page h2:hover,
+  .careers-page h1:hover,
+  .careers-page h2:hover,
+  .blog-page h1:hover,
+  .blog-page h2:hover,
+  .testimonials-page h1:hover,
+  .testimonials-page h2:hover,
+  .faq-page h1:hover,
+  .faq-page h2:hover,
+  .contact-page h1:hover,
+  .quote-page h1:hover,
+  .sd-offering-card:hover,
+  .sv-card:hover,
+  .prj-card:hover,
+  .pf-card:hover,
+  .cs-card:hover,
+  .tm-card:hover,
+  .cr-benefit-card:hover,
+  .bl-card:hover,
+  .tst-card:hover,
+  .faq-item:hover {
+    transform: none !important;
+  }
+}

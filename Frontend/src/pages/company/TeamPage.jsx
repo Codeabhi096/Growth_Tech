@@ -5,6 +5,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './TeamPage.css';
 
 const TEAM_DEPARTMENTS = ['All', 'Leadership', 'Engineering', 'Design', 'Cloud & Delivery'];
@@ -114,12 +115,13 @@ export default function TeamPage() {
             </div>
           </div>
 
-          <figure className="tm-hero-photo">
-            <img
-              src="/media/home/home-office-team.jpg"
-              alt="Sernite specialists collaborating around a laptop."
-            />
-          </figure>
+          <AnimatedPageVisual
+            src="/media/pages/team-hero.jpg"
+            alt="Sernite senior engineers and designers collaborating over laptops and UI wireframes"
+            variant="dark"
+            topCard={{ icon: '✓', title: 'Senior Builders', subtitle: 'Zero junior handoffs', pulse: true }}
+            bottomCard={{ icon: 'bars', title: '1 Accountable Team', subtitle: 'Remote-first · Global' }}
+          />
         </div>
       </section>
 

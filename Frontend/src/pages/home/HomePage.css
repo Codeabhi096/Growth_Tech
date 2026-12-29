@@ -2009,3 +2009,173 @@
     transform: none !important;
   }
 }
+
+/* =========================================================
+   WHOLE-PAGE DYNAMIC MOVEMENT & KINETIC HOVER LAYER
+   Applies smooth GPU-only upward lift, gentle continuous
+   breathing/float, and Ken Burns image motion across the
+   entire Home page.
+   ========================================================= */
+.home-hero-badge,
+.home-hero-trust li,
+.home-cta-microcopy,
+.home-eyebrow,
+.home-section-head > p,
+.home-intro-copy > p,
+.home-intro-points > div,
+.home-stat-cell,
+.home-model-card,
+.home-stack-tile,
+.home-process-step,
+.home-industry-card,
+.home-case-card,
+.home-testimonial-card,
+.home-insight-card,
+.home-faq-item,
+.home-faq-side p,
+.home-cta p,
+.home-section-foot > span {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Textual upward lift on hover across all Home sections */
+.home-section-head h2,
+.home-intro-copy h2,
+.home-cta h2,
+.home-faq-side h2 {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.home-section-head h2:hover,
+.home-intro-copy h2:hover,
+.home-cta h2:hover,
+.home-faq-side h2:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+.home-eyebrow:hover,
+.home-hero-badge:hover,
+.home-hero-trust li:hover,
+.home-section-head > p:hover,
+.home-intro-copy > p:hover,
+.home-faq-side p:hover,
+.home-cta p:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+.home-stat-cell:hover,
+.home-intro-points > div:hover,
+.home-model-card:hover,
+.home-stack-tile:hover,
+.home-process-step:hover,
+.home-industry-card:hover,
+.home-case-card:hover,
+.home-testimonial-card:hover,
+.home-insight-card:hover,
+.home-faq-item:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+.home-stat-cell:hover .home-stat-value {
+  transform: translate3d(0, -2px, 0) scale(1.03);
+}
+
+.home-stat-value {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle continuous floating & Ken Burns movement on Home photos */
+.home-visual-frame {
+  animation: snStudioFloat 7.2s ease-in-out infinite;
+}
+
+.home-visual-frame img,
+.home-intro-photo img,
+.home-case-media img,
+.home-insight-media img {
+  animation: snStudioKenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.home-intro-photo img {
+  animation-direction: alternate-reverse;
+}
+
+.home-float-pill-top {
+  animation: snOrbitDriftA 5.6s ease-in-out infinite;
+}
+
+.home-float-pill-bottom {
+  animation: snOrbitDriftB 6.4s ease-in-out infinite;
+}
+
+.home-marquee:hover .home-marquee-track,
+.home-kinetic-band:hover .home-kinetic-track {
+  animation-play-state: paused;
+}
+
+/* Smooth lift on Problem & Service cards text inside hover */
+.home-problem-card h3,
+.home-service-card h3,
+.home-model-card h3,
+.home-case-card h3,
+.home-insight-card h3,
+.home-industry-card h3 {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+}
+
+.home-problem-card:hover h3,
+.home-service-card:hover h3,
+.home-model-card:hover h3,
+.home-case-card:hover h3,
+.home-insight-card:hover h3,
+.home-industry-card:hover h3 {
+  transform: translate3d(0, -3px, 0);
+}
+
+/* Dynamic lift for tech chips & pills */
+.home-cat-pill,
+.home-tech-chip,
+.home-stack-tab {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.home-service-card:hover .home-tech-chip,
+.home-stack-tab:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+/* Pause / disable animations for reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .home-visual-frame,
+  .home-visual-frame img,
+  .home-intro-photo img,
+  .home-case-media img,
+  .home-insight-media img,
+  .home-float-pill-top,
+  .home-float-pill-bottom {
+    animation: none !important;
+  }
+
+  .home-stat-cell:hover,
+  .home-intro-points > div:hover,
+  .home-model-card:hover,
+  .home-stack-tile:hover,
+  .home-process-step:hover,
+  .home-industry-card:hover,
+  .home-case-card:hover,
+  .home-testimonial-card:hover,
+  .home-insight-card:hover,
+  .home-faq-item:hover,
+  .home-section-head h2:hover,
+  .home-intro-copy h2:hover,
+  .home-cta h2:hover,
+  .home-faq-side h2:hover {
+    transform: none !important;
+  }
+}

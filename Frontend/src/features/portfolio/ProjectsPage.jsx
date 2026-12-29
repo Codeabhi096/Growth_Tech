@@ -6,6 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioProjects } from '../../data/portfolioData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './ProjectsPage.css';
 
 import { API_URL } from '../../config/api';
@@ -100,16 +101,13 @@ export default function ProjectsPage() {
             </div>
           </div>
 
-          <div className="prj-hero-stats">
-            <div className="prj-stat-box">
-              <strong>{String(projects.length).padStart(2, '0')}</strong>
-              <span>Active &amp; archived delivery showcases</span>
-            </div>
-            <div className="prj-stat-box">
-              <strong>MERN + Cloud</strong>
-              <span>Production-tested technology stacks</span>
-            </div>
-          </div>
+          <AnimatedPageVisual
+            src="/media/pages/projects-hero.jpg"
+            alt="Engineering workstation showing modular architecture graphs and clean UI dashboards"
+            variant="dark"
+            topCard={{ icon: '✓', title: `${String(projects.length).padStart(2, '0')} Showcased Builds`, subtitle: 'Live & archived systems', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'MERN + Cloud', subtitle: 'Zero vendor lock-in' }}
+          />
         </div>
       </section>
 

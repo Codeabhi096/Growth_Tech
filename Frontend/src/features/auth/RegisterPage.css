@@ -148,7 +148,6 @@
   place-items: center;
   border: 1px solid rgba(201, 222, 212, 0.45);
   background: rgba(27, 83, 88, 0.42);
-  backdrop-filter: blur(4px);
   color: #dfeae4;
   font: 700 12px ui-monospace, Consolas, monospace;
   letter-spacing: 0.1em;

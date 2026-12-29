@@ -7,6 +7,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
 import { servicePagesData } from '../../data/servicePagesData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './ServicesPage.css';
 
 const serviceCategories = ['All', 'Web & Software', 'Mobile', 'Cloud & AI', 'Design & Commerce'];
@@ -83,24 +84,13 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="sv-summary-card" aria-label="Service overview highlights">
-            <div className="sv-summary-item">
-              <strong>10</strong>
-              <span>Specialized services</span>
-            </div>
-            <div className="sv-summary-item">
-              <strong>End-to-End</strong>
-              <span>Strategy to support</span>
-            </div>
-            <div className="sv-summary-item">
-              <strong>MERN + Cloud</strong>
-              <span>Production architecture</span>
-            </div>
-            <div className="sv-summary-item">
-              <strong>100%</strong>
-              <span>Tailored to scope</span>
-            </div>
-          </div>
+          <AnimatedPageVisual
+            src="/media/pages/services-hero.jpg"
+            alt="Sernite architects and designers collaborating across web, mobile, cloud, and AI screens"
+            variant="dark"
+            topCard={{ icon: '✓', title: '10 Practices Unified', subtitle: 'Strategy to production', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'MERN · Cloud · AI', subtitle: 'Weekly live demos' }}
+          />
         </div>
       </section>
 

@@ -6,6 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import OtpVerifyRow from '../../components/ui/OtpVerifyRow';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import {
   careerBenefits,
   careerDepartments,
@@ -190,11 +191,13 @@ export default function CareersPage() {
               </Link>
             </div>
           </div>
-          <div className="cr-hero-card">
-            <span className="cr-hero-badge">Remote-first · Global Team</span>
-            <h2>Build systems that matter.</h2>
-            <p>Clear ownership, calm sprint cycles, and direct collaboration across engineering, design, and product.</p>
-          </div>
+          <AnimatedPageVisual
+            src="/media/pages/careers-hero.jpg"
+            alt="Two smiling engineers collaborating at a sunlit ergonomic studio desk"
+            variant="dark"
+            topCard={{ icon: '✓', title: 'Remote-First Team', subtitle: 'Calm sprint cycles', pulse: true }}
+            bottomCard={{ icon: 'bars', title: `${roles.length} Open Roles`, subtitle: 'Direct ownership' }}
+          />
         </div>
       </section>
 

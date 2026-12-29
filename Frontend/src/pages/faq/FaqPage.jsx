@@ -5,6 +5,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './FaqPage.css';
 
 const FAQ_CATEGORIES = ['All', 'Services', 'Process & Timelines', 'Communication & Support', 'Security & Ownership'];
@@ -107,11 +108,6 @@ export default function FaqPage() {
             <p className="faq-lede">
               Everything you need to know about our services, discovery process, timelines, communication, and post-launch support.
             </p>
-          </div>
-          <div className="faq-hero-card">
-            <span>Have a specific question?</span>
-            <h2>Talk directly with our team.</h2>
-            <p>No automated scripts—just practical guidance tailored to your project.</p>
             <div className="faq-hero-actions">
               <Link className="faq-btn-light" to="/contact">
                 Contact us ↗
@@ -121,6 +117,14 @@ export default function FaqPage() {
               </Link>
             </div>
           </div>
+
+          <AnimatedPageVisual
+            src="/media/home/home-planning.jpg"
+            alt="Technical lead walking through project roadmap and answers on a tablet"
+            variant="dark"
+            topCard={{ icon: '✓', title: 'Plain-English Answers', subtitle: 'No sales scripts', pulse: true }}
+            bottomCard={{ icon: 'bars', title: '24h Architect Reply', subtitle: 'Clear scope & IP notes' }}
+          />
         </div>
       </section>
 

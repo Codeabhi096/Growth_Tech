@@ -141,7 +141,6 @@
   padding: clamp(24px, 3vw, 34px);
   background: rgba(14, 30, 35, 0.72);
   border: 1px solid rgba(201, 222, 212, 0.3);
-  backdrop-filter: blur(8px);
 }
 
 .cr-hero-badge {

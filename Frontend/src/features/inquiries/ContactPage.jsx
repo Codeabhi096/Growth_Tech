@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { homePageData } from '../../data/homePageData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './ContactPage.css';
 
 import { API_URL } from '../../config/api';
@@ -135,19 +136,13 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* Live 3D Communication Hub Visual */}
-          <div className="hub3d-stage" aria-hidden="true">
-            <div className="hub3d-ring hub3d-ring-1" />
-            <div className="hub3d-ring hub3d-ring-2" />
-            <div className="hub3d-card">
-              <div className="hub3d-status">
-                <span className="hub3d-dot" />
-                <span>Direct Specialist Routing</span>
-              </div>
-              <strong>1 Business Day SLA</strong>
-              <p>Every inquiry is reviewed by a dedicated solutions lead in your sector.</p>
-            </div>
-          </div>
+          <AnimatedPageVisual
+            src="/media/home/home-collaboration.jpg"
+            alt="Sernite solutions leads collaborating on a client inquiry"
+            variant="dark"
+            topCard={{ icon: '✓', title: '1 Business Day SLA', subtitle: 'Direct specialist reply', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'Mutual NDA Ready', subtitle: 'No sales queues' }}
+          />
 
           {/* Direct Communication Channels */}
           <div className="contact-channels">

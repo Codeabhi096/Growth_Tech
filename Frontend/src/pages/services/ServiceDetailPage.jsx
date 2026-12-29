@@ -5,6 +5,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { servicePagesData } from '../../data/servicePagesData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './ServiceDetailPage.css';
 
 export default function ServiceDetailPage() {
@@ -55,9 +56,13 @@ export default function ServiceDetailPage() {
             </div>
           </div>
 
-          <figure className="sd-hero-media">
-            <img src={service.image} alt={service.imageAlt} loading="eager" decoding="async" />
-          </figure>
+          <AnimatedPageVisual
+            src={service.image}
+            alt={service.imageAlt}
+            variant="dark"
+            topCard={{ icon: '✓', title: service.title, subtitle: `${service.code} Practice`, pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'Senior Engineering', subtitle: '100% IP ownership' }}
+          />
         </div>
       </section>
 

@@ -6,6 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioCategories, portfolioProjects } from '../../data/portfolioData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './PortfolioPage.css';
 
 import { API_URL } from '../../config/api';
@@ -92,20 +93,14 @@ export default function PortfolioPage() {
     <main className="portfolio-page">
       {/* Hero */}
       <section className="pf-hero pf-hero-video-wrap">
-        <video
+        <img
           className="pf-hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+          src="/media/home/hero-showcase.jpg"
+          alt=""
           aria-hidden="true"
-        >
-          <source
-            src="https://videos.pexels.com/video-files/5496001/5496001-sd_640_360_24fps.mp4"
-            type="video/mp4"
-          />
-        </video>
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="pf-hero-overlay" aria-hidden="true" />
         <div className="pf-hero-inner">
           <div>
@@ -126,15 +121,13 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <blockquote className="pf-hero-quote" aria-label="Our engineering philosophy">
-            <p>
-              “Great software doesn’t start with a framework — it starts by removing the friction your team and customers feel every day.”
-            </p>
-            <footer>
-              <strong>Built for longevity</strong>
-              <span>Clear architecture · Measurable outcomes</span>
-            </footer>
-          </blockquote>
+          <AnimatedPageVisual
+            src="/media/portfolio/harbor-portal.jpg"
+            alt="Curated Sernite web portal and platform showcase"
+            variant="dark"
+            topCard={{ icon: '✓', title: 'Production Releases', subtitle: 'Web · Mobile · Cloud', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'Measurable Impact', subtitle: 'Clean architecture' }}
+          />
         </div>
       </section>
 

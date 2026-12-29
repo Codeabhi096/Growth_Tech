@@ -6,6 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { industriesData } from '../../data/industriesData';
+import AnimatedPageVisual from '../../components/ui/AnimatedPageVisual';
 import './IndustriesPage.css';
 
 const HERO_SLIDES = industriesData.slice(0, 4);
@@ -68,6 +69,14 @@ export default function IndustriesPage() {
               </a>
             </div>
           </div>
+
+          <AnimatedPageVisual
+            src="/media/pages/industries-hero.jpg"
+            alt="Multi-sector enterprise analytics hub showing connected finance, healthcare, logistics, and retail dashboards"
+            variant="dark"
+            topCard={{ icon: '✓', title: '6 Core Sectors', subtitle: 'Regulated & high-scale', pulse: true }}
+            bottomCard={{ icon: 'bars', title: 'Domain Ready', subtitle: 'Audit-safe workflows' }}
+          />
         </div>
       </section>
 

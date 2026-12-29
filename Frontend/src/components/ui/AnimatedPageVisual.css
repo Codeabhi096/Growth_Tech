@@ -1,0 +1,239 @@
+/* Purpose: Styles for the shared About-page-inspired animated hero image stage.
+   Features continuous GPU frame float, Ken Burns image motion, subtle light sheen,
+   and orbiting white/obsidian micro-cards with dynamic hover lift. */
+
+.apv-stage {
+  position: relative;
+  padding: 14px 12px;
+  min-width: 0;
+  width: 100%;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apv-stage:hover {
+  transform: translate3d(0, -5px, 0);
+}
+
+.apv-glow {
+  position: absolute;
+  inset: -16px -10px;
+  border-radius: 36px;
+  background: radial-gradient(circle at 70% 25%, rgba(90, 210, 203, 0.22) 0%, transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+  animation: snGlowDrift 14s ease-in-out infinite;
+}
+
+.apv-dark .apv-glow {
+  background: radial-gradient(circle at 65% 30%, rgba(90, 210, 203, 0.26) 0%, transparent 65%);
+}
+
+.apv-frame {
+  position: relative;
+  z-index: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 99, 106, 0.18);
+  background: #edf4f3;
+  box-shadow: 0 26px 60px rgba(7, 18, 22, 0.13);
+  animation: snStudioFloat 7s ease-in-out infinite;
+  transition: box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.apv-dark .apv-frame {
+  border-color: rgba(90, 210, 203, 0.28);
+  background: var(--bg-midnight);
+  box-shadow: 0 30px 72px rgba(0, 0, 0, 0.45);
+}
+
+.apv-stage:hover .apv-frame {
+  border-color: rgba(90, 210, 203, 0.55);
+  box-shadow: 0 32px 72px rgba(7, 18, 22, 0.22);
+}
+
+.apv-frame img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+  animation: snStudioKenBurns 19s ease-in-out infinite alternate;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apv-frame-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  transform: translate3d(-120%, 0, 0);
+  pointer-events: none;
+  animation: apvSheen 8s ease-in-out infinite;
+}
+
+@keyframes apvSheen {
+  0%, 62% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+/* Orbiting Live UI Micro-Cards */
+.apv-orbit {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(20, 99, 106, 0.15);
+  box-shadow: 0 14px 36px rgba(7, 18, 22, 0.12);
+  color: var(--ink-primary);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.apv-dark .apv-orbit {
+  background: rgba(11, 27, 32, 0.96);
+  border-color: rgba(90, 210, 203, 0.28);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+.apv-orbit strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.apv-orbit small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.apv-dark .apv-orbit small {
+  color: var(--ink-on-dark-muted);
+}
+
+.apv-orbit-top {
+  top: -12px;
+  right: 8px;
+  animation: snOrbitDriftA 5.8s ease-in-out infinite;
+}
+
+.apv-orbit-bottom {
+  bottom: -12px;
+  left: 8px;
+  animation: snOrbitDriftB 6.6s ease-in-out infinite;
+}
+
+.apv-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  background: var(--accent-trust-bg);
+  color: var(--accent-trust);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.apv-dark .apv-badge-icon {
+  background: rgba(90, 210, 203, 0.16);
+  color: var(--accent-bright);
+}
+
+.apv-badge-icon.is-pulse {
+  animation: snPulseLive 2.4s ease-out infinite;
+}
+
+.apv-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.apv-bars i {
+  display: block;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+  animation: apvBarPulse 2.2s ease-in-out infinite;
+}
+
+.apv-dark .apv-bars i {
+  background: var(--accent-bright);
+}
+
+.apv-bars i:nth-child(1) { height: 10px; opacity: 0.45; animation-delay: 0s; }
+.apv-bars i:nth-child(2) { height: 16px; opacity: 0.65; animation-delay: 0.15s; }
+.apv-bars i:nth-child(3) { height: 20px; opacity: 0.85; animation-delay: 0.3s; }
+.apv-bars i:nth-child(4) { height: 24px; animation-delay: 0.45s; }
+
+@keyframes apvBarPulse {
+  0%, 100% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  50% {
+    transform: scaleY(0.68);
+    transform-origin: bottom;
+  }
+}
+
+@media (max-width: 720px) {
+  .apv-stage {
+    padding: 8px 0 20px;
+  }
+
+  .apv-orbit {
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .apv-orbit-top {
+    top: -8px;
+    right: 6px;
+  }
+
+  .apv-orbit-bottom {
+    bottom: 4px;
+    left: 6px;
+  }
+
+  .apv-orbit strong {
+    font-size: 11.5px;
+  }
+
+  .apv-orbit small {
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apv-glow,
+  .apv-frame,
+  .apv-frame img,
+  .apv-frame-sheen,
+  .apv-orbit-top,
+  .apv-orbit-bottom,
+  .apv-bars i,
+  .apv-badge-icon.is-pulse {
+    animation: none !important;
+  }
+}

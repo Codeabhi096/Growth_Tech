@@ -69,7 +69,16 @@
 .bl-hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 780px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .bl-hero-inner {
+    grid-template-columns: 1fr;
+  }
 }
 
 .bl-hero h1,
