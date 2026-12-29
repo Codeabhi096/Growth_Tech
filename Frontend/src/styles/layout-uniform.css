@@ -91,9 +91,11 @@
   gap: clamp(32px, 4.5vw, 64px);
 }
 
-.bl-detail-hero > *:first-child {
-  width: min(var(--sn-container), calc(100% - var(--sn-gutter) * 2));
-  margin-inline: auto;
+.bl-detail-hero > .bl-hero-inner {
+  width: min(var(--sn-container), calc(100% - var(--sn-gutter) * 2)) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
 }
 
 /* Mobile & Tablet stack cleanly with identical spacing */

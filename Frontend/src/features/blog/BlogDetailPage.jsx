@@ -164,8 +164,11 @@ export default function BlogDetailPage() {
       </section>
 
       <article className="bl-article">
-        {post.sections.map((section) => (
-          <section className="bl-article-section" key={section.heading}>
+        {(Array.isArray(post.sections) && post.sections.length > 0
+          ? post.sections
+          : [{ heading: 'Overview', body: post.content || post.summary || 'Article content is being updated.' }]
+        ).map((section, idx) => (
+          <section className="bl-article-section" key={`${section.heading}-${idx}`}>
             <h2>{section.heading}</h2>
             <p>{section.body}</p>
           </section>

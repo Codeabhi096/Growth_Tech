@@ -12,8 +12,6 @@ import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const REVEAL_SELECTOR = [
-  'main section:not(:first-of-type)',
-  'main article',
   '.home-section-head',
   '.home-problem-card',
   '.home-service-card',
@@ -26,7 +24,6 @@ const REVEAL_SELECTOR = [
   '.home-insight-card',
   '.home-faq details',
   '.home-cta',
-  '.rz-section h2',
   '.rz-proof-grid > div',
   '.rz-value-card',
   '.rz-step',
@@ -39,7 +36,9 @@ const REVEAL_SELECTOR = [
   '.tm-card',
   '.cr-benefit-card',
   '.cr-role-card',
+  '.bl-featured',
   '.bl-card',
+  '.bl-article-section',
   '.tst-card',
   '.faq-item',
   '.ud-stat-card',
@@ -48,12 +47,6 @@ const REVEAL_SELECTOR = [
   '.ud-step-card',
   '.adm-kpi-card',
   '.adm-stat-card',
-  '.home-actions .home-btn',
-  '.sv-hero-actions a',
-  '.ind-hero-actions a',
-  '.pf-hero-actions a',
-  '.bl-hero-actions a',
-  '.rz-hero-actions a',
 ].join(', ');
 
 const SPOTLIGHT_SELECTOR = [
@@ -254,7 +247,7 @@ export default function GlobalScrollMotion() {
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -48px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -16px 0px' }
     );
 
     const registerNodes = () => {
@@ -289,7 +282,13 @@ export default function GlobalScrollMotion() {
       if (mutRaf !== null) return;
       mutRaf = requestAnimationFrame(() => {
         mutRaf = null;
-        registerNodes();
+        // Dynamically re-inserted items (e.g. search/category filters) should appear immediately
+        document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
+          if (!observed.has(el)) {
+            observed.add(el);
+            el.classList.add('sn-scroll-in');
+          }
+        });
       });
     });
 
