@@ -14,7 +14,7 @@ Production-style **30-page full-stack MERN technology services website** built f
 | **API Health Check** | [https://sernite-backend.onrender.com/api/health](https://sernite-backend.onrender.com/api/health) |
 | **GitHub Repository** | [https://github.com/teamsernite-create/Sernite](https://github.com/teamsernite-create/Sernite) |
 | **All 30 Page Screenshots (Google Drive)** | [View Screenshots Folder](https://drive.google.com/drive/folders/12smMoqdgN2fX2UdezzEhbba9t03_a7io?usp=sharing) |
-| **Project Demo Video (2–4 Min, Google Drive)** | [Watch Demo Video](https://drive.google.com/file/d/1vfxSzVDbNTNeaXF04gTIhuzYn93ZowRg/view?usp=sharing) |
+| **Project Demo Video (2–4 Min, Google Drive)** | [Watch Demo Video](https://drive.google.com/file/d/18Bn5U_iyCjdxJlH9a_Qq8QlzMtOJYveD/view?usp=sharing) |
 
 > **Demo Video Walkthrough:** Home & scroll animations → Services / Portfolio / Blog → Contact & Quote form DB save → Register / Login & User Dashboard → Admin Console CRM & CSV/Excel/PDF exports.
 
