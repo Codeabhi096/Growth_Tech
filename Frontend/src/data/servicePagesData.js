@@ -10,7 +10,7 @@ export const servicePagesData = {
     title: 'Fast, accessible websites and modern web applications.',
     summary:
       'We plan, design, and engineer responsive business websites, customer portals, and scalable web apps built for clarity, speed, and long-term maintainability.',
-    image: 'https://images.pexels.com/photos/574077/pexels-photo-574077.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/web-development.jpg',
     imageAlt: 'Developer writing modern web application code on a laptop.',
     problemTitle: 'Outdated or slow websites quietly cost you leads and trust.',
     problemText:
@@ -57,7 +57,7 @@ export const servicePagesData = {
     title: 'Purpose-built software shaped around how your teams work.',
     summary:
       'When off-the-shelf tools force awkward workarounds, we build custom business software, internal portals, and automated workflows that fit your exact operations.',
-    image: 'https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/portfolio/pulse-operations.jpg',
     imageAlt: 'Laptop displaying custom software source code on a wooden desk.',
     problemTitle: 'Spreadsheets and disconnected tools slow growing teams down.',
     problemText:
@@ -104,7 +104,7 @@ export const servicePagesData = {
     title: 'Dependable mobile apps for customers and field teams.',
     summary:
       'From early product planning to app store release, we build native and cross-platform mobile applications that feel responsive, secure, and effortless to use.',
-    image: 'https://images.pexels.com/photos/11216260/pexels-photo-11216260.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/mobile-app.jpg',
     imageAlt: 'Person holding a smartphone showing clean mobile application icons.',
     problemTitle: 'Desktop-only experiences leave mobile users frustrated.',
     problemText:
@@ -151,7 +151,7 @@ export const servicePagesData = {
     title: 'High-quality Android applications built for real-world devices.',
     summary:
       'We engineer reliable Android apps with smooth Material UI, broad device compatibility, offline resilience, and streamlined Google Play releases.',
-    image: 'https://images.pexels.com/photos/14553713/pexels-photo-14553713.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/portfolio/northstar-mobile.jpg',
     imageAlt: 'Hand holding a smartphone displaying a modern mobile app interface.',
     problemTitle: 'Fragmented Android devices expose fragile apps quickly.',
     problemText:
@@ -197,7 +197,7 @@ export const servicePagesData = {
     title: 'Refined native iOS apps with Apple-grade clarity and security.',
     summary:
       'We build fast, intuitive iPhone and iPad applications using Swift and SwiftUI — engineered for crisp interactions, accessibility, and App Store compliance.',
-    image: 'https://images.pexels.com/photos/5444435/pexels-photo-5444435.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/mobile-app.jpg',
     imageAlt: 'Person holding an iPhone ready for modern iOS app interaction.',
     problemTitle: 'iOS users notice clunky interactions and slow flows immediately.',
     problemText:
@@ -243,7 +243,7 @@ export const servicePagesData = {
     title: 'Resilient cloud infrastructure built for scale and predictability.',
     summary:
       'We help organizations migrate, modernize, and operate secure cloud environments — reducing downtime, simplifying deployments, and keeping costs under control.',
-    image: 'https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/cloud-computing.jpg',
     imageAlt: 'Modern data center corridor lined with cloud server racks.',
     problemTitle: 'Unreliable hosting and manual deploys turn every release into a risk.',
     problemText:
@@ -289,7 +289,7 @@ export const servicePagesData = {
     title: 'Practical AI and automation grounded in real business value.',
     summary:
       'Skip the hype. We identify high-impact workflows where AI assistants, document automation, and predictive models save time and improve decisions.',
-    image: 'https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/portfolio/meridian-cloud.jpg',
     imageAlt: 'Modern AI robotics and intelligent automation technology visual.',
     problemTitle: 'Teams lose hours on repetitive sorting, summarizing, and answering.',
     problemText:
@@ -336,7 +336,7 @@ export const servicePagesData = {
     title: 'Clear, accessible interfaces that make complex work feel simple.',
     summary:
       'Through research, user flows, wireframes, and scalable design systems, we craft digital products that look trustworthy and reduce friction on every screen.',
-    image: 'https://images.pexels.com/photos/256502/pexels-photo-256502.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/portfolio/harbor-portal.jpg',
     imageAlt: 'Clean visual layout and interface styling displayed on a computer monitor.',
     problemTitle: 'Confusing interfaces hurt adoption, even when the backend is strong.',
     problemText:
@@ -383,7 +383,7 @@ export const servicePagesData = {
     title: 'Connected online stores built for smooth browsing and checkout.',
     summary:
       'We build fast, dependable e-commerce storefronts with intuitive product catalogs, secure checkout flows, order tracking, and inventory synchronization.',
-    image: 'https://images.pexels.com/photos/7667442/pexels-photo-7667442.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/ecommerce.jpg',
     imageAlt: 'Laptop with shopping bags and a payment card representing online commerce.',
     problemTitle: 'Clunky checkout and out-of-sync stock cause abandoned carts.',
     problemText:
@@ -429,7 +429,7 @@ export const servicePagesData = {
     title: 'Tailored CRM and ERP systems aligned to your real operations.',
     summary:
       'Replace fragmented spreadsheets with unified customer, sales, inventory, and operations platforms built with role-based access, reporting, and clean exports.',
-    image: 'https://images.pexels.com/photos/7709146/pexels-photo-7709146.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/home/hero-showcase.jpg',
     imageAlt: 'Business analytics dashboard and reporting interface displayed on a laptop.',
     problemTitle: 'When sales, ops, and finance live in silos, visibility disappears.',
     problemText:

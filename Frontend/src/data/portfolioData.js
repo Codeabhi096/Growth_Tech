@@ -132,7 +132,7 @@ export const portfolioProjects = [
     isPaid: true,
     accessLabel: 'Paid Sample',
     price: '$79',
-    image: 'https://images.pexels.com/photos/8386437/pexels-photo-8386437.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/cloud-computing.jpg',
     summary:
       'An internal AI-assisted search and summarization portal helping consultants locate policy answers and prior project templates quickly.',
     highlights: [

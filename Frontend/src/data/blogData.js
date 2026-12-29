@@ -20,7 +20,7 @@ export const blogPosts = [
     date: '2026-11-12',
     readTime: '6 min read',
     featured: true,
-    image: 'https://images.pexels.com/photos/7567208/pexels-photo-7567208.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/cloud-computing.jpg',
     summary:
       'A focused framework for identifying high-value AI workflows, validating data readiness, and shipping measurable pilots before scaling.',
     sections: [
@@ -46,7 +46,7 @@ export const blogPosts = [
     date: '2026-10-28',
     readTime: '5 min read',
     featured: false,
-    image: 'https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/portfolio/meridian-cloud.jpg',
     summary:
       'Balance reliability, deployment speed, and operating cost without overengineering your platform before traffic demands it.',
     sections: [
@@ -72,7 +72,7 @@ export const blogPosts = [
     date: '2026-10-14',
     readTime: '5 min read',
     featured: false,
-    image: 'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/web-development.jpg',
     summary:
       'Connect UX decisions, accessible typography, and reusable React components so teams can ship consistent pages faster.',
     sections: [
@@ -98,7 +98,7 @@ export const blogPosts = [
     date: '2026-09-29',
     readTime: '7 min read',
     featured: false,
-    image: 'https://images.pexels.com/photos/41389978/pexels-photo-41389978.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/services/mobile-app.jpg',
     summary:
       'Why separating UI components from transport adapters makes frontend modernization faster and backend integration safer.',
     sections: [
@@ -124,7 +124,7 @@ export const blogPosts = [
     date: '2026-09-12',
     readTime: '6 min read',
     featured: false,
-    image: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/home/home-planning.jpg',
     summary:
       'A practical guide to prioritizing core operational workflows, planning phased releases, and winning early team adoption.',
     sections: [
@@ -150,7 +150,7 @@ export const blogPosts = [
     date: '2026-08-30',
     readTime: '4 min read',
     featured: false,
-    image: 'https://images.pexels.com/photos/9534649/pexels-photo-9534649.jpeg?auto=compress&cs=tinysrgb&w=1000',
+    image: '/media/portfolio/pulse-operations.jpg',
     summary:
       'Simple, high-impact checks covering media sizing, layout stability, bundle hygiene, and mobile responsiveness.',
     sections: [

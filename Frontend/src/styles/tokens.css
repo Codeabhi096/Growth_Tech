@@ -1,0 +1,129 @@
+/* Purpose: Global Sernite Design System tokens, typography, textures, and GPU-only motion utilities.
+   Inspired by ValueCoders, MindInventory, Bacancy Technology, and PixelCrayons.
+   Key dependencies: Loaded in Frontend/src/main.jsx before App.jsx. */
+
+:root {
+  /* Core Surfaces (Obsidian Teal Architectural Rhythm) */
+  --bg-obsidian: #071216;
+  --bg-midnight: #0c1d22;
+  --bg-elevated-dark: #12282f;
+  --bg-white: #ffffff;
+  --bg-stone: #f4f6f7;
+  --bg-tint: #ebf2f1;
+
+  /* Ink Hierarchy */
+  --ink-primary: #0f1b20;
+  --ink-secondary: #3f5057;
+  --ink-muted: #62737a;
+  --ink-on-dark: #f2f6f5;
+  --ink-on-dark-muted: #a6bbb8;
+
+  /* Brand & Trust Accents */
+  --accent-primary: #14636a;
+  --accent-hover: #0e4c52;
+  --accent-bright: #5ad2cb;
+  --accent-trust: #0d7a47;
+  --accent-trust-bg: #e7f6ee;
+
+  /* Borders & Shadows */
+  --line-light: #dbe2e0;
+  --line-strong: #c2ceca;
+  --line-dark: rgba(255, 255, 255, 0.12);
+  --shadow-card: 0 10px 30px rgba(7, 18, 22, 0.06);
+  --shadow-hover: 0 18px 44px rgba(7, 18, 22, 0.11);
+
+  /* Typography */
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Radii & Layout */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --container-max: 1320px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background: var(--bg-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clean keyboard-only focus rings (never ugly box on mouse click) */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle Architectural Grid Overlay for Dark Sections */
+.sn-grid-texture {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Lightweight GPU-Only Keyframes */
+@keyframes snMarqRun {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes snDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes snDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.05);
+  }
+}
+
+@keyframes snPulseDot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(90, 210, 203, 0.65);
+  }
+  65% {
+    box-shadow: 0 0 0 7px rgba(90, 210, 203, 0);
+  }
+}
+
+@keyframes snRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-grid-texture *,
+  [style*="animation"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

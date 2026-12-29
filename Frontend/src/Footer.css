@@ -3,9 +3,14 @@
    State/Auth notes: Public navigation only; no external profile claims. */
 
 .site-footer {
-  padding: 72px max(5vw, calc((100vw - 1440px) / 2)) 24px;
-  background: #080d0f;
-  color: #f5f6f2;
+  padding: 76px max(5vw, calc((100vw - 1440px) / 2)) 26px;
+  background-color: var(--bg-obsidian, #071216);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--ink-on-dark, #f2f6f5);
+  border-top: 1px solid var(--line-dark, rgba(255, 255, 255, 0.12));
 }
 
 .site-footer-main {
@@ -28,35 +33,37 @@
 }
 
 .site-footer-brand h2 {
-  max-width: 300px;
+  max-width: 310px;
   margin: 0;
   font-size: clamp(23px, 2.2vw, 30px);
-  font-weight: 550;
-  line-height: 1.2;
-  letter-spacing: -.035em;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  color: #fff;
 }
 
 .site-footer-brand p {
   max-width: 330px;
-  margin: 18px 0 24px;
-  color: #b7c1bd;
+  margin: 16px 0 24px;
+  color: var(--ink-on-dark-muted, #a6bbb8);
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .site-footer-cta,
 .site-footer-contact-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: #dce8e1;
-  font-size: 15px;
-  font-weight: 700;
+  gap: 10px;
+  color: var(--accent-bright, #5ad2cb);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .site-footer-cta {
-  padding-bottom: 6px;
-  border-bottom: 1px solid #80918b;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(90, 210, 203, 0.45);
 }
 
 .site-footer-group h2,
