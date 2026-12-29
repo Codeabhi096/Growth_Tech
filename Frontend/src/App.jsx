@@ -29,6 +29,7 @@ import FaqPage from './pages/faq/FaqPage';
 import UserDashboardPage from './features/dashboard/UserDashboardPage';
 import AdminDashboardPage from './features/admin/AdminDashboardPage';
 import ManageInquiriesPage from './features/admin/ManageInquiriesPage';
+import CookieConsentBanner from './components/ui/CookieConsentBanner';
 import './Footer.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -133,7 +134,7 @@ function Footer() {
     </div>
     <div className="site-footer-bottom">
       <span>© {new Date().getFullYear()} Sernite Technology Services</span>
-      <nav aria-label="Footer navigation"><Link to="/faq">FAQs</Link><Link to="/contact">Contact</Link><Link to="/login">Sign in</Link></nav>
+      <nav aria-label="Footer navigation"><Link to="/faq">FAQs</Link><Link to="/contact">Contact</Link><Link to="/login">Sign in</Link><button type="button" onClick={() => window.dispatchEvent(new Event('sernite:open-cookies'))} style={{ background: 'none', border: 0, padding: 0, color: 'inherit', font: 'inherit', cursor: 'pointer' }}>Cookies</button></nav>
     </div>
   </footer>;
 }
@@ -369,6 +370,7 @@ function App() {
       <Route path="/admin/inquiries" element={<ManageInquiriesPage/>}/>
       <Route path="*" element={<><Header/><RoutesInner/><Footer/></>}/>
     </Routes>
+    <CookieConsentBanner />
   </>;
 }
 

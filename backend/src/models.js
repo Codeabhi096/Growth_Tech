@@ -5,6 +5,11 @@
 import mongoose from 'mongoose';
 
 const timestamps = { timestamps: true };
+const softDeleteFields = {
+  isDeleted: { type: Boolean, default: false, index: true },
+  deletedAt: { type: Date, default: null },
+  deletedBy: { type: String, default: null }
+};
 
 export const User = mongoose.model('User', new mongoose.Schema({
   name: { type: String, required: true, trim: true },
@@ -45,7 +50,8 @@ export const Contact = mongoose.model('Contact', new mongoose.Schema({
   message: { type: String, required: true },
   status: { type: String, enum: ['New', 'In Progress', 'Resolved'], default: 'New' },
   source: { type: String, default: 'contact' },
-  crmNotes: String
+  crmNotes: String,
+  ...softDeleteFields
 }, timestamps));
 
 export const Inquiry = mongoose.model('Inquiry', new mongoose.Schema({
@@ -60,7 +66,8 @@ export const Inquiry = mongoose.model('Inquiry', new mongoose.Schema({
   service: String,
   budget: String,
   timeline: String,
-  crmNotes: String
+  crmNotes: String,
+  ...softDeleteFields
 }, timestamps));
 
 export const Blog = mongoose.model('Blog', new mongoose.Schema({
@@ -71,7 +78,9 @@ export const Blog = mongoose.model('Blog', new mongoose.Schema({
   category: String,
   author: String,
   thumbnail: String,
-  published: { type: Boolean, default: true }
+  readTime: String,
+  published: { type: Boolean, default: true },
+  ...softDeleteFields
 }, timestamps));
 
 export const Project = mongoose.model('Project', new mongoose.Schema({
@@ -94,7 +103,8 @@ export const Project = mongoose.model('Project', new mongoose.Schema({
   deliverables: [String],
   outcomes: [{ metric: String, label: String }],
   relatedServices: [{ label: String, path: String }],
-  featured: { type: Boolean, default: false }
+  featured: { type: Boolean, default: false },
+  ...softDeleteFields
 }, timestamps));
 
 export const Testimonial = mongoose.model('Testimonial', new mongoose.Schema({
@@ -102,7 +112,8 @@ export const Testimonial = mongoose.model('Testimonial', new mongoose.Schema({
   name: { type: String, required: true },
   role: String,
   company: String,
-  image: String
+  image: String,
+  ...softDeleteFields
 }, timestamps));
 
 export const Career = mongoose.model('Career', new mongoose.Schema({
@@ -110,9 +121,11 @@ export const Career = mongoose.model('Career', new mongoose.Schema({
   department: String,
   location: String,
   type: String,
+  experience: String,
   description: String,
   requirements: [String],
-  status: { type: String, enum: ['Open', 'Closed'], default: 'Open' }
+  status: { type: String, enum: ['Open', 'Closed'], default: 'Open' },
+  ...softDeleteFields
 }, timestamps));
 
 export const Application = mongoose.model('Application', new mongoose.Schema({
@@ -122,5 +135,6 @@ export const Application = mongoose.model('Application', new mongoose.Schema({
   career: { type: mongoose.Schema.Types.ObjectId, ref: 'Career' },
   coverLetter: String,
   resumeUrl: String,
-  status: { type: String, enum: ['New', 'Reviewed', 'Shortlisted', 'Rejected'], default: 'New' }
+  status: { type: String, enum: ['New', 'Reviewed', 'Shortlisted', 'Rejected'], default: 'New' },
+  ...softDeleteFields
 }, timestamps));

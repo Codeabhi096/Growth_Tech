@@ -1,0 +1,182 @@
+/* Purpose: Responsive styling for the Sernite Cookie Consent banner matching the deep-teal design system.
+   Key dependencies: CookieConsentBanner.jsx markup. */
+
+.ck-wrap {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ck-card {
+  width: min(980px, 100%);
+  pointer-events: auto;
+  background: #0e1e23;
+  color: #f4f7f6;
+  border: 1px solid #2b4a50;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 22px 48px rgba(7, 17, 21, 0.42);
+}
+
+.ck-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ck-eyebrow {
+  display: inline-block;
+  color: #8ce0dc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ck-copy h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.ck-copy p {
+  margin: 0;
+  max-width: 620px;
+  color: #cbd7d3;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.ck-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 196px;
+}
+
+.ck-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.ck-btn-primary {
+  border: 1px solid #28767d;
+  background: #1b5358;
+  color: #fff;
+}
+
+.ck-btn-primary:hover {
+  background: #236a70;
+}
+
+.ck-btn-outline {
+  border: 1px solid #48676d;
+  background: transparent;
+  color: #e6efec;
+}
+
+.ck-btn-outline:hover {
+  border-color: #8ce0dc;
+  color: #fff;
+}
+
+.ck-btn-link {
+  border: 0;
+  background: transparent;
+  color: #8ce0dc;
+  padding: 6px 4px;
+  text-decoration: underline;
+  font-size: 12.5px;
+}
+
+.ck-prefs {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #284146;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ck-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ck-pref-row strong {
+  display: block;
+  font-size: 13.5px;
+  color: #fff;
+}
+
+.ck-pref-row p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: #b8c7c2;
+  line-height: 1.4;
+}
+
+.ck-pref-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #28767d;
+  cursor: pointer;
+}
+
+.ck-always {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #8ce0dc;
+  border: 1px solid #356065;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.ck-prefs-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+  .ck-wrap {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .ck-card {
+    padding: 16px;
+    max-height: 82dvh;
+    overflow-y: auto;
+  }
+
+  .ck-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ck-actions {
+    min-width: 0;
+    width: 100%;
+  }
+}

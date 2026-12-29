@@ -16,6 +16,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { User, Admin, OtpVerification, Contact, Inquiry, Blog, Project, Testimonial, Career, Application } from './models.js';
 import { auth, admin } from './middleware.js';
+import { SEED_BLOGS, SEED_PROJECTS, SEED_TESTIMONIALS, SEED_CAREERS } from './seedData.js';
 
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -446,35 +447,37 @@ app.post('/api/quotes', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+const notDeleted = { isDeleted: { $ne: true } };
+
 app.get('/api/blogs', async (_req, res, next) => {
-  try { res.json(await Blog.find({ published: true }).sort({ createdAt: -1 })); }
+  try { res.json(await Blog.find({ published: true, ...notDeleted }).sort({ createdAt: -1 })); }
   catch (error) { next(error); }
 });
 app.get('/api/blogs/:slug', async (req, res, next) => {
   try {
-    const blog = await Blog.findOne({ slug: req.params.slug, published: true });
+    const blog = await Blog.findOne({ slug: req.params.slug, published: true, ...notDeleted });
     if (!blog) return res.status(404).json({ message: 'Blog post not found' });
     res.json(blog);
   } catch (error) { next(error); }
 });
 
 app.get('/api/projects', async (_req, res, next) => {
-  try { res.json(await Project.find().sort({ featured: -1, createdAt: -1 })); }
+  try { res.json(await Project.find(notDeleted).sort({ featured: -1, createdAt: -1 })); }
   catch (error) { next(error); }
 });
 app.get('/api/projects/:slug', async (req, res, next) => {
   try {
-    const project = await Project.findOne({ slug: req.params.slug });
+    const project = await Project.findOne({ slug: req.params.slug, ...notDeleted });
     if (!project) return res.status(404).json({ message: 'Project not found' });
     res.json(project);
   } catch (error) { next(error); }
 });
 
 app.get('/api/testimonials', async (_req, res, next) => {
-  try { res.json(await Testimonial.find()); } catch (error) { next(error); }
+  try { res.json(await Testimonial.find(notDeleted).sort({ createdAt: -1 })); } catch (error) { next(error); }
 });
 app.get('/api/careers', async (_req, res, next) => {
-  try { res.json(await Career.find({ status: 'Open' })); } catch (error) { next(error); }
+  try { res.json(await Career.find({ status: 'Open', ...notDeleted }).sort({ createdAt: -1 })); } catch (error) { next(error); }
 });
 
 const allowedResumeExts = new Set(['.pdf', '.doc', '.docx']);
@@ -547,9 +550,9 @@ app.post('/api/careers/:id/apply', upload.single('resume'), async (req, res, nex
 app.get('/api/dashboard/me', auth, async (req, res, next) => {
   try {
     const [contacts, quotes, applications] = await Promise.all([
-      Contact.find({ email: req.user.email }).sort({ createdAt: -1 }),
-      Inquiry.find({ email: req.user.email }).sort({ createdAt: -1 }),
-      Application.find({ email: req.user.email }).populate('career').sort({ createdAt: -1 }),
+      Contact.find({ email: req.user.email, ...notDeleted }).sort({ createdAt: -1 }),
+      Inquiry.find({ email: req.user.email, ...notDeleted }).sort({ createdAt: -1 }),
+      Application.find({ email: req.user.email, ...notDeleted }).populate('career').sort({ createdAt: -1 }),
     ]);
     const inquiries = [...contacts, ...quotes].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     res.json({ user: req.user, inquiries, applications });
@@ -565,11 +568,26 @@ app.use('/api/admin', (_req, res, next) => {
 
 app.get('/api/admin/stats', auth, admin, async (_req, res, next) => {
   try {
-    const [users, contactCount, inquiryCount, blogs, projects, testimonials, applications] = await Promise.all([
-      User.countDocuments(), Contact.countDocuments(), Inquiry.countDocuments(), Blog.countDocuments(),
-      Project.countDocuments(), Testimonial.countDocuments(), Application.countDocuments()
+    const [users, contactCount, inquiryCount, deletedContacts, deletedInquiries, blogs, projects, testimonials, applications] = await Promise.all([
+      User.countDocuments(),
+      Contact.countDocuments(notDeleted),
+      Inquiry.countDocuments(notDeleted),
+      Contact.countDocuments({ isDeleted: true }),
+      Inquiry.countDocuments({ isDeleted: true }),
+      Blog.countDocuments(notDeleted),
+      Project.countDocuments(notDeleted),
+      Testimonial.countDocuments(notDeleted),
+      Application.countDocuments(notDeleted)
     ]);
-    res.json({ users, inquiries: contactCount + inquiryCount, blogs, projects, testimonials, applications });
+    res.json({
+      users,
+      inquiries: contactCount + inquiryCount,
+      archivedInquiries: deletedContacts + deletedInquiries,
+      blogs,
+      projects,
+      testimonials,
+      applications
+    });
   } catch (error) { next(error); }
 });
 
@@ -579,9 +597,18 @@ app.get('/api/admin/users', auth, admin, async (_req, res, next) => {
   } catch (error) { next(error); }
 });
 
+function buildDeleteFilter(query) {
+  if (query.onlyDeleted === 'true') return { isDeleted: true };
+  if (query.includeDeleted === 'true') return {};
+  return { ...notDeleted };
+}
+
 app.get('/api/admin/inquiries', auth, admin, async (req, res, next) => {
   try {
-    const filter = req.query.status ? { status: req.query.status } : {};
+    const filter = {
+      ...buildDeleteFilter(req.query),
+      ...(req.query.status ? { status: req.query.status } : {}),
+    };
     const [contacts, quotes] = await Promise.all([
       Contact.find(filter).sort({ createdAt: -1 }),
       Inquiry.find(filter).sort({ createdAt: -1 }),
@@ -590,11 +617,42 @@ app.get('/api/admin/inquiries', auth, admin, async (req, res, next) => {
     res.json(combined);
   } catch (error) { next(error); }
 });
+
+app.post('/api/admin/inquiries', auth, admin, async (req, res, next) => {
+  try {
+    const { name, email, phone, company, subject, message, status, source, service, budget, timeline, crmNotes } = req.body;
+    if (!validate(name) || !validate(email) || !validate(subject) || !validate(message)) {
+      return res.status(400).json({ message: 'Name, email, subject and message are required' });
+    }
+    const isQuote = source === 'quote';
+    const Model = isQuote ? Inquiry : Contact;
+    const payload = {
+      name: name.trim(),
+      email: normalizeEmail(email),
+      phone: phone?.trim() || undefined,
+      company: company?.trim() || undefined,
+      subject: subject.trim(),
+      message: message.trim(),
+      status: ['New', 'In Progress', 'Resolved'].includes(status) ? status : 'New',
+      source: isQuote ? 'quote' : 'contact',
+      crmNotes: crmNotes || undefined,
+      ...(isQuote ? { service, budget, timeline } : {}),
+    };
+    const created = await Model.create(payload);
+    res.status(201).json(created);
+  } catch (error) { next(error); }
+});
+
 app.patch('/api/admin/inquiries/:id', auth, admin, async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid inquiry identifier' });
+    }
+    const allowedFields = ['name', 'email', 'phone', 'company', 'subject', 'message', 'status', 'service', 'budget', 'timeline', 'crmNotes'];
     const updateFields = {};
-    if (req.body.status !== undefined) updateFields.status = req.body.status;
-    if (req.body.crmNotes !== undefined) updateFields.crmNotes = req.body.crmNotes;
+    for (const key of allowedFields) {
+      if (req.body[key] !== undefined) updateFields[key] = req.body[key];
+    }
     const inquiry =
       (await Inquiry.findByIdAndUpdate(req.params.id, updateFields, { new: true, runValidators: true })) ||
       (await Contact.findByIdAndUpdate(req.params.id, updateFields, { new: true, runValidators: true }));
@@ -603,22 +661,42 @@ app.patch('/api/admin/inquiries/:id', auth, admin, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+// Soft delete: hides from CRM while keeping a permanent backup in MongoDB until deleted in DB directly.
 app.delete('/api/admin/inquiries/:id', auth, admin, async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: 'Invalid inquiry identifier' });
     }
-    const deleted =
-      (await Inquiry.findByIdAndDelete(req.params.id)) ||
-      (await Contact.findByIdAndDelete(req.params.id));
-    if (!deleted) return res.status(404).json({ message: 'Inquiry not found' });
-    res.status(204).end();
+    const archivePayload = {
+      isDeleted: true,
+      deletedAt: new Date(),
+      deletedBy: req.user?.email || 'admin',
+    };
+    const archived =
+      (await Inquiry.findByIdAndUpdate(req.params.id, archivePayload, { new: true })) ||
+      (await Contact.findByIdAndUpdate(req.params.id, archivePayload, { new: true }));
+    if (!archived) return res.status(404).json({ message: 'Inquiry not found' });
+    res.json({ message: 'Inquiry archived (backup kept in MongoDB).', data: archived });
   } catch (error) { next(error); }
 });
 
-function crudRoutes(model, pathName, lookup = 'id') {
-  app.get(`/api/admin/${pathName}`, auth, admin, async (_req, res, next) => {
-    try { res.json(await model.find().sort({ createdAt: -1 })); } catch (error) { next(error); }
+app.post('/api/admin/inquiries/:id/restore', auth, admin, async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid inquiry identifier' });
+    }
+    const restorePayload = { isDeleted: false, deletedAt: null, deletedBy: null };
+    const restored =
+      (await Inquiry.findByIdAndUpdate(req.params.id, restorePayload, { new: true })) ||
+      (await Contact.findByIdAndUpdate(req.params.id, restorePayload, { new: true }));
+    if (!restored) return res.status(404).json({ message: 'Inquiry not found' });
+    res.json({ message: 'Inquiry restored to active CRM.', data: restored });
+  } catch (error) { next(error); }
+});
+
+function crudRoutes(model, pathName) {
+  app.get(`/api/admin/${pathName}`, auth, admin, async (req, res, next) => {
+    try { res.json(await model.find(buildDeleteFilter(req.query)).sort({ createdAt: -1 })); } catch (error) { next(error); }
   });
   app.post(`/api/admin/${pathName}`, auth, admin, async (req, res, next) => {
     try { res.status(201).json(await model.create(req.body)); } catch (error) { next(error); }
@@ -630,11 +708,27 @@ function crudRoutes(model, pathName, lookup = 'id') {
       res.json(item);
     } catch (error) { next(error); }
   });
+  // Soft delete preserves backup in MongoDB Atlas until explicitly removed from database.
   app.delete(`/api/admin/${pathName}/:id`, auth, admin, async (req, res, next) => {
     try {
-      const item = await model.findByIdAndDelete(req.params.id);
+      const item = await model.findByIdAndUpdate(
+        req.params.id,
+        { isDeleted: true, deletedAt: new Date(), deletedBy: req.user?.email || 'admin' },
+        { new: true }
+      );
       if (!item) return res.status(404).json({ message: 'Record not found' });
-      res.status(204).end();
+      res.json({ message: 'Archived (backup kept in MongoDB).', data: item });
+    } catch (error) { next(error); }
+  });
+  app.post(`/api/admin/${pathName}/:id/restore`, auth, admin, async (req, res, next) => {
+    try {
+      const item = await model.findByIdAndUpdate(
+        req.params.id,
+        { isDeleted: false, deletedAt: null, deletedBy: null },
+        { new: true }
+      );
+      if (!item) return res.status(404).json({ message: 'Record not found' });
+      res.json({ message: 'Restored successfully.', data: item });
     } catch (error) { next(error); }
   });
 }
@@ -644,8 +738,8 @@ crudRoutes(Project, 'projects');
 crudRoutes(Testimonial, 'testimonials');
 crudRoutes(Career, 'careers');
 
-app.get('/api/admin/applications', auth, admin, async (_req, res, next) => {
-  try { res.json(await Application.find().populate('career').sort({ createdAt: -1 })); } catch (error) { next(error); }
+app.get('/api/admin/applications', auth, admin, async (req, res, next) => {
+  try { res.json(await Application.find(buildDeleteFilter(req.query)).populate('career').sort({ createdAt: -1 })); } catch (error) { next(error); }
 });
 app.patch('/api/admin/applications/:id', auth, admin, async (req, res, next) => {
   try {
@@ -660,9 +754,28 @@ app.delete('/api/admin/applications/:id', auth, admin, async (req, res, next) =>
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: 'Invalid application identifier' });
     }
-    const item = await Application.findByIdAndDelete(req.params.id);
+    const item = await Application.findByIdAndUpdate(
+      req.params.id,
+      { isDeleted: true, deletedAt: new Date(), deletedBy: req.user?.email || 'admin' },
+      { new: true }
+    );
     if (!item) return res.status(404).json({ message: 'Application not found' });
-    res.status(204).end();
+    res.json({ message: 'Application archived (backup kept in MongoDB).', data: item });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/admin/applications/:id/restore', auth, admin, async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid application identifier' });
+    }
+    const item = await Application.findByIdAndUpdate(
+      req.params.id,
+      { isDeleted: false, deletedAt: null, deletedBy: null },
+      { new: true }
+    ).populate('career');
+    if (!item) return res.status(404).json({ message: 'Application not found' });
+    res.json({ message: 'Application restored.', data: item });
   } catch (error) { next(error); }
 });
 
@@ -689,87 +802,47 @@ async function seed() {
       role: 'admin'
     });
   }
-  if (await Blog.countDocuments()) return;
-  await Promise.all([
-    Blog.create([
-      { title: 'Building a Practical AI Roadmap', slug: 'practical-ai-roadmap', summary: 'A focused approach to identifying high-value AI opportunities.', content: 'AI initiatives succeed when they begin with measurable business problems, reliable data and a clear adoption plan.', category: 'AI & Data', author: 'Sernite Strategy Team' },
-      { title: 'Choosing the Right Cloud Architecture', slug: 'cloud-architecture', summary: 'Scale safely without overengineering your platform.', content: 'The right architecture balances reliability, cost and team capability rather than chasing the newest technology.', category: 'Cloud', author: 'Sernite Cloud Team' },
-      { title: 'Design Systems That Accelerate Delivery', slug: 'design-systems', summary: 'Create consistent products while improving engineering velocity.', content: 'A strong design system connects user experience decisions with reusable interface components and accessible patterns.', category: 'Design', author: 'Sernite Design Team' }
-    ]),
-    Project.create([
-      {
-        title: 'Atlas Commerce Platform',
-        slug: 'atlas-commerce',
-        summary: 'A scalable multichannel retail platform.',
-        category: 'E-commerce',
-        client: 'Atlas Retail Group',
-        industry: 'Retail & Commerce',
-        year: '2026',
-        duration: '18 weeks',
-        image: '/media/portfolio/atlas-commerce.jpg',
-        technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
-        highlights: [
-          'Modular headless storefront with sub-second page transitions',
-          'Real-time inventory sync across web and warehouse',
-          'Guided checkout flow reducing cart abandonment friction'
-        ],
-        challenge: 'Disconnected legacy storefronts caused inconsistent pricing and slow mobile checkout.',
-        solution: 'Architected a centralized commerce API paired with a fast, accessible React storefront.',
-        outcome: 'Teams gained a single source of truth for orders and inventory.',
-        featured: true
-      },
-      {
-        title: 'Pulse Operations Suite',
-        slug: 'pulse-operations',
-        summary: 'Connected workflows for distributed operations.',
-        category: 'CRM / ERP',
-        client: 'Pulse Systems',
-        industry: 'Operations & Logistics',
-        year: '2026',
-        duration: '22 weeks',
-        image: '/media/portfolio/pulse-operations.jpg',
-        technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
-        highlights: [
-          'Role-based dashboards for sales, dispatch, and finance teams',
-          'Automated SLA tracking with escalations and audit trails',
-          'REST API connectors for legacy accounting tools'
-        ],
-        challenge: 'Fragmented spreadsheets and email threads slowed field service teams.',
-        solution: 'Built a unified CRM/ERP operations platform with role-based reporting and SLA alerts.',
-        outcome: 'Faster fulfillment and real-time operational visibility.',
-        featured: true
-      },
-      {
-        title: 'Northstar Mobile Experience',
-        slug: 'northstar-mobile',
-        summary: 'Customer service in a secure native app.',
-        category: 'Mobile',
-        client: 'Northstar Financial',
-        industry: 'Financial Services',
-        year: '2025',
-        duration: '16 weeks',
-        image: '/media/portfolio/northstar-mobile.jpg',
-        technologies: ['React Native', 'Node.js', 'Express', 'JWT'],
-        highlights: [
-          'Offline-ready request drafts and encrypted local caching',
-          'Biometric sign-in with structured session management',
-          'Accessible component system supporting dynamic text scaling'
-        ],
-        challenge: 'Customers relied on phone calls for routine status checks and approvals.',
-        solution: 'Delivered an intuitive mobile companion connected to a secure notification backend.',
-        outcome: 'Higher self-service adoption and reduced support call volume.',
-        featured: true
-      }
-    ]),
-    Testimonial.create([
-      { quote: 'Sernite turned a complex roadmap into a clear, dependable product. Their team worked as an extension of ours.', name: 'Maya Chen', role: 'COO', company: 'Atlas Retail' },
-      { quote: 'We improved delivery speed and operational visibility within the first quarter.', name: 'Daniel Okafor', role: 'Operations Director', company: 'Pulse Systems' }
-    ]),
-    Career.create([
-      { title: 'Full Stack Developer', department: 'Engineering', location: 'Remote', type: 'Full-time', description: 'Build responsive applications and dependable APIs.', requirements: ['React and Node.js experience', 'MongoDB fundamentals', 'Strong communication'] },
-      { title: 'UI/UX Designer', department: 'Design', location: 'Hybrid', type: 'Full-time', description: 'Create accessible, useful and consistent digital experiences.', requirements: ['Figma expertise', 'Usability research', 'Design systems'] }
-    ])
-  ]);
+
+  // Idempotent seed: inserts missing records and enriches existing seeded items without overwriting user edits or soft-deletes.
+  for (const blog of SEED_BLOGS) {
+    const existing = await Blog.findOne({ slug: blog.slug });
+    if (!existing) {
+      await Blog.create(blog);
+    } else if (!existing.thumbnail && blog.thumbnail) {
+      existing.thumbnail = blog.thumbnail;
+      if (!existing.readTime) existing.readTime = blog.readTime;
+      await existing.save();
+    }
+  }
+
+  for (const project of SEED_PROJECTS) {
+    const existing = await Project.findOne({ slug: project.slug });
+    if (!existing) {
+      await Project.create(project);
+    } else if (!existing.context || !existing.deliverables?.length || !existing.outcomes?.length) {
+      existing.context = existing.context || project.context;
+      existing.approach = existing.approach?.length ? existing.approach : project.approach;
+      existing.deliverables = existing.deliverables?.length ? existing.deliverables : project.deliverables;
+      existing.outcomes = existing.outcomes?.length ? existing.outcomes : project.outcomes;
+      existing.relatedServices = existing.relatedServices?.length ? existing.relatedServices : project.relatedServices;
+      existing.image = existing.image || project.image;
+      await existing.save();
+    }
+  }
+
+  for (const item of SEED_TESTIMONIALS) {
+    const exists = await Testimonial.findOne({ name: item.name, company: item.company });
+    if (!exists) {
+      await Testimonial.create(item);
+    }
+  }
+
+  for (const role of SEED_CAREERS) {
+    const exists = await Career.findOne({ title: role.title });
+    if (!exists) {
+      await Career.create(role);
+    }
+  }
 }
 
 async function start() {
