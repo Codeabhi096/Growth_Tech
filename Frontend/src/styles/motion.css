@@ -334,7 +334,7 @@
   .bl-detail-hero,
   .tst-hero,
   .faq-hero {
-    min-height: clamp(500px, 68svh, 640px);
+    min-height: calc(100svh - 78px);
     display: flex;
     align-items: center;
   }
@@ -369,4 +369,343 @@
 .bl-detail-hero .bl-detail-meta span,
 .bl-detail-hero .bl-detail-meta strong {
   color: #d6e6e4;
+}
+
+/* =========================================================
+   MINDINVENTORY-STYLE FLUID MOTION LAYER (ANIMATIONS ONLY)
+   Silky expo/spring easings, masked scroll reveals, subtle
+   magnetic hover lift, cursor-tracked spotlight sheen,
+   image scale zoom, animated link underlines, and route
+   entrance choreography. Zero layout/content/color changes.
+   ========================================================= */
+:root {
+  --mi-ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --mi-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --mi-ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Route entrance choreography (smooth fade + gentle rise) */
+@keyframes miRouteEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mi-route-enter {
+  animation: miRouteEnter 0.56s var(--mi-ease-out) both;
+}
+
+/* 2. Refined scroll reveal with soft vertical rise & settle */
+.sn-scroll-pending {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0) scale(0.97);
+  filter: blur(2px);
+}
+
+.sn-scroll-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  transition:
+    opacity 0.78s var(--mi-ease-out) var(--sn-reveal-delay, 0ms),
+    transform 0.84s var(--mi-ease-out) var(--sn-reveal-delay, 0ms),
+    filter 0.6s var(--mi-ease-out) var(--sn-reveal-delay, 0ms);
+}
+
+/* 3. MindInventory-style CTA shimmer sweep & spring press */
+@keyframes miSheenSweep {
+  from {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  to {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+.home-btn-primary,
+.site-header-cta,
+.site-footer-cta,
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.34s var(--mi-ease-spring),
+    box-shadow 0.34s var(--mi-ease-spring),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.home-btn-primary::after,
+.site-header-cta::after,
+.site-footer-cta::after,
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.26),
+    transparent
+  );
+  transform: translate3d(-140%, 0, 0) skewX(-18deg);
+  pointer-events: none;
+}
+
+.home-btn-primary:hover::after,
+.site-header-cta:hover::after,
+.site-footer-cta:hover::after,
+.btn:hover::after {
+  animation: miSheenSweep 0.78s var(--mi-ease-out) forwards;
+}
+
+.home-btn-primary:active,
+.site-header-cta:active,
+.site-footer-cta:active,
+.btn:active {
+  transform: scale(0.975);
+}
+
+/* 4. Magnetic pointer pull offset (updated via rAF in GlobalScrollMotion) */
+.mi-magnetic {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+}
+
+/* 5. Subtle cursor-tracked spotlight sheen across cards */
+.home-service-card,
+.home-case-card,
+.home-insight-card,
+.home-industry-card,
+.home-problem-card,
+.home-model-card,
+.sv-card,
+.sd-offering-card,
+.ind-card,
+.pf-card,
+.prj-card,
+.cs-card,
+.tm-card,
+.cr-benefit-card,
+.cr-role-card,
+.bl-card,
+.tst-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.42s var(--mi-ease-out),
+    box-shadow 0.42s var(--mi-ease-out),
+    border-color 0.28s ease;
+}
+
+.home-service-card::before,
+.home-case-card::before,
+.home-insight-card::before,
+.home-industry-card::before,
+.home-problem-card::before,
+.sv-card::before,
+.sd-offering-card::before,
+.ind-card::before,
+.pf-card::before,
+.prj-card::before,
+.cs-card::before,
+.tm-card::before,
+.cr-benefit-card::before,
+.cr-role-card::before,
+.bl-card::before,
+.tst-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(90, 210, 203, 0.14),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.36s var(--mi-ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.home-service-card:hover::before,
+.home-case-card:hover::before,
+.home-insight-card:hover::before,
+.home-industry-card:hover::before,
+.home-problem-card:hover::before,
+.sv-card:hover::before,
+.sd-offering-card:hover::before,
+.ind-card:hover::before,
+.pf-card:hover::before,
+.prj-card:hover::before,
+.cs-card:hover::before,
+.tm-card:hover::before,
+.cr-benefit-card:hover::before,
+.cr-role-card:hover::before,
+.bl-card:hover::before,
+.tst-card:hover::before {
+  opacity: 1;
+}
+
+/* Ensure inner content stays crisp above spotlight sheen */
+.home-service-card:hover,
+.home-case-card:hover,
+.home-insight-card:hover,
+.home-industry-card:hover,
+.home-problem-card:hover,
+.sv-card:hover,
+.sd-offering-card:hover,
+.ind-card:hover,
+.pf-card:hover,
+.prj-card:hover,
+.cs-card:hover,
+.tm-card:hover,
+.cr-benefit-card:hover,
+.cr-role-card:hover,
+.bl-card:hover,
+.tst-card:hover {
+  transform: translate3d(0, -7px, 0);
+}
+
+/* 6. Silky image zoom-on-hover inside interactive cards */
+.home-case-card img,
+.home-insight-card img,
+.pf-card img,
+.prj-card img,
+.cs-card img,
+.bl-card img,
+.tm-card img {
+  transition: transform 0.72s var(--mi-ease-out);
+  will-change: transform;
+}
+
+.home-case-card:hover img,
+.home-insight-card:hover img,
+.pf-card:hover img,
+.prj-card:hover img,
+.cs-card:hover img,
+.bl-card:hover img,
+.tm-card:hover img {
+  transform: scale(1.055);
+}
+
+/* 7. Smooth animated underline wipe for nav & inline links */
+.site-nav > a,
+.site-nav-link,
+.site-footer-group a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition:
+    color 0.22s ease,
+    background-size 0.36s var(--mi-ease-out),
+    transform 0.26s var(--mi-ease-spring);
+}
+
+.site-nav > a:hover,
+.site-nav-link:hover,
+.site-footer-group a:hover {
+  background-size: 100% 1.5px;
+}
+
+.site-footer-group a:hover {
+  transform: translate3d(4px, 0, 0);
+}
+
+/* 8. Smooth kinetic hover-arrow nudge */
+.home-arrow,
+.home-card-arrow,
+.site-footer-contact-link span {
+  transition: transform 0.32s var(--mi-ease-spring);
+}
+
+.site-footer-contact-link:hover span {
+  transform: translate3d(5px, 0, 0);
+}
+
+/* 9. Subtle ambient glow pulse on header brand mark & floating pills */
+@keyframes miAmbientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.apv-orbit-top {
+  animation: miAmbientFloat 6.2s ease-in-out infinite;
+}
+
+.apv-orbit-bottom {
+  animation: miAmbientFloat 7.4s ease-in-out infinite reverse;
+}
+
+/* 10. Pause marquees smoothly when user hovers to read */
+.home-marquee:hover .home-marquee-track,
+.home-kinetic-band:hover .home-kinetic-track {
+  animation-play-state: paused;
+}
+
+/* 11. Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .mi-route-enter,
+  .apv-orbit-top,
+  .apv-orbit-bottom {
+    animation: none !important;
+  }
+
+  .sn-scroll-pending,
+  .sn-scroll-in {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .home-btn-primary::after,
+  .site-header-cta::after,
+  .site-footer-cta::after,
+  .btn::after,
+  .home-service-card::before,
+  .home-case-card::before,
+  .home-insight-card::before,
+  .home-industry-card::before,
+  .home-problem-card::before,
+  .sv-card::before,
+  .sd-offering-card::before,
+  .ind-card::before,
+  .pf-card::before,
+  .prj-card::before,
+  .cs-card::before,
+  .tm-card::before,
+  .cr-benefit-card::before,
+  .cr-role-card::before,
+  .bl-card::before,
+  .tst-card::before {
+    display: none !important;
+  }
+
+  .home-case-card:hover img,
+  .home-insight-card:hover img,
+  .pf-card:hover img,
+  .prj-card:hover img,
+  .cs-card:hover img,
+  .bl-card:hover img,
+  .tm-card:hover img,
+  .site-footer-group a:hover,
+  .home-service-card:hover,
+  .home-case-card:hover,
+  .home-insight-card:hover,
+  .home-industry-card:hover,
+  .home-problem-card:hover {
+    transform: none !important;
+  }
 }

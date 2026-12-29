@@ -193,10 +193,6 @@ export default function AboutPage() {
         <div className="rz-hero-shape" aria-hidden="true" />
         <div className="rz-wrap rz-hero-grid" style={{ position: 'relative', zIndex: 2 }}>
           <div className="rz-hero-copy">
-            <span className="rz-pill">
-              <i className="rz-pill-dot" aria-hidden="true" />
-              About Sernite · Est. 2022
-            </span>
             <h1 id="rz-about-title">
               <span className="rz-mask"><span className="rz-mask-in" style={{ animationDelay: '0.04s' }}>A straightforward team</span></span>
               <span className="rz-mask"><span className="rz-mask-in" style={{ animationDelay: '0.14s' }}>building software you</span></span>
@@ -229,24 +225,6 @@ export default function AboutPage() {
                 fetchPriority="high"
                 decoding="async"
               />
-            </div>
-
-            <div className="rz-orbit-card rz-orbit-card-a" aria-hidden="true">
-              <span className="rz-orbit-check">✓</span>
-              <div>
-                <strong>Sprint #14 · Delivered</strong>
-                <small>All QA checks passed</small>
-              </div>
-            </div>
-
-            <div className="rz-orbit-card rz-orbit-card-b" aria-hidden="true">
-              <span className="rz-orbit-bars">
-                <i /><i /><i /><i />
-              </span>
-              <div>
-                <strong>98% On-Time</strong>
-                <small>Weekly staging demos</small>
-              </div>
             </div>
           </div>
         </div>

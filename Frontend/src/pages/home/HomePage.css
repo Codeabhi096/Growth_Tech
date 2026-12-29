@@ -292,15 +292,20 @@
   align-items: center;
   gap: 8px;
   padding-bottom: 4px;
-  border-bottom: 1px solid currentColor;
+  border-bottom: 1px solid rgba(20, 99, 106, 0.3);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
   font-size: 15px;
   font-weight: 600;
   color: var(--accent-primary);
-  transition: color 0.2s ease;
+  transition: color 0.24s ease, background-size 0.38s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .home-text-link:hover {
   color: var(--accent-hover);
+  background-size: 100% 1.5px;
 }
 
 /* Shared Eyebrows & Section Headings */

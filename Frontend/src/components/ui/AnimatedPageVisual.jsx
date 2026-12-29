@@ -29,42 +29,6 @@ export default function AnimatedPageVisual({
         />
         <div className="apv-frame-sheen" aria-hidden="true" />
       </div>
-
-      {topCard && (
-        <div className="apv-orbit apv-orbit-top" aria-hidden="true">
-          {topCard.icon === 'bars' ? (
-            <span className="apv-bars">
-              <i /><i /><i /><i />
-            </span>
-          ) : (
-            <span className={`apv-badge-icon ${topCard.pulse ? 'is-pulse' : ''}`}>
-              {topCard.icon || '✓'}
-            </span>
-          )}
-          <div>
-            <strong>{topCard.title}</strong>
-            {topCard.subtitle && <small>{topCard.subtitle}</small>}
-          </div>
-        </div>
-      )}
-
-      {bottomCard && (
-        <div className="apv-orbit apv-orbit-bottom" aria-hidden="true">
-          {bottomCard.icon === 'bars' ? (
-            <span className="apv-bars">
-              <i /><i /><i /><i />
-            </span>
-          ) : (
-            <span className={`apv-badge-icon ${bottomCard.pulse ? 'is-pulse' : ''}`}>
-              {bottomCard.icon || '●'}
-            </span>
-          )}
-          <div>
-            <strong>{bottomCard.title}</strong>
-            {bottomCard.subtitle && <small>{bottomCard.subtitle}</small>}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

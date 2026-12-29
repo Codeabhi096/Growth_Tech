@@ -79,7 +79,6 @@
 
 @media (min-width: 1025px) {
   .ind-hero {
-    min-height: calc(100svh - 78px);
     display: flex;
     align-items: center;
   }
@@ -89,7 +88,6 @@
   }
 
   .ind-spotlight-section {
-    min-height: calc(100svh - 78px);
     display: flex;
     flex-direction: column;
     justify-content: center;

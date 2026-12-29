@@ -56,7 +56,6 @@
 
 @media (min-width: 1025px) {
   .pf-hero {
-    min-height: calc(100svh - 78px);
     display: flex;
     align-items: center;
   }

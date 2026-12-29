@@ -1,0 +1,353 @@
+/* Purpose: Single authoritative layout, height, alignment, and vertical rhythm system
+   across Sernite's Header and all public pages so every hero, container, margin, and
+   section lines up pixel-for-pixel (industry-level design system consistency). */
+
+:root {
+  --sn-container: 1280px;
+  --sn-gutter: clamp(20px, 4vw, 48px);
+  --sn-header-height: 78px;
+  --sn-hero-height: calc(100svh - var(--sn-header-height));
+  --sn-hero-pad-y: clamp(40px, 5vw, 64px);
+  --sn-section-pad-y: clamp(64px, 7vw, 96px);
+}
+
+/* =========================================================
+   1. HEADER ALIGNMENT (matches page container edges)
+   ========================================================= */
+.site-header-inner {
+  width: min(var(--sn-container), calc(100% - var(--sn-gutter) * 2));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* =========================================================
+   2. UNIFIED HERO HEIGHT, PADDING & HORIZONTAL ALIGNMENT
+      Applies to About, Services, Service Detail, Industries,
+      Portfolio, Projects, Case Studies, Team, Careers,
+      Blog Listing, Blog Detail, Testimonials, and FAQ.
+   ========================================================= */
+.rz-hero,
+.sv-hero,
+.sd-hero,
+.ind-hero,
+.pf-hero,
+.prj-hero,
+.cs-hero,
+.tm-hero,
+.cr-hero,
+.bl-hero,
+.bl-detail-hero,
+.tst-hero,
+.faq-hero {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--sn-hero-pad-y) 0 !important;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+@media (min-width: 1025px) {
+  .rz-hero,
+  .sv-hero,
+  .sd-hero,
+  .ind-hero,
+  .pf-hero,
+  .prj-hero,
+  .cs-hero,
+  .tm-hero,
+  .cr-hero,
+  .bl-hero,
+  .bl-detail-hero,
+  .tst-hero,
+  .faq-hero {
+    min-height: calc(100svh - var(--sn-header-height)) !important;
+    height: auto !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Inner grid: identical left/right margins, identical column split & gap */
+.rz-hero > .rz-wrap,
+.sv-hero > .sv-hero-inner,
+.sd-hero > .sd-hero-inner,
+.ind-hero > .ind-hero-inner,
+.pf-hero > .pf-hero-inner,
+.prj-hero > .prj-hero-inner,
+.cs-hero > .cs-hero-inner,
+.tm-hero > .tm-hero-inner,
+.cr-hero > .cr-hero-inner,
+.bl-hero > .bl-hero-inner,
+.tst-hero > .tst-hero-inner,
+.faq-hero > .faq-hero-inner {
+  width: min(var(--sn-container), calc(100% - var(--sn-gutter) * 2)) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 64px);
+}
+
+.bl-detail-hero > *:first-child {
+  width: min(var(--sn-container), calc(100% - var(--sn-gutter) * 2));
+  margin-inline: auto;
+}
+
+/* Mobile & Tablet stack cleanly with identical spacing */
+@media (max-width: 1024px) {
+  .rz-hero > .rz-wrap,
+  .sv-hero > .sv-hero-inner,
+  .sd-hero > .sd-hero-inner,
+  .ind-hero > .ind-hero-inner,
+  .pf-hero > .pf-hero-inner,
+  .prj-hero > .prj-hero-inner,
+  .cs-hero > .cs-hero-inner,
+  .tm-hero > .tm-hero-inner,
+  .cr-hero > .cr-hero-inner,
+  .bl-hero > .bl-hero-inner,
+  .tst-hero > .tst-hero-inner,
+  .faq-hero > .faq-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* =========================================================
+   3. UNIFIED HERO TYPOGRAPHY & VERTICAL RHYTHM
+   ========================================================= */
+.rz-hero h1,
+.sv-hero h1,
+.sd-hero h1,
+.ind-hero h1,
+.pf-hero h1,
+.prj-hero h1,
+.cs-hero h1,
+.tm-hero h1,
+.cr-hero h1,
+.bl-hero h1,
+.bl-detail-hero h1,
+.tst-hero h1,
+.faq-hero h1 {
+  margin: 14px 0 0 !important;
+  font-size: clamp(36px, 4.1vw, 54px) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.04em !important;
+  font-weight: 700;
+  max-width: 16ch;
+}
+
+.rz-hero .rz-lede,
+.sv-hero .sv-lede,
+.sd-hero .sd-lede,
+.ind-hero .ind-lede,
+.pf-hero .pf-lede,
+.prj-hero .prj-lede,
+.cs-hero .cs-lede,
+.tm-hero .tm-lede,
+.cr-hero .cr-lede,
+.bl-hero .bl-lede,
+.tst-hero .tst-lede,
+.faq-hero .faq-lede {
+  margin: 18px 0 0 !important;
+  max-width: 52ch !important;
+  font-size: clamp(15.5px, 1.2vw, 17.5px) !important;
+  line-height: 1.62 !important;
+}
+
+.rz-hero .rz-hero-actions,
+.sv-hero .sv-hero-actions,
+.sd-hero .sd-hero-actions,
+.ind-hero .ind-hero-actions,
+.pf-hero .pf-hero-actions,
+.prj-hero .prj-hero-actions,
+.cs-hero .cs-hero-actions,
+.tm-hero .tm-hero-actions,
+.cr-hero .cr-hero-actions,
+.bl-hero .bl-hero-actions,
+.tst-hero .tst-hero-actions,
+.faq-hero .faq-hero-actions {
+  margin-top: 26px !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* =========================================================
+   4. UNIFIED HERO MEDIA FRAME & ORBIT BADGE POSITIONING
+      Every right-hand image/scene matches the same height
+      and keeps floating badges neatly inside hero bounds.
+   ========================================================= */
+.rz-hero .apv-stage,
+.sv-hero .apv-stage,
+.sd-hero .apv-stage,
+.ind-hero .apv-stage,
+.pf-hero .apv-stage,
+.prj-hero .apv-stage,
+.cs-hero .apv-stage,
+.tm-hero .apv-stage,
+.cr-hero .apv-stage,
+.bl-hero .apv-stage,
+.tst-hero .apv-stage,
+.faq-hero .apv-stage {
+  padding: 18px 14px;
+  max-width: 540px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.rz-hero .apv-frame img,
+.sv-hero .apv-frame img,
+.sd-hero .apv-frame img,
+.ind-hero .apv-frame img,
+.pf-hero .apv-frame img,
+.prj-hero .apv-frame img,
+.cs-hero .apv-frame img,
+.tm-hero .apv-frame img,
+.cr-hero .apv-frame img,
+.bl-hero .apv-frame img,
+.tst-hero .apv-frame img,
+.faq-hero .apv-frame img {
+  aspect-ratio: 16 / 10 !important;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.phs-stage {
+  padding: 20px 14px !important;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+.phs-panel,
+.phs-browser {
+  max-height: 370px;
+}
+
+.apv-orbit-top,
+.phs-orbit-top {
+  top: 2px !important;
+  right: 2px !important;
+}
+
+.apv-orbit-bottom,
+.phs-orbit-bottom {
+  bottom: 2px !important;
+  left: 2px !important;
+}
+
+/* =========================================================
+   5. UNIFIED CONTENT SECTION CONTAINER ALIGNMENT & SPACING
+      Aligns every page's body sections to the exact same
+      left/right container edges as the Header and Hero.
+   ========================================================= */
+.rz-wrap,
+.home-container {
+  width: min(var(--sn-container), calc(100% - var(--sn-gutter) * 2)) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+.rz-section,
+.sv-section,
+.sd-section,
+.ind-section,
+.pf-section,
+.prj-section,
+.cs-section,
+.tm-section,
+.cr-section,
+.bl-section,
+.tst-section,
+.faq-section {
+  padding-block: var(--sn-section-pad-y) !important;
+}
+
+.sv-section,
+.sd-section,
+.ind-section,
+.pf-section,
+.prj-section,
+.cs-section,
+.tm-section,
+.cr-section,
+.bl-section,
+.tst-section,
+.faq-section {
+  padding-inline: max(var(--sn-gutter), calc((100% - var(--sn-container)) / 2)) !important;
+}
+
+/* Give the first section after every hero clean breathing room below the fold */
+.rz-hero + section,
+.sv-hero + section,
+.sd-hero + section,
+.ind-hero + section,
+.pf-hero + section,
+.prj-hero + section,
+.cs-hero + section,
+.tm-hero + section,
+.cr-hero + section,
+.bl-hero + section,
+.tst-hero + section,
+.faq-hero + section {
+  scroll-margin-top: 84px;
+}
+
+/* Ensure bottom hero stage padding prevents orbit pills touching the hero edge */
+.rz-hero .apv-stage,
+.sv-hero .apv-stage,
+.sd-hero .apv-stage,
+.ind-hero .apv-stage,
+.pf-hero .apv-stage,
+.prj-hero .apv-stage,
+.cs-hero .apv-stage,
+.tm-hero .apv-stage,
+.cr-hero .apv-stage,
+.bl-hero .apv-stage,
+.tst-hero .apv-stage,
+.faq-hero .apv-stage,
+.phs-stage {
+  padding-top: 22px !important;
+  padding-bottom: 22px !important;
+}
+
+/* Ensure Industries spotlight section matches standard section rhythm */
+.ind-spotlight-section {
+  min-height: 0 !important;
+}
+
+/* Keep Footer aligned to the exact same container grid */
+.site-footer-main,
+.site-footer-bottom {
+  width: min(var(--sn-container), calc(100% - var(--sn-gutter) * 2));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* Hide floating telemetry / pulsing status pills across all hero scenes */
+.home-hero-badge,
+.home-float-pills,
+.rz-pill,
+.rz-orbit-card,
+.apv-orbit,
+.phs-orbit,
+.phs-route-card,
+.phs-live-tag {
+  display: none !important;
+}
+
+/* Mobile Header gutter match */
+@media (max-width: 600px) {
+  :root {
+    --sn-gutter: 18px;
+    --sn-hero-pad-y: 36px;
+    --sn-section-pad-y: 48px;
+  }
+}

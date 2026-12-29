@@ -14,7 +14,6 @@ function PortfolioScene() {
         <div className="phs-browser-bar">
           <span className="phs-dots"><i /><i /><i /></span>
           <span className="phs-url">app.sernite.studio/deployments</span>
-          <span className="phs-live-tag"><b /> Live</span>
         </div>
         <div className="phs-browser-body">
           <div className="phs-mini-kpis">
@@ -45,14 +44,6 @@ function PortfolioScene() {
         <strong>3.2× Faster</strong>
         <div className="phs-phone-bar"><i /></div>
         <div className="phs-phone-chip">iOS · Android</div>
-      </div>
-
-      <div className="phs-orbit phs-orbit-top">
-        <span className="phs-check">✓</span>
-        <div>
-          <strong>Production Releases</strong>
-          <small>Zero-downtime rollouts</small>
-        </div>
       </div>
     </div>
   );

@@ -568,10 +568,6 @@ export default function HomePage() {
 
         <div className="home-hero-inner">
           <div className="home-hero-copy">
-            <p className="home-hero-badge">
-              <span className="home-pulse-dot" aria-hidden="true" />
-              <span>One senior team · Web, mobile, cloud, AI &amp; ERP</span>
-            </p>
             <h1 id="home-title" className="home-hero-title">
               <span className="home-hero-line"><span className="home-hero-line-inner" style={{ animationDelay: '0.04s' }}>Engineering that makes</span></span>
               <span className="home-hero-line"><span className="home-hero-line-inner" style={{ animationDelay: '0.14s' }}>complex software feel</span></span>
@@ -616,21 +612,6 @@ export default function HomePage() {
                 fetchPriority="high"
                 decoding="async"
               />
-            </div>
-            <div className="home-float-pills">
-              <div className="home-float-pill home-float-pill-top" ref={floatTopRef} aria-hidden="true">
-                <span className="home-float-dot" />
-                <div>
-                  <strong>99.98% Uptime</strong>
-                  <small>Production SLA telemetry</small>
-                </div>
-              </div>
-              <div className="home-float-pill home-float-pill-bottom" ref={floatBottomRef} aria-hidden="true">
-                <div>
-                  <strong>14ms Avg API</strong>
-                  <small>MERN · AWS · Docker</small>
-                </div>
-              </div>
             </div>
           </div>
         </div>
