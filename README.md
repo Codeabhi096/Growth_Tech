@@ -13,25 +13,36 @@ A modern, responsive **30-page technology services website** built for **Sernite
 ## Screenshots
 
 ### Home Page
-![Sernite Home Page](./docs/screenshots/home-page.jpg)
+![Sernite Home Page](./docs/screenshots/home.jpg)
 
-### Our Services
-![Sernite Services Page](./docs/screenshots/services-page.jpg)
+### About Us
+![Sernite About Page](./docs/screenshots/about.jpg)
 
 ### Our Portfolio / Work
-![Sernite Portfolio Page](./docs/screenshots/portfolio-page.jpg)
+![Sernite Portfolio Page](./docs/screenshots/portfolio.jpg)
+
+### Insights & Blog
+![Sernite Blog Page](./docs/screenshots/blog.jpg)
 
 ### Sign In
-![Sernite Sign In Page](./docs/screenshots/sign-in-page.jpg)
+![Sernite Sign In Page](./docs/screenshots/signin.jpg)
 
-### Footer & Site Directory
-![Sernite Footer Section](./docs/screenshots/footer-section.png)
+### Create Account
+![Sernite Register Page](./docs/screenshots/register.jpg)
+
+### Request a Quote
+![Sernite Request a Quote Page](./docs/screenshots/quote.jpg)
+
+### Admin Console & CRM Dashboard
+![Sernite Admin Dashboard](./docs/screenshots/admin-dashboard.jpg)
 
 ---
 
 ## Key Features
 
 - **30 responsive pages** tailored for mobile, tablet, and desktop screens
+- **Unified full-viewport hero layout & alignment** across pages for a cohesive experience
+- **Smooth scroll-rise motion graphics** with staggered card reveals, hover sheen, and reduced-motion support
 - **10 dedicated technology service pages** with unique content, tech stacks, and workflows
 - **Interactive Portfolio, Projects & Case Studies** with category filtering and search
 - **Insights / Blog** with search, category filters, and detailed article views
