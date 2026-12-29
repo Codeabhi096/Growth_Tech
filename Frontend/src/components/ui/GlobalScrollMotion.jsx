@@ -1,21 +1,35 @@
-// Purpose: Global MindInventory-style motion controller:
+// Purpose: Global MindInventory / Framer-style Scroll Motion Graphics controller.
 //          1) GPU-only scroll progress hairline
-//          2) Staggered IntersectionObserver scroll-rise reveals across routes
+//          2) Unmistakable staggered scroll-rise reveals for sections, headings,
+//             cards, articles, FAQ items, and buttons across EVERY page (including Home & About)
 //          3) Subtle route entrance choreography on <main>
 //          4) Pointer-tracked cursor spotlight (--mx/--my) on interactive cards
 //          5) Subtle magnetic pull on primary CTA buttons
-//          6) Scroll-linked parallax drift on subpage hero frames/orbits
-//          Strictly animations only — zero layout, copy, or color changes.
+//          6) Continuous scroll-linked parallax drift on hero frames & showcase images
 // Key dependencies: React, react-router-dom (useLocation), styles/motion.css.
 
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const SKIP_REVEAL_ROUTES = new Set(['/', '/about']);
-
 const REVEAL_SELECTOR = [
   'main section:not(:first-of-type)',
   'main article',
+  '.home-section-head',
+  '.home-problem-card',
+  '.home-service-card',
+  '.home-model-card',
+  '.home-stack-card',
+  '.home-industry-card',
+  '.home-case-card',
+  '.home-process-card',
+  '.home-testimonial-card',
+  '.home-insight-card',
+  '.home-faq details',
+  '.home-cta',
+  '.rz-section h2',
+  '.rz-proof-grid > div',
+  '.rz-value-card',
+  '.rz-step',
   '.sv-card',
   '.sd-offering-card',
   '.ind-card',
@@ -34,6 +48,12 @@ const REVEAL_SELECTOR = [
   '.ud-step-card',
   '.adm-kpi-card',
   '.adm-stat-card',
+  '.home-actions .home-btn',
+  '.sv-hero-actions a',
+  '.ind-hero-actions a',
+  '.pf-hero-actions a',
+  '.bl-hero-actions a',
+  '.rz-hero-actions a',
 ].join(', ');
 
 const SPOTLIGHT_SELECTOR = [
@@ -42,6 +62,9 @@ const SPOTLIGHT_SELECTOR = [
   '.home-insight-card',
   '.home-industry-card',
   '.home-problem-card',
+  '.home-model-card',
+  '.home-process-card',
+  '.home-testimonial-card',
   '.sv-card',
   '.sd-offering-card',
   '.ind-card',
@@ -59,6 +82,7 @@ const MAGNETIC_SELECTOR = [
   '.home-btn-primary',
   '.site-header-cta',
   '.site-footer-cta',
+  '.rz-btn-primary',
   '.btn',
 ].join(', ');
 
@@ -75,18 +99,17 @@ export default function GlobalScrollMotion() {
     if (!mainEl) return undefined;
 
     mainEl.classList.remove('mi-route-enter');
-    // Force reflow so switching routes replays the entrance animation smoothly
     void mainEl.offsetWidth;
     mainEl.classList.add('mi-route-enter');
 
     const cleanup = window.setTimeout(() => {
       mainEl.classList.remove('mi-route-enter');
-    }, 620);
+    }, 640);
 
     return () => window.clearTimeout(cleanup);
   }, [pathname]);
 
-  /* 2. Global top scroll-reading progress bar + subpage hero parallax */
+  /* 2. Global top scroll-reading progress bar + smooth scroll-linked parallax */
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -103,13 +126,25 @@ export default function GlobalScrollMotion() {
         barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
 
-      if (!prefersReduced && pathname !== '/' && scrollTop < 900) {
-        const shift = scrollTop * 0.055;
-        document.querySelectorAll('.apv-frame').forEach((el) => {
-          el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
-        });
-        document.querySelectorAll('.phb-root').forEach((el) => {
-          el.style.transform = `translate3d(0, ${(shift * 0.65).toFixed(1)}px, 0)`;
+      if (!prefersReduced) {
+        if (pathname !== '/' && scrollTop < 1000) {
+          const shift = scrollTop * 0.08;
+          document.querySelectorAll('.apv-frame, .rz-hero-frame').forEach((el) => {
+            el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+          });
+          document.querySelectorAll('.phb-root').forEach((el) => {
+            el.style.transform = `translate3d(0, ${(shift * 0.65).toFixed(1)}px, 0)`;
+          });
+        }
+
+        // Scroll-reveal fallback for very fast scrolls (only reveals elements actually scrolled to/past)
+        const triggerY = (window.innerHeight || 900) * 0.96;
+        document.querySelectorAll('.sn-scroll-pending').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < triggerY) {
+            el.classList.add('sn-scroll-in');
+            el.classList.remove('sn-scroll-pending');
+          }
         });
       }
     };
@@ -136,7 +171,6 @@ export default function GlobalScrollMotion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
 
-    let activeCard = null;
     let activeMag = null;
     let moveRaf = null;
     let lastEvent = null;
@@ -153,7 +187,6 @@ export default function GlobalScrollMotion() {
       const e = lastEvent;
       if (!e || !(e.target instanceof Element)) return;
 
-      // Card spotlight coordinate tracking
       const card = e.target.closest(SPOTLIGHT_SELECTOR);
       if (card) {
         const rect = card.getBoundingClientRect();
@@ -161,19 +194,15 @@ export default function GlobalScrollMotion() {
         const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
         card.style.setProperty('--mx', `${x.toFixed(1)}%`);
         card.style.setProperty('--my', `${y.toFixed(1)}%`);
-        activeCard = card;
-      } else if (activeCard) {
-        activeCard = null;
       }
 
-      // Subtle magnetic pull on primary CTAs (±6px max)
       const mag = e.target.closest(MAGNETIC_SELECTOR);
       if (mag) {
         const rect = mag.getBoundingClientRect();
         const relX = (e.clientX - (rect.left + rect.width / 2)) / Math.max(1, rect.width / 2);
         const relY = (e.clientY - (rect.top + rect.height / 2)) / Math.max(1, rect.height / 2);
-        const pullX = Math.max(-6, Math.min(6, relX * 5.5));
-        const pullY = Math.max(-4, Math.min(4, relY * 4));
+        const pullX = Math.max(-7, Math.min(7, relX * 6));
+        const pullY = Math.max(-5, Math.min(5, relY * 4.5));
         if (activeMag && activeMag !== mag) resetMagnetic(activeMag);
         mag.classList.add('mi-magnetic');
         mag.style.setProperty('--mag-x', `${pullX.toFixed(1)}px`);
@@ -197,7 +226,6 @@ export default function GlobalScrollMotion() {
         resetMagnetic(activeMag);
         activeMag = null;
       }
-      activeCard = null;
     };
 
     document.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -210,9 +238,8 @@ export default function GlobalScrollMotion() {
     };
   }, [pathname]);
 
-  /* 4. Global IntersectionObserver scroll-rise across all non-Home/About pages */
+  /* 4. Unmistakable staggered scroll-rise across EVERY page (Home, About & all subpages) */
   useEffect(() => {
-    if (SKIP_REVEAL_ROUTES.has(pathname)) return undefined;
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
@@ -227,7 +254,7 @@ export default function GlobalScrollMotion() {
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -48px 0px' }
     );
 
     const registerNodes = () => {
@@ -238,9 +265,9 @@ export default function GlobalScrollMotion() {
         if (observed.has(el)) return;
         observed.add(el);
 
-        // Do not hide elements already visible above/within the initial fold
+        // Keep elements already visible above/inside the fold crisp on load
         const rect = el.getBoundingClientRect();
-        if (rect.top < viewportBottom * 0.96) {
+        if (rect.top < viewportBottom * 0.92) {
           el.classList.add('sn-scroll-in');
           return;
         }
@@ -248,14 +275,14 @@ export default function GlobalScrollMotion() {
         const siblingIndex = el.parentElement
           ? Math.max(0, Array.prototype.indexOf.call(el.parentElement.children, el))
           : idx;
-        const stagger = Math.min((siblingIndex % 6) * 65, 325);
+        const stagger = Math.min((siblingIndex % 6) * 80, 400);
         el.style.setProperty('--sn-reveal-delay', `${stagger}ms`);
         el.classList.add('sn-scroll-pending');
         observer.observe(el);
       });
     };
 
-    const initialTimer = window.setTimeout(registerNodes, 60);
+    const initialTimer = window.setTimeout(registerNodes, 80);
 
     let mutRaf = null;
     const mutationObserver = new MutationObserver(() => {
@@ -268,19 +295,11 @@ export default function GlobalScrollMotion() {
 
     const mainEl = document.querySelector('main');
     if (mainEl) {
-      mutationObserver.observe(mainEl, { childList: true });
+      mutationObserver.observe(mainEl, { childList: true, subtree: true });
     }
-
-    const safetyTimer = window.setTimeout(() => {
-      document.querySelectorAll('.sn-scroll-pending').forEach((el) => {
-        el.classList.add('sn-scroll-in');
-        el.classList.remove('sn-scroll-pending');
-      });
-    }, 1100);
 
     return () => {
       window.clearTimeout(initialTimer);
-      window.clearTimeout(safetyTimer);
       if (mutRaf !== null) cancelAnimationFrame(mutRaf);
       observer.disconnect();
       mutationObserver.disconnect();

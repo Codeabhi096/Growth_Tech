@@ -400,21 +400,44 @@
   animation: miRouteEnter 0.56s var(--mi-ease-out) both;
 }
 
-/* 2. Refined scroll reveal with soft vertical rise & settle */
+/* 2. Unmistakable Framer / MindInventory-style Scroll-Rise Motion Graphics */
 .sn-scroll-pending {
   opacity: 0;
-  transform: translate3d(0, 48px, 0) scale(0.97);
-  filter: blur(2px);
+  transform: translate3d(0, 72px, 0) scale(0.955);
+  will-change: transform, opacity;
 }
 
 .sn-scroll-in {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0);
   transition:
-    opacity 0.78s var(--mi-ease-out) var(--sn-reveal-delay, 0ms),
-    transform 0.84s var(--mi-ease-out) var(--sn-reveal-delay, 0ms),
-    filter 0.6s var(--mi-ease-out) var(--sn-reveal-delay, 0ms);
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--sn-reveal-delay, 0ms),
+    transform 0.88s cubic-bezier(0.16, 1, 0.3, 1) var(--sn-reveal-delay, 0ms);
+}
+
+/* Home page stronger scroll-rise on sections & staggered cards */
+.home-reveal-pending .home-stagger-item {
+  opacity: 0 !important;
+  transform: translate3d(0, 64px, 0) scale(0.96) !important;
+}
+
+.home-reveal-visible .home-stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.74s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 1) * 75ms),
+    transform 0.84s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 1) * 75ms),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+/* Button spring hover lift across entire site */
+.home-btn:hover,
+.rz-btn-primary:hover,
+.rz-btn-secondary:hover,
+.site-header-cta:hover,
+.site-footer-cta:hover {
+  transform: translate3d(0, -3px, 0) scale(1.015);
 }
 
 /* 3. MindInventory-style CTA shimmer sweep & spring press */

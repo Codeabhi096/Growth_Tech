@@ -509,12 +509,12 @@ export default function HomePage() {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.02, rootMargin: '0px 0px 40px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
 
     const viewportH = window.innerHeight || 900;
     sections.forEach((section) => {
       const rect = section.getBoundingClientRect();
-      if (rect.top < viewportH * 0.95) {
+      if (rect.top < viewportH * 0.9) {
         section.classList.add('home-reveal-visible');
       } else {
         section.classList.add('home-reveal-pending');
@@ -522,17 +522,7 @@ export default function HomePage() {
       }
     });
 
-    const fallback = window.setTimeout(() => {
-      sections.forEach((section) => {
-        if (section.classList.contains('home-reveal-pending')) {
-          section.classList.remove('home-reveal-pending');
-          section.classList.add('home-reveal-visible');
-        }
-      });
-    }, 1400);
-
     return () => {
-      window.clearTimeout(fallback);
       observer.disconnect();
     };
   }, [content]);
