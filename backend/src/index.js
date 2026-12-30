@@ -861,11 +861,11 @@ app.use((error, _req, res, _next) => {
 });
 
 async function seed() {
-  if (!(await Admin.countDocuments())) {
+  if (!(await Admin.countDocuments()) && process.env.ADMIN_SEED_EMAIL && process.env.ADMIN_SEED_PASSWORD) {
     await Admin.create({
       name: 'Sernite Admin',
-      email: 'admin@sernite.com',
-      password: await bcrypt.hash('Admin@123', 12),
+      email: normalizeEmail(process.env.ADMIN_SEED_EMAIL),
+      password: await bcrypt.hash(process.env.ADMIN_SEED_PASSWORD, 12),
       role: 'admin'
     });
   }
